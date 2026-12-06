@@ -164,7 +164,7 @@ export function ProjectGallery({
           {/* Plain-English Architectural Metrics */}
           <div className="grid grid-cols-3 gap-5 border-t border-[#E2DDD2] pt-5 dark:border-zinc-800 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
             <div>
-              <div className="font-mono text-xl font-semibold tracking-tight text-[#141413] dark:text-[#F5F2EB] sm:text-2xl">
+              <div className="whitespace-nowrap font-mono text-xl font-semibold tracking-tight text-[#141413] dark:text-[#F5F2EB] sm:text-2xl">
                 $2.6k–33k
               </div>
               <div className="mt-0.5 font-mono text-xs text-[#78716C] dark:text-zinc-400">

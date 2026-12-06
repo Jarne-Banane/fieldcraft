@@ -96,7 +96,7 @@ export function PodsExplorer({
               key={pod.pod_id}
               type="button"
               onClick={() => setSelectedPodId(pod.pod_id)}
-              className={`rounded-2xl border p-4 text-left transition-all ${
+              className={`min-w-0 rounded-2xl border p-4 text-left transition-all ${
                 active
                   ? "border-amber-600 bg-amber-50/70 ring-1 ring-amber-600/30 dark:border-amber-500 dark:bg-amber-950/25"
                   : "border-zinc-200 bg-white hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950"
@@ -128,7 +128,7 @@ export function PodsExplorer({
       {/* Active Pod Inspector */}
       <div className="mt-6 grid gap-6 lg:grid-cols-12">
         {/* 3D GLB Pod Viewer */}
-        <div className="space-y-4 lg:col-span-7">
+        <div className="min-w-0 space-y-4 lg:col-span-7">
           <Suspense fallback={null}>
             <PodCanvas3D glbUrl={activePod.glbUrl} isDark={isDark} podName={activePod.name} />
           </Suspense>
@@ -176,7 +176,7 @@ export function PodsExplorer({
         </div>
 
         {/* Pod Specs, Anchors, Code Compliance & Field Lessons */}
-        <div className="space-y-4 lg:col-span-5">
+        <div className="min-w-0 space-y-4 lg:col-span-5">
           <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
@@ -307,7 +307,7 @@ export function PodsExplorer({
       </div>
 
       {/* Pod BOM Table */}
-      <div className="mt-6 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+      <div className="mt-6 min-w-0 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
         <div className="flex items-center justify-between border-b border-zinc-200 bg-zinc-50 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/70">
           <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
             West Texas Supply-Chain BOM — {activePod.name} ({activePod.bom.length} items)
@@ -361,7 +361,7 @@ export function PodsExplorer({
       </div>
 
       {/* Cielo Vista Ranch Master Variance Ledger */}
-      <div className="mt-10">
+      <div className="mt-10 min-w-0">
         <VarianceLedgerCard
           ledger={null}
           cieloVistaRows={varianceRows}
