@@ -8,6 +8,11 @@
       Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
       "Liberation Mono", "Courier New", monospace;
+    --paper-bg: #f5f2eb;
+    --paper-card: #faf8f4;
+    --paper-hairline: #e2ddd2;
+    --paper-ink: #141413;
+    --paper-accent: #c2410c;
   }
 
   html {
@@ -16,18 +21,23 @@
   }
 
   body {
-    @apply bg-[#faf9f6] text-zinc-900 antialiased selection:bg-amber-500/25 selection:text-zinc-950 dark:bg-[#090b0f] dark:text-zinc-100 dark:selection:bg-amber-500/30 dark:selection:text-amber-100;
+    @apply bg-[#F5F2EB] text-[#141413] antialiased selection:bg-[#C2410C]/15 selection:text-[#141413] dark:bg-[#111110] dark:text-[#F5F2EB] dark:selection:bg-[#EA580C]/25 dark:selection:text-[#FAF8F4];
   }
 }
 
-/* Subtle blueprint dot background for architectural sections */
+/* Subtle architectural drafting-paper hairline grid (light, restrained) */
 .bg-blueprint-dots {
-  background-image: radial-gradient(rgba(113, 113, 122, 0.22) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 .dark .bg-blueprint-dots {
-  background-image: radial-gradient(rgba(161, 161, 170, 0.14) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(245, 242, 235, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 242, 235, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 /* Contractor Print Shop Sheet styles */

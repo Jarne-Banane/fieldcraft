@@ -89,9 +89,95 @@ const CATEGORY_LABELS: Record<string, string> = {
   dry_cabin: "Dry Cabin",
   off_grid_cabin: "Off-Grid Cabin",
   tipi_pyramid: "Timber Tipi",
-  sculpture: "Parametric Pavilion",
-  utility_shed: "Solar Ramada / Utility",
+  sculpture: "Pavilion",
+  utility_shed: "Solar Ramada",
 };
+
+const CURATED_PROJECT_COPY: Record<string, { title: string; summary: string }> = {
+  "desert-micro-shelter": {
+    title: "Mojave 8×8 Micro-Shelter",
+    summary:
+      "Field-built 20-ft SYP #2 single-stick shelter with 4.7% cut waste and a full 115 mph uplift tie path.",
+  },
+  "mccoys-hack-12x16-dry-cabin": {
+    title: "McCoy's Hack 12×16",
+    summary:
+      "Permit-exempt dry cabin value-engineered around Alpine stock lumber lengths for a 2-trip trailer haul.",
+  },
+  "two-story-micro-cabin-12x16": {
+    title: "Two-Story Desert Micro 12×16",
+    summary:
+      "Stacked 384 sf sleeping-loft cabin pairing a compact 12×16 pier footprint with 2×10 floor framing.",
+  },
+  "cielo-vista-16x32-cabin": {
+    title: "Cielo Vista 16×32 Cabin",
+    summary:
+      "Terlingua field prototype with a 3.35% scrap cut list and live variance patches rolled back into the spec.",
+  },
+  "terlingua-20ft-glass-dormer-tipi": {
+    title: "Terlingua 20′ Glass-Dormer Tipi",
+    summary:
+      "Insulated 20-ft octagonal timber pyramid with a south-facing glass dormer and single-ridge solar orientation.",
+  },
+  "two-tier-central-cube-tipi": {
+    title: "Two-Tier Central-Cube Tipi",
+    summary:
+      "Experimental two-tier timber tipi framing a rigid central utility cube with 55° sloped 2×10 rafters.",
+  },
+  "desert-solar-ramada-carport": {
+    title: "16×24 Solar Ramada Carport",
+    summary:
+      "Welded-steel shade canopy carrying an 8 kW solar array on six 16-inch piers in a single trailer load.",
+  },
+  "bigbend-24x32-hacienda": {
+    title: "Big Bend 24×32 Hacienda",
+    summary:
+      "Two-bedroom off-grid desert residence with full IECC 3B thermal envelope and deep south-facing eaves.",
+  },
+  "bigbend-24x32-pueblo-hacienda": {
+    title: "Big Bend 24×32 Pueblo Hacienda",
+    summary:
+      "Parapet-roof modern pueblo variant engineered for rainwater scupper catchment and high-wind desert gusts.",
+  },
+  "chihuahuan-12x24-outpost": {
+    title: "Chihuahuan 12×24 Outpost",
+    summary:
+      "Solo-buildable studio cabin extended with a 7-ft shaded porch and 14 concrete piers on rocky desert grade.",
+  },
+  "fibonacci-spiral-dome": {
+    title: "Fibonacci 24′ Spiral Dome",
+    summary:
+      "Reciprocal timber cathedral converging on an open glazed oculus with 15 passing NDS structural checks.",
+  },
+  "ocotillo-24-hyperboloid": {
+    title: "Ocotillo 24′ Hyperboloid Pavilion",
+    summary:
+      "Straight-member timber diagrid woven into a doubly-curved shade and living pavilion with low-SHGC glazing.",
+  },
+  "rimshot-cantilever-observatory": {
+    title: "Rim-Shot 14×44 Observatory",
+    summary:
+      "Cantilevered steel-and-glass ridge dwelling with a rooftop stargazing deck, integrated solar, and cistern.",
+  },
+  "terlingua-12x16-basecamp": {
+    title: "Terlingua 12×16 Basecamp",
+    summary:
+      "Permit-exempt weekend basecamp framed on eight 12-inch piers with nested lumber cuts and solo-weight lifts.",
+  },
+  "terlingua-courtyard-tower": {
+    title: "Terlingua Courtyard Tower",
+    summary:
+      "Two-story desert residence wrapping a wind-sheltered courtyard with an elevated roof terrace for dark skies.",
+  },
+};
+
+export function humanizeCheckId(raw: string | null | undefined): string {
+  if (!raw) return "";
+  return raw
+    .replace(/_/g, " ")
+    .replace(/\b(\d+)ft\b/gi, "$1 ft")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
 
 function mapStatus(raw: string | undefined): ProjectStatus {
   const s = (raw || "").toLowerCase();
@@ -408,12 +494,15 @@ export function loadProject(slug: string): LoadedProject | null {
     ? `/projects/${safeSlug}/preview.png`
     : undefined;
 
+  const curatedDetail = CURATED_PROJECT_COPY[safeSlug];
+
   const meta: ProjectMetadata = {
     slug: safeSlug,
-    title,
+    title: curatedDetail?.title || title,
     tagline:
+      curatedDetail?.summary ||
       raw.tagline ||
-      `${Math.round(footprintSqFt)} sq ft verified ${typeLabel.toLowerCase()} engineered for ${siteBaseline.wind_v_ult_mph} mph desert wind loads and McCoy's West Texas supply pricing.`,
+      `${Math.round(footprintSqFt)} sq ft ${typeLabel.toLowerCase()} engineered for ${siteBaseline.wind_v_ult_mph} mph desert wind loads.`,
     version: String(raw.version || "1.0").startsWith("v")
       ? String(raw.version)
       : `v${raw.version || "1.0"}`,
@@ -564,12 +653,15 @@ export function loadProjectCardSummaries(): ProjectCardSummary[] {
       ? Math.max(1, Math.round(fs.statSync(glbPath).size / 1024))
       : 0;
 
+    const curated = CURATED_PROJECT_COPY[slug];
+
     return {
       slug,
-      title: String(raw.name || raw.title || slug),
+      title: curated?.title || String(raw.name || raw.title || slug),
       tagline:
+        curated?.summary ||
         raw.tagline ||
-        `${footprintSqFt} sq ft verified ${typeLabel.toLowerCase()} engineered for ${raw.site_baseline?.wind_v_ult_mph ?? 115} mph wind loads.`,
+        `${footprintSqFt} sq ft ${typeLabel.toLowerCase()} engineered for high-desert off-grid sites.`,
       version: String(raw.version || "1.0").startsWith("v")
         ? String(raw.version)
         : `v${raw.version || "1.0"}`,
