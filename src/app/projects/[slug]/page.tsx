@@ -23,9 +23,22 @@ export async function generateMetadata({
   const project = loadProject(slug);
   if (!project) return { title: "Project Not Found" };
 
+  const imageUrl = (project.meta.thumbnail || "/projects/desert-micro-shelter/photos/desert-envelope-complete.jpg").split("?")[0];
+
   return {
     title: `${project.meta.title} (${project.meta.version})`,
     description: project.meta.tagline,
+    openGraph: {
+      title: `${project.meta.title} — Fieldcraft`,
+      description: project.meta.tagline,
+      images: [{ url: imageUrl, width: 800, height: 500, alt: project.meta.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.meta.title} — Fieldcraft`,
+      description: project.meta.tagline,
+      images: [imageUrl],
+    },
   };
 }
 

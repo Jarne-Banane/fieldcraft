@@ -1,14 +1,17 @@
 /**
- * Central site branding and repository configuration.
- * Rename the application or point to your fork/org GitHub repo by editing below.
+ * Central site branding, builder identity, and repository configuration.
  */
 export const SITE_CONFIG = {
   name: "Fieldcraft",
   shortMark: "FC",
-  tagline: "AI-designed, field-prototyped off-grid shelters.",
+  tagline: "Pick a budget. Get a buildable off-grid shelter.",
   subtitle:
-    "Open-source, mathematically verified off-grid architecture — from 2021 IRC / NDS 2024 / ASCE 7-22 proofs and 3D glTF models to McCoy's Alpine TX cut lists and real desert build logs.",
+    "Open-source off-grid shelters with 3D models, IRC/ASCE structural calcs, and West Texas yard & surplus shopping lists — tested on our own Terlingua build.",
   url: "https://fieldcraft-shelters.netlify.app",
+  ogImage: "/projects/desert-micro-shelter/photos/desert-envelope-complete.jpg",
+  builderName: "Jarne",
+  builderHandle: "@jarneoffgrid",
+  builderXUrl: "https://x.com/jarneoffgrid",
   githubRepoUrl: "https://github.com/Jarne-Banane/fieldcraft",
   githubNewPrUrl: "https://github.com/Jarne-Banane/fieldcraft/pulls",
   githubIssuesUrl: "https://github.com/Jarne-Banane/fieldcraft/issues",

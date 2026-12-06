@@ -186,6 +186,14 @@ export function formatCurrencyExact(amount: number): string {
   }).format(amount);
 }
 
+export function humanizeCheckId(raw: string | null | undefined): string {
+  if (!raw) return "";
+  return raw
+    .replace(/_/g, " ")
+    .replace(/\b(\d+)ft\b/gi, "$1 ft")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export const CAMERA_PRESET_LABELS: Record<CameraPreset, string> = {
   isometric: "Isometric",
   front: "Front",

@@ -1,15 +1,40 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./globals.css";
 import { SITE_CONFIG } from "@/config/site";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: `${SITE_CONFIG.name} / Open Building Atlas — ${SITE_CONFIG.tagline}`,
+    default: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.subtitle,
+  openGraph: {
+    type: "website",
+    siteName: SITE_CONFIG.name,
+    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+    description: SITE_CONFIG.subtitle,
+    url: SITE_CONFIG.url,
+    images: [
+      {
+        url: SITE_CONFIG.ogImage,
+        width: 1200,
+        height: 800,
+        alt: "Fieldcraft Mojave 8x8 off-grid desert shelter",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+    description: SITE_CONFIG.subtitle,
+    creator: SITE_CONFIG.builderHandle,
+    site: SITE_CONFIG.builderHandle,
+    images: [SITE_CONFIG.ogImage],
+  },
 };
 
 export default function RootLayout({
@@ -19,14 +44,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{if(localStorage.getItem('fieldcraft-theme-v2')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();`,
-          }}
-        />
-      </head>
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-screen flex-col overflow-x-hidden">
         <ThemeProvider>
           <SiteHeader />
           <main className="flex-1">{children}</main>
@@ -38,6 +56,15 @@ export default function RootLayout({
                 </span>
                 <span className="text-[#C6BFAF]">·</span>
                 <a
+                  href={SITE_CONFIG.builderXUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono font-medium text-[#C2410C] hover:underline dark:text-amber-400"
+                >
+                  {SITE_CONFIG.builderHandle}
+                </a>
+                <span className="text-[#C6BFAF]">·</span>
+                <a
                   href={SITE_CONFIG.githubRepoUrl}
                   target="_blank"
                   rel="noreferrer"
@@ -46,15 +73,15 @@ export default function RootLayout({
                   GitHub
                 </a>
                 <span className="text-[#C6BFAF]">·</span>
-                <a href="/details/" className="font-mono hover:text-[#141413] dark:hover:text-zinc-200">
+                <Link href="/details/" className="font-mono hover:text-[#141413] dark:hover:text-zinc-200">
                   Details
-                </a>
+                </Link>
                 <span className="text-[#C6BFAF]">·</span>
-                <a href="/spec/" className="font-mono hover:text-[#141413] dark:hover:text-zinc-200">
+                <Link href="/spec/" className="font-mono hover:text-[#141413] dark:hover:text-zinc-200">
                   Spec
-                </a>
+                </Link>
                 <span className="text-[#C6BFAF]">·</span>
-                <span className="font-mono text-[11px]">
+                <span className="font-mono text-xs">
                   MIT / CERN-OHL-S v2
                 </span>
               </div>

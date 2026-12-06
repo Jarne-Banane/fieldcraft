@@ -9,7 +9,7 @@ export default function HomePage() {
     pod_id: pod.pod_id,
     name: pod.name,
     category: pod.category,
-    previewUrl: `/pods/${pod.pod_id}/preview.png`,
+    previewUrl: `/pods/${pod.pod_id}/preview.png?v=cad3`,
     totalUsd: pod.bom_summary.total_usd,
     soloHours: pod.solo_builder_hours.total_hours || 0,
     portCount: pod.utility_ports.length,

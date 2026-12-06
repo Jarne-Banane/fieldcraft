@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { parseBomCsv, parseVarianceLedgerCsv } from "@/lib/csv";
+import { parseBomCsv, parseCsvRows, parseVarianceLedgerCsv } from "@/lib/csv";
 import type {
   ConnectionDetail,
   FieldVarianceCsvRow,
@@ -8,6 +8,36 @@ import type {
   RegionsData,
   UtilityPod,
 } from "@/types/project";
+
+export interface WestTexasYard {
+  supplier: string;
+  cityAddress: string;
+  phone: string;
+  stockFocus: string;
+  deliveryPolicy: string;
+  sourceUrl: string;
+}
+
+export function loadWestTexasYards(): WestTexasYard[] {
+  const csvPath = path.join(
+    process.cwd(),
+    "data",
+    "supply_chain",
+    "west_texas_csv_json",
+    "west_texas_steel_yards.csv"
+  );
+  if (!fs.existsSync(csvPath)) return [];
+  const rows = parseCsvRows(fs.readFileSync(csvPath, "utf8"));
+  if (rows.length < 2) return [];
+  return rows.slice(1).map((cols) => ({
+    supplier: cols[0] || "",
+    cityAddress: cols[1] || "",
+    phone: cols[2] || "",
+    stockFocus: cols[3] || "",
+    deliveryPolicy: cols[4] || "",
+    sourceUrl: cols[5] || "",
+  }));
+}
 
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 

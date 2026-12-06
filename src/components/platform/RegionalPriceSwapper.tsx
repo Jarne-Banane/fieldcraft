@@ -54,7 +54,7 @@ export function RegionalPriceSwapper({
           </div>
           <div className="mt-1 flex items-baseline gap-2.5">
             <span className="font-mono text-xl font-bold text-[#C4552D] dark:text-amber-400">
-              ${est.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+              ${est.toLocaleString("en-US", { maximumFractionDigits: 0 })}
             </span>
             <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
               (${psf.toFixed(2)}/sq ft)

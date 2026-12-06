@@ -51,12 +51,12 @@ export function PodsExplorer({
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl overflow-x-hidden px-4 py-8 sm:px-6 lg:px-8">
       {/* Header */}
       <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950 sm:p-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-amber-900 dark:bg-amber-950/70 dark:text-amber-300">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-amber-900 dark:bg-amber-950/70 dark:text-amber-300">
               <Plug className="h-3 w-3" />
               Modular Off-Grid Utility Pods (v1.0.0)
             </div>
@@ -72,13 +72,13 @@ export function PodsExplorer({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="font-mono text-[10px] uppercase text-zinc-500">All 3 Pods Total</div>
+              <div className="font-mono text-xs uppercase text-zinc-500">All 3 Pods Total</div>
               <div className="mt-0.5 font-mono text-lg font-bold text-[#C4552D] dark:text-amber-400">
                 {formatCurrency(totalAllPods)}
               </div>
             </div>
             <div className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="font-mono text-[10px] uppercase text-zinc-500">Solo Build Time</div>
+              <div className="font-mono text-xs uppercase text-zinc-500">Solo Build Time</div>
               <div className="mt-0.5 font-mono text-lg font-bold text-zinc-950 dark:text-zinc-50">
                 {totalAllHours} hrs
               </div>
@@ -103,7 +103,7 @@ export function PodsExplorer({
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="rounded bg-zinc-900 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-white dark:bg-zinc-100 dark:text-zinc-950">
+                <span className="rounded bg-zinc-900 px-2 py-0.5 font-mono text-xs font-semibold uppercase text-white dark:bg-zinc-100 dark:text-zinc-950">
                   {pod.category}
                 </span>
                 <span className="font-mono text-xs font-bold text-[#C4552D] dark:text-amber-400">
@@ -113,7 +113,7 @@ export function PodsExplorer({
               <h2 className="mt-2 text-base font-bold text-zinc-950 dark:text-zinc-50">
                 {pod.name}
               </h2>
-              <div className="mt-2 flex flex-wrap gap-3 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
+              <div className="mt-2 flex flex-wrap gap-3 font-mono text-xs text-zinc-600 dark:text-zinc-400">
                 <span>
                   {pod.footprint_ft.width_x}&apos;&times;{pod.footprint_ft.length_z}&apos;&times;{pod.height_ft}&apos;
                 </span>
@@ -141,9 +141,9 @@ export function PodsExplorer({
               </h3>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-xs">
+              <table className="w-full min-w-[540px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-200 font-mono text-[10px] uppercase text-zinc-500 dark:border-zinc-800">
+                  <tr className="border-b border-zinc-200 font-mono text-xs uppercase text-zinc-500 dark:border-zinc-800">
                     <th className="px-3 py-2">Port ID</th>
                     <th className="px-3 py-2">Discipline</th>
                     <th className="px-3 py-2">Dir</th>
@@ -157,13 +157,13 @@ export function PodsExplorer({
                       <td className="whitespace-nowrap px-3 py-2 font-mono font-semibold text-amber-800 dark:text-amber-300">
                         {port.port_id}
                       </td>
-                      <td className="px-3 py-2 font-mono text-[11px] uppercase text-zinc-600 dark:text-zinc-400">
+                      <td className="px-3 py-2 font-mono text-xs uppercase text-zinc-600 dark:text-zinc-400">
                         {port.discipline}
                       </td>
-                      <td className="px-3 py-2 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
+                      <td className="px-3 py-2 font-mono text-xs text-zinc-600 dark:text-zinc-400">
                         {port.direction}
                       </td>
-                      <td className="whitespace-nowrap px-3 py-2 font-mono text-[11px] text-zinc-900 dark:text-zinc-100">
+                      <td className="whitespace-nowrap px-3 py-2 font-mono text-xs text-zinc-900 dark:text-zinc-100">
                         [{port.local_xyz_ft.join(", ")}]
                       </td>
                       <td className="px-3 py-2 text-zinc-700 dark:text-zinc-300">{port.spec}</td>
@@ -182,7 +182,7 @@ export function PodsExplorer({
               <h3 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
                 {activePod.name}
               </h3>
-              <div className="flex gap-1.5 font-mono text-[11px]">
+              <div className="flex gap-1.5 font-mono text-xs">
                 <a
                   href={activePod.glbUrl}
                   download
@@ -212,7 +212,7 @@ export function PodsExplorer({
 
             <div className="mt-4 grid grid-cols-3 gap-2 text-xs">
               <div className="rounded-lg bg-zinc-50 p-2.5 dark:bg-zinc-900">
-                <div className="flex items-center gap-1 text-[10px] text-zinc-500">
+                <div className="flex items-center gap-1 text-xs text-zinc-500">
                   <DollarSign className="h-3 w-3" />
                   BOM
                 </div>
@@ -221,16 +221,16 @@ export function PodsExplorer({
                 </div>
               </div>
               <div className="rounded-lg bg-zinc-50 p-2.5 dark:bg-zinc-900">
-                <div className="flex items-center gap-1 text-[10px] text-zinc-500">
+                <div className="flex items-center gap-1 text-xs text-zinc-500">
                   <Scale className="h-3 w-3" />
                   Operating
                 </div>
                 <div className="mt-0.5 font-mono font-bold text-zinc-900 dark:text-zinc-100">
-                  {activePod.operating_weight_lb.toLocaleString()} lb
+                  {activePod.operating_weight_lb.toLocaleString("en-US")} lb
                 </div>
               </div>
               <div className="rounded-lg bg-zinc-50 p-2.5 dark:bg-zinc-900">
-                <div className="flex items-center gap-1 text-[10px] text-zinc-500">
+                <div className="flex items-center gap-1 text-xs text-zinc-500">
                   <Clock className="h-3 w-3" />
                   Solo Hours
                 </div>
@@ -242,7 +242,7 @@ export function PodsExplorer({
 
             {/* Compatible Shelter Snap Anchors */}
             <div className="mt-4 border-t border-zinc-100 pt-4 dark:border-zinc-900">
-              <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+              <div className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-zinc-500">
                 <Box className="h-3.5 w-3.5 text-amber-600" />
                 Verified Shelter Snap Anchors
               </div>
@@ -258,11 +258,11 @@ export function PodsExplorer({
                     >
                       {shelterSlug} &rarr;
                     </Link>
-                    <ul className="mt-1 space-y-1 text-[11px] text-zinc-600 dark:text-zinc-400">
+                    <ul className="mt-1 space-y-1 text-xs text-zinc-600 dark:text-zinc-400">
                       {anchors.map((a) => (
                         <li key={a.slot_id} className="flex justify-between gap-2">
                           <span>{a.label}</span>
-                          <span className="font-mono text-[10px] text-zinc-500">
+                          <span className="font-mono text-xs text-zinc-500">
                             [{a.world_xyz_ft.join(", ")}] · {a.rot_y_deg}&deg;
                           </span>
                         </li>
@@ -275,7 +275,7 @@ export function PodsExplorer({
 
             {/* Code Compliance */}
             <div className="mt-4 border-t border-zinc-100 pt-4 dark:border-zinc-900">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+              <div className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-500">
                 Code Compliance
               </div>
               <ul className="mt-2 space-y-1.5 text-xs text-zinc-700 dark:text-zinc-300">
@@ -291,7 +291,7 @@ export function PodsExplorer({
             {/* Field Lessons */}
             {activePod.field_lessons_applied?.length > 0 && (
               <div className="mt-4 border-t border-zinc-100 pt-4 dark:border-zinc-900">
-                <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                <div className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                   <Wrench className="h-3.5 w-3.5" />
                   Cielo Vista Field Lessons Rolled In
                 </div>
@@ -319,7 +319,7 @@ export function PodsExplorer({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-zinc-200 font-mono text-[10px] uppercase text-zinc-500 dark:border-zinc-800">
+              <tr className="border-b border-zinc-200 font-mono text-xs uppercase text-zinc-500 dark:border-zinc-800">
                 <th className="px-3 py-2">SKU / ID</th>
                 <th className="px-3 py-2">Component</th>
                 <th className="px-3 py-2">Supplier</th>
@@ -350,7 +350,7 @@ export function PodsExplorer({
                   <td className="whitespace-nowrap px-3 py-2 text-right font-mono font-semibold text-zinc-950 dark:text-zinc-100">
                     {formatCurrencyExact(row.total_cost_usd)}
                   </td>
-                  <td className="max-w-xs px-3 py-2 text-[11px] text-zinc-600 dark:text-zinc-400">
+                  <td className="max-w-xs px-3 py-2 text-xs text-zinc-600 dark:text-zinc-400">
                     {row.notes}
                   </td>
                 </tr>

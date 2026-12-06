@@ -20,7 +20,7 @@ class TestFieldcraftV3LaunchKit(unittest.TestCase):
         self.assertEqual(len(lb["entries"]), 15)
         self.assertTrue(all(e["passed_all_gates"] for e in lb["entries"]))
         self.assertTrue((V3 / ".github/workflows/fieldcraft-proof-ci.yml").exists())
-        self.assertTrue((V3 / "ANTIGRAVITY_MANIFESTO.md").exists())
+        self.assertTrue((V3 / "docs" / "ANTIGRAVITY_MANIFESTO.md").exists())
         import jsonschema
         vschema = json.loads((V3 / "schemas/variance_ledger.schema.json").read_text())
         for d in (V3 / "public/projects").iterdir():
