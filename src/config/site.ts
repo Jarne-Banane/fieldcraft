@@ -6,7 +6,7 @@ export const SITE_CONFIG = {
   shortMark: "FC",
   tagline: "Pick a budget. Get a buildable off-grid shelter.",
   subtitle:
-    "Open-source off-grid shelters with 3D models, IRC/ASCE structural calcs, and West Texas yard & surplus shopping lists — tested on our own Terlingua build.",
+    "Open-source off-grid shelters with 3D models, IRC/ASCE structural calcs, and West Texas yard shopping lists — tested on our own Terlingua build.",
   url: "https://fieldcraft-shelters.netlify.app",
   ogImage: "/projects/desert-micro-shelter/photos/desert-envelope-complete.jpg",
   builderName: "Jarne",

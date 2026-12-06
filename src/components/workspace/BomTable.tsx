@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   Crosshair,
   Download,
   Printer,
   Search,
-  Sparkles,
   X,
 } from "lucide-react";
 import type { BomItem, ProjectLayer, ProjectMetadata } from "@/types/project";
@@ -22,31 +22,6 @@ interface BomTableProps {
   priceMultiplier?: number;
 }
 
-/** Realistic West Texas surplus/salvage discount factor by building layer */
-function getSurplusFactor(layerId: string, category: string): { factor: number; channel: string } {
-  const l = layerId.toLowerCase();
-  const c = category.toLowerCase();
-  if (l === "glazing" || c.includes("window") || c.includes("door")) {
-    return { factor: 0.55, channel: "FB Marketplace / Scratch & Dent Windows" };
-  }
-  if (l === "siding" || l === "roofing") {
-    return { factor: 0.7, channel: "Odessa / Midland Metal Seconds & Surplus" };
-  }
-  if (l === "solar" || l === "electrical") {
-    return { factor: 0.72, channel: "San Antonio / Online Pallet PV Surplus" };
-  }
-  if (l === "plumbing" || l === "interior") {
-    return { factor: 0.75, channel: "Habitat ReStore / Salvage Fixtures" };
-  }
-  if (l === "steel") {
-    return { factor: 0.8, channel: "El Paso Mill-Direct / Remnant Drops" };
-  }
-  if (l === "framing" || l === "sheathing") {
-    return { factor: 0.9, channel: "McCoy's Alpine 20-ft Bundle / Cull Rack" };
-  }
-  return { factor: 1.0, channel: "Local Yard / Full Retail (Hardware & Concrete)" };
-}
-
 export function BomTable({
   meta,
   bom,
@@ -57,7 +32,6 @@ export function BomTable({
 }: BomTableProps) {
   const [search, setSearch] = useState("");
   const [layerFilter, setLayerFilter] = useState<string>("all");
-  const [showSurplus, setShowSurplus] = useState<boolean>(false);
 
   const sortedLayers: ProjectLayer[] = useMemo(
     () => [...meta.layers].sort((a, b) => a.order - b.order),
@@ -84,7 +58,6 @@ export function BomTable({
       layer: ProjectLayer;
       items: BomItem[];
       subtotal: number;
-      surplusSubtotal: number;
     }[] = [];
 
     const knownIds = new Set(sortedLayers.map((l) => l.id.toLowerCase()));
@@ -95,12 +68,7 @@ export function BomTable({
       );
       if (items.length > 0) {
         const subtotal = items.reduce((s, i) => s + i.total_cost_usd * priceMultiplier, 0);
-        const surplusSubtotal = items.reduce(
-          (s, i) =>
-            s + i.total_cost_usd * priceMultiplier * getSurplusFactor(i.layer, i.category).factor,
-          0
-        );
-        groups.push({ layer, items, subtotal, surplusSubtotal });
+        groups.push({ layer, items, subtotal });
       }
     }
 
@@ -117,11 +85,6 @@ export function BomTable({
         },
         items: extras,
         subtotal: extras.reduce((s, i) => s + i.total_cost_usd * priceMultiplier, 0),
-        surplusSubtotal: extras.reduce(
-          (s, i) =>
-            s + i.total_cost_usd * priceMultiplier * getSurplusFactor(i.layer, i.category).factor,
-          0
-        ),
       });
     }
 
@@ -130,19 +93,6 @@ export function BomTable({
 
   const grandTotal = useMemo(
     () => filteredItems.reduce((sum, item) => sum + item.total_cost_usd * priceMultiplier, 0),
-    [filteredItems, priceMultiplier]
-  );
-
-  const surplusTotal = useMemo(
-    () =>
-      filteredItems.reduce(
-        (sum, item) =>
-          sum +
-          item.total_cost_usd *
-            priceMultiplier *
-            getSurplusFactor(item.layer, item.category).factor,
-        0
-      ),
     [filteredItems, priceMultiplier]
   );
 
@@ -204,7 +154,7 @@ export function BomTable({
           </div>
           <div className="text-right font-mono text-xs">
             <div>Dimensions: {meta.dimensions.label || `${meta.dimensions.widthFt}' × ${meta.dimensions.depthFt}'`}</div>
-            <div>Est. Materials Total: {formatCurrencyExact(showSurplus ? surplusTotal : grandTotal)}</div>
+            <div>Est. Materials Total: {formatCurrencyExact(grandTotal)}</div>
           </div>
         </div>
       </div>
@@ -246,19 +196,6 @@ export function BomTable({
               </option>
             ))}
           </select>
-
-          <button
-            type="button"
-            onClick={() => setShowSurplus((s) => !s)}
-            className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors ${
-              showSurplus
-                ? "border-[#C2410C] bg-[#C2410C] text-white"
-                : "border-[#D6CFC2] bg-white text-[#141413] hover:border-[#141413] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
-            }`}
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>{showSurplus ? "Surplus Comparison: ON" : "Compare Surplus & Auctions"}</span>
-          </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -289,18 +226,17 @@ export function BomTable({
           Tap any row to highlight that assembly part in the 3D viewer.
         </span>
         <span className="font-mono">
-          {filteredItems.length} line items · {totalPieces} pieces
+          {filteredItems.length} line items · {totalPieces} pieces · <Link href="/budget/" className="underline hover:text-[#C2410C]">Compare budgets &rarr;</Link>
         </span>
       </div>
 
       {/* Grouped Layer Tables */}
       <div className="space-y-4">
-        {groupedByLayer.map(({ layer, items, subtotal, surplusSubtotal }) => (
+        {groupedByLayer.map(({ layer, items, subtotal }) => (
           <div
             key={layer.id}
             className="print-break-avoid overflow-hidden rounded-xl border border-[#E2DDD2] bg-[#FAF8F4] dark:border-zinc-800 dark:bg-[#161614]"
           >
-            {/* Layer Group Header */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2DDD2] bg-[#F2EFE8] px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/70">
               <div className="flex flex-wrap items-center gap-2">
                 <span
@@ -319,17 +255,10 @@ export function BomTable({
               </div>
 
               <div className="font-mono text-xs font-semibold text-[#141413] dark:text-zinc-100">
-                {showSurplus ? (
-                  <span>
-                    Yard {formatCurrencyExact(subtotal)} · Surplus ~{formatCurrencyExact(surplusSubtotal)}
-                  </span>
-                ) : (
-                  <span>Subtotal: {formatCurrencyExact(subtotal)}</span>
-                )}
+                Subtotal: {formatCurrencyExact(subtotal)}
               </div>
             </div>
 
-            {/* Responsive Side-Scrolling Table */}
             <div className="overflow-x-auto bg-white dark:bg-[#161614]">
               <table className="w-full min-w-[780px] border-collapse text-left text-xs">
                 <thead>
@@ -340,9 +269,8 @@ export function BomTable({
                     <th className="px-3 py-2.5 text-right">Cut (in)</th>
                     <th className="px-3 py-2.5 text-center">Miters</th>
                     <th className="px-3 py-2.5 text-right">Qty</th>
-                    <th className="px-3 py-2.5 text-right">Yard Total</th>
-                    {showSurplus && <th className="px-3 py-2.5 text-right text-[#166534]">Surplus Est.</th>}
-                    <th className="px-3 py-2.5">{showSurplus ? "Sourcing Channel" : "Field Notes"}</th>
+                    <th className="px-3 py-2.5 text-right">Total</th>
+                    <th className="px-3 py-2.5">Field Notes</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#EAE5DA] dark:divide-zinc-900">
@@ -351,8 +279,6 @@ export function BomTable({
                       selectedPartId !== null &&
                       selectedPartId.toUpperCase() === item.part_id.toUpperCase();
                     const lineYardTotal = item.total_cost_usd * priceMultiplier;
-                    const { factor, channel } = getSurplusFactor(item.layer, item.category);
-                    const lineSurplus = lineYardTotal * factor;
 
                     return (
                       <tr
@@ -399,13 +325,8 @@ export function BomTable({
                         <td className="whitespace-nowrap px-3 py-2.5 text-right font-mono font-semibold text-[#141413] dark:text-zinc-100">
                           {formatCurrencyExact(lineYardTotal)}
                         </td>
-                        {showSurplus && (
-                          <td className="whitespace-nowrap px-3 py-2.5 text-right font-mono font-semibold text-[#166534] dark:text-emerald-400">
-                            {formatCurrencyExact(lineSurplus)}
-                          </td>
-                        )}
                         <td className="max-w-xs px-3 py-2.5 text-xs leading-snug text-[#57534E] dark:text-zinc-400">
-                          {showSurplus ? channel : item.notes}
+                          {item.notes}
                         </td>
                       </tr>
                     );
@@ -422,7 +343,7 @@ export function BomTable({
         <div>
           <div className="font-mono text-xs uppercase tracking-wider text-zinc-400">
             {layerFilter === "all" && !search
-              ? "Complete Material Estimate"
+              ? "Complete All-New Material Estimate"
               : "Filtered Material Subtotal"}
           </div>
           <div className="mt-0.5 text-xs text-zinc-300">
@@ -432,17 +353,11 @@ export function BomTable({
         </div>
         <div className="text-right">
           <div className="font-mono text-xs uppercase tracking-wider text-amber-400">
-            {showSurplus ? "Est. With West TX Surplus" : "Local Yard Total USD"}
+            Local Yard Total USD
           </div>
           <div className="font-mono text-2xl font-bold tracking-tight">
-            {formatCurrencyExact(showSurplus ? surplusTotal : grandTotal)}
+            {formatCurrencyExact(grandTotal)}
           </div>
-          {showSurplus && (
-            <div className="font-mono text-xs text-emerald-400">
-              Saves ~{formatCurrencyExact(grandTotal - surplusTotal)} vs. yard baseline (
-              {formatCurrencyExact(grandTotal)})
-            </div>
-          )}
         </div>
       </div>
     </div>

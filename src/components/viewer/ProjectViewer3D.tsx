@@ -16,6 +16,7 @@ import {
   Home,
   Layers,
   Moon,
+  Mountain,
   Pause,
   Play,
   RotateCcw,
@@ -36,6 +37,7 @@ import type {
 } from "@/types/project";
 import { ProofStatusBadge } from "@/components/ProofStatusBadge";
 import { SnappedPodsGroup } from "./SnappedPodsGroup";
+import { TerlinguaLandscape } from "./TerlinguaLandscape";
 import {
   CAMERA_PRESET_LABELS,
   CameraPreset,
@@ -120,9 +122,9 @@ function CameraRig({
       case "isometric":
       default:
         pos = [
-          d * 0.76 * explodePull,
-          Math.max(h * 0.88, d * 0.54) * explodePull + explodeLift,
-          d * 0.82 * explodePull,
+          d * 0.78 * explodePull,
+          Math.max(h * 0.62, d * 0.32) * explodePull + explodeLift,
+          d * 0.84 * explodePull,
         ];
         break;
     }
@@ -185,6 +187,7 @@ export function ProjectViewer3D({
   const [wireframe, setWireframe] = useState(false);
   const [dollhouse, setDollhouse] = useState(false);
   const [nightMode, setNightMode] = useState(false);
+  const [showLandscape, setShowLandscape] = useState(true);
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>("isometric");
   const [presetTrigger, setPresetTrigger] = useState(0);
   const [hoveredMeshName, setHoveredMeshName] = useState<string | null>(null);
@@ -289,6 +292,7 @@ export function ProjectViewer3D({
     setWireframe(false);
     setDollhouse(false);
     setNightMode(false);
+    setShowLandscape(true);
     setCameraPreset("isometric");
     setPresetTrigger((n) => n + 1);
     onSelectPart(null);
@@ -307,16 +311,18 @@ export function ProjectViewer3D({
 
   const canvasBg = nightMode
     ? "#0b1120"
-    : isDark
-      ? "#0d1117"
-      : "#eef0ec";
+    : showLandscape
+      ? "#e8d5bd"
+      : isDark
+        ? "#0d1117"
+        : "#FAF8F4";
 
   const gridScale = Math.max(24, Math.ceil(bounds.radius * 4 + (snappedPods.length > 0 ? 16 : 0)));
 
   return (
     <section
       aria-label="Interactive 3D Architectural Viewer"
-      className="relative overflow-hidden rounded-xl border border-zinc-200 bg-[#eef0ec] shadow-sm dark:border-zinc-800 dark:bg-[#0d1117]"
+      className="relative overflow-hidden rounded-xl border border-[#E2DDD2] bg-[#FAF8F4] shadow-sm dark:border-zinc-800 dark:bg-[#0d1117]"
     >
       {/* Top Toolbar: View Modes + Anti-Slop Toggles + Camera Presets */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/90 bg-white/95 px-3 py-2.5 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95 sm:px-4">
@@ -396,6 +402,20 @@ export function ProjectViewer3D({
               {nightMode ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
               <span className="hidden sm:inline">{nightMode ? "Night" : "Day"}</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => setShowLandscape((v) => !v)}
+              title="Switch between Terlingua Desert Landscape and minimal CAD Grid"
+              className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
+                showLandscape
+                  ? "border-[#C2410C] bg-[#C2410C] text-white"
+                  : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              }`}
+            >
+              <Mountain className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">{showLandscape ? "Terlingua" : "CAD Grid"}</span>
+            </button>
           </div>
         </div>
 
@@ -451,34 +471,34 @@ export function ProjectViewer3D({
           <Canvas
             shadows
             dpr={[1, 2]}
-            camera={{ position: [14, 10, 15], fov: 38, near: 0.05, far: 300 }}
+            camera={{ position: [14, 10, 15], fov: 40, near: 0.05, far: 800 }}
             onPointerMissed={() => onSelectPart(null)}
           >
             <color attach="background" args={[canvasBg]} />
 
-            {/* Anti-Slop Daylight / Dark-Sky Night Rig */}
-            <ambientLight intensity={nightMode ? 0.24 : isDark ? 0.52 : 0.65} />
+            {/* West Texas Golden-Hour Daylight / Dark-Sky Night Rig */}
+            <ambientLight intensity={nightMode ? 0.24 : showLandscape ? 0.55 : isDark ? 0.52 : 0.65} />
             <hemisphereLight
               args={[
-                nightMode ? "#475569" : "#fff7ed",
-                nightMode ? "#0f172a" : "#a8a29e",
-                nightMode ? 0.35 : 0.58,
+                nightMode ? "#475569" : showLandscape ? "#cbe2f7" : "#fff7ed",
+                nightMode ? "#0f172a" : showLandscape ? "#b87d52" : "#a8a29e",
+                nightMode ? 0.35 : showLandscape ? 0.72 : 0.58,
               ]}
             />
             <directionalLight
-              position={nightMode ? [-10, 16, -8] : [18, 24, 14]}
-              intensity={nightMode ? 0.55 : 1.75}
-              color={nightMode ? "#93c5fd" : "#fff5e4"}
+              position={nightMode ? [-14, 18, -10] : showLandscape ? [28, 22, 20] : [18, 24, 14]}
+              intensity={nightMode ? 0.58 : showLandscape ? 2.1 : 1.75}
+              color={nightMode ? "#93c5fd" : showLandscape ? "#ffeed6" : "#fff5e4"}
               castShadow
               shadow-mapSize-width={2048}
               shadow-mapSize-height={2048}
               shadow-camera-near={0.5}
-              shadow-camera-far={100}
-              shadow-camera-left={-28}
-              shadow-camera-right={28}
-              shadow-camera-top={28}
-              shadow-camera-bottom={-28}
-              shadow-bias={-0.0004}
+              shadow-camera-far={130}
+              shadow-camera-left={-38}
+              shadow-camera-right={38}
+              shadow-camera-top={38}
+              shadow-camera-bottom={-38}
+              shadow-bias={-0.0003}
             />
             {nightMode && (
               <pointLight
@@ -489,41 +509,53 @@ export function ProjectViewer3D({
               />
             )}
 
-            {/* Zero-CDN Procedural Architectural Environment */}
+            {/* Zero-CDN Procedural Architectural & Desert Bounce Environment */}
             <Environment resolution={128}>
               <Lightformer
                 form="rect"
                 intensity={nightMode ? 0.4 : 1.8}
-                position={[0, 10, 5]}
-                scale={[20, 10, 1]}
-                color={nightMode ? "#60a5fa" : "#fff8eb"}
+                position={[0, 12, 6]}
+                scale={[22, 12, 1]}
+                color={nightMode ? "#60a5fa" : "#fff6e5"}
+              />
+              <Lightformer
+                form="rect"
+                intensity={nightMode ? 0.15 : 0.95}
+                position={[0, -6, 0]}
+                rotation={[-Math.PI / 2, 0, 0]}
+                scale={[24, 24, 1]}
+                color={nightMode ? "#1e293b" : "#c99464"}
               />
               <Lightformer
                 form="ring"
-                intensity={nightMode ? 0.25 : 0.8}
+                intensity={nightMode ? 0.25 : 0.85}
                 position={[-10, 6, -10]}
                 scale={12}
-                color="#cbd5e1"
+                color="#bae6fd"
               />
             </Environment>
 
-            {/* Architectural Ground Grid & Contact Shadows */}
-            <Grid
-              position={[0, 0.002, 0]}
-              args={[gridScale, gridScale]}
-              cellSize={1}
-              cellThickness={0.5}
-              cellColor={nightMode || isDark ? "#27303f" : "#d6d3cb"}
-              sectionSize={4}
-              sectionThickness={1}
-              sectionColor={nightMode || isDark ? "#3b475c" : "#b8b3a8"}
-              fadeDistance={Math.max(36, bounds.radius * 5)}
-              fadeStrength={1.5}
-              infiniteGrid
-            />
+            {/* Terlingua / Chihuahuan Desert 3D Landscape or Architectural CAD Grid */}
+            {showLandscape ? (
+              <TerlinguaLandscape bounds={bounds} nightMode={nightMode} />
+            ) : (
+              <Grid
+                position={[0, 0.002, 0]}
+                args={[gridScale, gridScale]}
+                cellSize={1}
+                cellThickness={0.5}
+                cellColor={nightMode || isDark ? "#27303f" : "#d6d3cb"}
+                sectionSize={4}
+                sectionThickness={1}
+                sectionColor={nightMode || isDark ? "#3b475c" : "#b8b3a8"}
+                fadeDistance={Math.max(36, bounds.radius * 5)}
+                fadeStrength={1.5}
+                infiniteGrid
+              />
+            )}
             <ContactShadows
               position={[0, 0.005, 0]}
-              opacity={nightMode ? 0.35 : 0.42}
+              opacity={nightMode ? 0.35 : 0.4}
               scale={Math.max(20, bounds.radius * 3.5)}
               blur={2.2}
               far={Math.max(12, bounds.height * 2)}
@@ -577,8 +609,8 @@ export function ProjectViewer3D({
               enableDamping
               dampingFactor={0.08}
               minDistance={Math.max(1.2, bounds.radius * 0.25)}
-              maxDistance={Math.max(38, bounds.radius * 6.5)}
-              maxPolarAngle={Math.PI / 2 - 0.02}
+              maxDistance={Math.max(45, bounds.radius * 5.5)}
+              maxPolarAngle={Math.PI / 2 - 0.04}
               target={[0, bounds.height * 0.44, 0]}
             />
             <CameraRig

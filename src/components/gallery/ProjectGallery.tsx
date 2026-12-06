@@ -129,8 +129,8 @@ export function ProjectGallery({
             </h1>
             <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-[#57534E] dark:text-zinc-400 sm:text-[15px]">
               Every design includes an interactive 3D model, IRC/ASCE structural calculations,
-              and a real shopping list priced from West Texas lumber yards and surplus — refined
-              against our own cabin build in Brewster County.
+              and a real shopping list priced with all-new materials from West Texas lumber yards —
+              refined against our own cabin build in Brewster County.
             </p>
 
             {/* 2 Clear Hero CTAs + Subtle Agent Link */}
