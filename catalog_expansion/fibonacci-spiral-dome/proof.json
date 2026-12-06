@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "fibonacci-spiral-dome",
+  "version": "2.0-hardened",
+  "standards": [
+    "2021 IRC",
+    "AWC NDS 2024 (SYP #2)",
+    "ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+  ],
+  "v2_audit_fixes": [
+    "Added 6 concentric rings of 2x4 SYP #2 stepped roof purlins @ 24\" OC to eliminate twisted-rafter OSB/metal oil-canning and create a 3.5\" vented cold-roof channel above uncompressed R-30 batts",
+    "Replaced impossible 6\" node bolts and 6\" ply screws with 1/2\"x24\" HDG threaded rods + 3\"x3\" BP bearing plates at all 16 crossings and 4\" SDWS22400DB lamination screws",
+    "Doubled Simpson H10A ties (2 per rafter = 32) to fix F1 outward thrust overload (DCR 1.007 -> 0.504)",
+    "Corrected 26ga R-Panel trapezoid nesting to 24x 12'-0\" panels (07020150) + full 299 lf of 16-hip flashing trim",
+    "Added missing +22 Quikrete bags (94 total), 64x LUS28Z floor joist hangers, and frameless IGU sill pans/setting blocks"
+  ],
+  "checks": [
+    {
+      "id": "CHK-01",
+      "name": "Rafter Combined Bending + Axial (NDS 3.9.2)",
+      "demand": "fb=797 psi, fc=22 psi",
+      "capacity": "Fb'=938, Fc'=1238",
+      "dcr": 0.859,
+      "status": "PASS"
+    },
+    {
+      "id": "CHK-02",
+      "name": "Rafter Body Horizontal Shear (NDS 3.4.2)",
+      "demand": "95.0 psi (V=3207 lb)",
+      "capacity": "218.8 psi",
+      "dcr": 0.434,
+      "status": "PASS"
+    },
+    {
+      "id": "CHK-03",
+      "name": "Reciprocal Notch Shear (NDS 3.4.3.2, 1.0\" notch)",
+      "demand": "R_rec=3293 lb",
+      "capacity": "Vr'=5584 lb",
+      "dcr": 0.59,
+      "status": "PASS"
+    },
+    {
+      "id": "CHK-04",
+      "name": "Reciprocal Bearing Perp-to-Grain (NDS 3.10)",
+      "demand": "51.3 psi",
+      "capacity": "565 psi",
+      "dcr": 0.091,
+      "status": "PASS"
+    },
+    {
+      "id": "CHK-05",
+      "name": "Rafter Live-Load Deflection (IRC L/240)",
+      "demand": "0.20 in",
+      "capacity": "0.74 in",
+      "dcr": 0.277,
+      "status": "PASS"
+    },
+    {
+      "id": "CHK-06",
+      "name": "Ring-Beam Hoop Tension (2x Simpson LSTA24/vertex)",
+      "demand": "1484 lb",
+      "capacity": "2470 lb",
+      "dcr": 0.601,
+      "status": "PASS"
+    },
+    {
+      "id": "CHK-07",
+      "name": "Rafter-to-Ring Outward Thrust (2x H10A F1 Lateral)",
+      "demand": "579 lb",
+      "capacity": "1,130 lb (2x H10A)",
+      "dcr": 0.513,
+      "status": "PASS"
+    },
+    {
+      "id": "CHK-08",
+      "name": "Wind Uplift at Ring Beam (ASCE 7-22, 2x H10A)",
+      "demand": "271 lb",
+      "capacity": "2,210 lb (2x H10A)",
+      "dcr": 0.122,
+      "status": "PASS"
+    },
+    {
+      "id": "CHK-09",
+      "name": "Reciprocal Node Lock (1/2\"x24\" HDG Rod + BP Plate)",
+      "demand": "271 lb uplift",
+      "capacity": "3,887 lb ASD",
+      "dcr": 0.07,
+      "status": "PASS"
+    },
+    {
+      "id": "CHK-10",
+      "name": "3-Ply Lamination Shear (SDWS22400DB 4\" Screws)",
+      "demand": "1098 lb/ply",
+      "capacity": "2,430 lb (6 screws)",
+      "dcr": 0.452,
+      "status": "PASS"
+    },
+    {
+      "id": "CHK-11",
+      "name": "Stepped 2x4 Roof Purlins @ 24\" OC (5.17' eave span)",
+      "demand": "851 psi",
+      "capacity": "1,375 psi",
+      "dcr": 0.619,
+      "status": "PASS"
+    },
+    {
+      "id": "CHK-12",
+      "name": "Floor Joists 2x8 SYP #2 @ 16\" OC (6.0' max span)",
+      "demand": "6.00 ft",
+      "capacity": "12.25 ft",
+      "dcr": 0.24,
+      "status": "PASS"
+    },
+    {
+      "id": "CHK-13",
+      "name": "Perimeter Floor Girder (2-ply 2x10 PT, 4.68' span)",
+      "demand": "115 psi",
+      "capacity": "800 psi",
+      "dcr": 0.144,
+      "status": "PASS"
+    },
+    {
+      "id": "CHK-14",
+      "name": "Perimeter Pier Soil Bearing (16\"x16\" footing)",
+      "demand": "1232 psf",
+      "capacity": "2,000 psf",
+      "dcr": 0.616,
+      "status": "PASS"
+    },
+    {
+      "id": "CHK-15",
+      "name": "Lateral Wind Shearwall (IRC R602.10 19/32\" T1-11)",
+      "demand": "5836 lb ASD",
+      "capacity": "10070 lb",
+      "dcr": 0.58,
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "total_checks": 15,
+    "passed": 15,
+    "failed": 0,
+    "max_dcr": 0.859
+  }
+}

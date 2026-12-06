@@ -1,0 +1,77 @@
+{
+  "slug": "ocotillo-24-hyperboloid",
+  "name": "Ocotillo-24 Hyperboloid Pavilion",
+  "version": "1.0",
+  "status": "verified",
+  "category": "sculpture",
+  "architecture": "hyperboloid",
+  "tagline": "Doubly-Ruled Straight-Lumber Diagrid Desert Cabin & Stargazing Tower",
+  "conditioned": true,
+  "dark_sky_compliant": true,
+  "irc_permit_exempt": false,
+  "catalog_tier": "flagship_expansion",
+  "dimensions": {
+    "footprint_sqft": 380.1,
+    "width_ft": 22.0,
+    "length_ft": 22.0,
+    "peak_height_ft": 18.5,
+    "roof_pitch_deg": 0.0,
+    "roof_area_sqft": 254.5
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "Terlingua",
+    "wind_v_ult_mph": 115.0,
+    "exposure": "C",
+    "ground_snow_psf": 10,
+    "soil_class": "sedimentary_rock_caliche"
+  },
+  "structural_members": [],
+  "foundation": {
+    "type": "concrete_pier"
+  },
+  "envelope": {
+    "climate_zone": "3B"
+  },
+  "offgrid": {
+    "exterior_cct_kelvin": 2700,
+    "exterior_fully_shielded": true
+  },
+  "cost_summary": {
+    "shell_usd": 19179.6,
+    "shell_per_sf_floor": 55.37,
+    "turnkey_offgrid_usd": 25143.6,
+    "turnkey_per_sf_floor": 72.59,
+    "lumber_unit_rate_per_bf": 1.38,
+    "skin_unit_rate_per_sf": 4.65
+  },
+  "metrics": {
+    "total_material_cost_usd": 19179.6,
+    "cost_per_sqft_usd": 50.46,
+    "total_weight_lb": 10642.8,
+    "trailer_trips_7k_gvwr": 3,
+    "lumber_waste_pct": 5.2,
+    "estimated_build_hours": 121.6,
+    "glb_nodes": 5,
+    "glb_bytes": 168628,
+    "bom_line_count": 10,
+    "shell_cost_usd": 19179.6,
+    "shell_per_sqft_usd": 50.46,
+    "turnkey_cost_usd": 25143.6,
+    "turnkey_per_sqft_usd": 66.15
+  },
+  "realism": {
+    "solo_feasible": true,
+    "heaviest_single_lift_lb": 59.4,
+    "longest_member_ft": 20.0,
+    "vehicle_class": "16' Utility Trailer (20-ft straight stock)",
+    "tool_tier": "Circular Saw + Drill Press Jig + Gin Pole",
+    "permit_threshold": "Unincorporated / Permit Required (>200 sq ft)",
+    "score": "9.4/10"
+  },
+  "has_shop_drawing": false,
+  "is_flagship": false,
+  "building_class": "conditioned_dwelling",
+  "governing_check_id": "IECC-1",
+  "governing_check_label": "Desert Envelope (R-30 Roof / SHGC 0.25)"
+}

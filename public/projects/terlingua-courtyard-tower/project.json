@@ -1,0 +1,148 @@
+{
+  "slug": "terlingua-courtyard-tower",
+  "name": "Terlingua Courtyard Residence + 2-Story Tower & Roof Terrace",
+  "version": "1.0",
+  "status": "verified",
+  "category": "off_grid_cabin",
+  "architecture": "offgrid_courtyard_2story",
+  "tagline": "528 sq ft Terlingua / Big Bend engineered off grid cabin (115 mph Exposure C).",
+  "conditioned": true,
+  "dark_sky_compliant": true,
+  "irc_permit_exempt": false,
+  "catalog_tier": "flagship_expansion",
+  "dimensions": {
+    "footprint_sqft": 528.0,
+    "conditioned_sqft": 720,
+    "roof_terrace_sqft": 288,
+    "courtyard_sqft": 320,
+    "total_livable_sqft": 1328,
+    "wing_a_ft": [
+      12.0,
+      28.0
+    ],
+    "tower_ft": [
+      12.0,
+      16.0
+    ],
+    "tower_height_ft": 21.5,
+    "roof_pitch_deg": 7.13,
+    "roof_area_sqft": 560,
+    "width_ft": 12.0,
+    "length_ft": 28.0,
+    "peak_height_ft": 21.5
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "terlingua",
+    "elevation_ft": 2894,
+    "wind_v_ult_mph": 115.0,
+    "exposure": "C",
+    "ground_snow_psf": 10.0,
+    "soil_class": "sand_silty_sand"
+  },
+  "structural_members": [
+    {
+      "id": "wingA_floor_joists_12ft",
+      "role": "floor_joist",
+      "size": "2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 11.5,
+      "spacing_in": 16
+    },
+    {
+      "id": "roof_terrace_joists_40psf",
+      "role": "floor_joist",
+      "size": "2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 11.5,
+      "spacing_in": 16
+    },
+    {
+      "id": "tower_rafters_2x10x16",
+      "role": "rafter",
+      "size": "2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 11.75,
+      "spacing_in": 24.0
+    },
+    {
+      "id": "terrace_french_door_hdr",
+      "role": "header",
+      "size": "2-2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 6.25,
+      "spacing_in": 0.0
+    }
+  ],
+  "foundation": {
+    "pier_diameter_in": 16,
+    "pier_depth_in": 24,
+    "pier_count": 20,
+    "total_gravity_load_lb": 42000,
+    "roof_dead_load_psf": 8,
+    "connection_tributary_sqft": 24
+  },
+  "envelope": {
+    "wall_area_sqft": 1240,
+    "window_area_sqft": 132,
+    "wall_r": 20.0,
+    "roof_r": 40.0,
+    "floor_r": 25.0,
+    "window_u": 0.28,
+    "window_shgc": 0.23
+  },
+  "offgrid": {
+    "daily_kwh": 10.0,
+    "autonomy_days": 1.6,
+    "bedrooms": 2,
+    "exterior_cct_kelvin": 2700,
+    "exterior_fully_shielded": true
+  },
+  "cost_summary": null,
+  "metrics": {
+    "total_material_cost_usd": 19042.53,
+    "cost_per_sqft_usd": 36.07,
+    "total_weight_lb": 14784.0,
+    "trailer_trips_7k_gvwr": 4,
+    "lumber_waste_pct": 5.2,
+    "estimated_build_hours": 169.0,
+    "glb_nodes": 1,
+    "glb_bytes": 28332,
+    "bom_line_count": 68,
+    "shell_cost_usd": 19042.53,
+    "shell_per_sqft_usd": 36.07,
+    "turnkey_cost_usd": 30840.55,
+    "turnkey_per_sqft_usd": 58.41
+  },
+  "realism": {
+    "solo_feasible": false,
+    "heaviest_single_lift_lb": 115,
+    "longest_member_ft": 20,
+    "vehicle_class": "Flatbed Lumber Delivery (McCoy's Alpine)",
+    "tool_tier": "2-Person Crew + Framing Nailer + Scaffolding",
+    "permit_threshold": "Unincorporated / Permit Required (>200 sq ft)"
+  },
+  "has_shop_drawing": true,
+  "layers": [
+    "foundation_piers",
+    "framing_floor",
+    "framing_walls_l1",
+    "framing_terrace_l2",
+    "framing_tower_l2",
+    "framing_tower_roof",
+    "epdm_terrace_and_railing",
+    "courtyard_windwall",
+    "siding_metal",
+    "roofing_26ga",
+    "plumbing_2bath",
+    "electrical_solar"
+  ],
+  "is_flagship": false,
+  "building_class": "conditioned_dwelling",
+  "governing_check_id": "foundation_bearing",
+  "governing_check_label": "20x 16\" piers"
+}

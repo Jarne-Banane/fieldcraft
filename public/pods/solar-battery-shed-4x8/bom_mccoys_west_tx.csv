@@ -1,0 +1,18 @@
+sku,item,category,qty,unit,unit_price_usd,ext_price_usd,normalized_unit_cost,vendor,notes
+010200,2x6x8 SYP No.2 Framing Lumber (Floor Joists & Rim),Framing,9,ea,6.59,59.31,$0.82/bf,McCoy's Alpine TX,Floor platform & ledger
+013256-24,2x4x8 KD Stud Grade Framing Lumber (Walls & Rafters),Framing,28,ea,4.79,134.12,$0.90/bf,McCoy's Alpine TX,16 in OC 2x4 walls + mono-slope rafters
+0210072,23/32 in x 4x8 AdvanTech T&G Subfloor Panel,Sheathing,1,sheet,61.00,61.00,$1.91/sf,McCoy's Alpine TX,Moisture-resistant structural battery floor
+021003,7/16 in x 4x8 OSB Wall & Roof Sheathing,Sheathing,7,sheet,13.00,91.00,$0.41/sf,McCoy's Alpine TX,Walls + mono-slope roof deck (224 sf)
+TX-INS-R13,R-13 Kraft-Faced Fiberglass Wall Batt (40 sf/roll),Insulation,4,roll,28.50,114.00,$0.71/sf,McCoy's Alpine TX,Thermal buffer for LiFePO4 cells
+TX-INS-R19,R-19 Unfaced Fiberglass Floor/Roof Batt (49 sf/roll),Insulation,2,roll,42.00,84.00,$0.86/sf,McCoy's Alpine TX,Floor & mono-slope ceiling cavity
+TX-MET-26G,26-Ga Galvalume R-Panel Metal Roofing (3x10 ft),Roofing,4,panel,36.50,146.00,$1.22/sf,West Texas Metal / McCoy's,Includes ridge/eave trim & neoprene screws
+TX-PIER-6,Precast Concrete Deck Block / Pier + 4x4 PT Short Posts,Foundation,6,ea,18.50,111.00,N/A,McCoy's Alpine TX,Elevated 8 in above desert sheet-flow
+TX-DOOR-36,36x80 Insulated Steel Exterior Utility Door + Lockset,Enclosure,1,ea,285.00,285.00,$14.25/sf,McCoy's Alpine TX,Weatherstripped outward-swing access
+TX-VENT-12,Thermostatic 12V/120V Exhaust Fan + Filtered Louver Kit,Thermal,1,kit,145.00,145.00,N/A,West Texas Supply,Summer inverter heat rejection (>95 F)
+Freedom-Pro-16K-48,SunGoldPower Freedom Pro 16K-48 16kW 48V Hybrid Inverter (UL 1741),Solar/BOS,1,ea,2699.00,2699.00,N/A,SunGoldPower / Off-Grid,Replaces rejected dual PowMr FU12-248P
+ECO-LFP4810002,Eco-Worthy Cubix100 51.2V 100Ah (5.12 kWh) Server Rack LiFePO4,Battery,6,ea,598.00,3588.00,$116.80/kWh,Eco-Worthy Direct,30.72 kWh base (expandable to 8 units / 40.96 kWh)
+ECO-RACK-8U,8-Slot Server Rack Enclosure w/ Integrated 600A Bus Bars,Battery,1,ea,262.00,262.00,N/A,Eco-Worthy / Direct,Holds 6-8x 51.2V packs cleanly
+BOS-DC-AC,"Class-T 400A Fuse, 2/0 AWG Copper Cables, PV Disconnect, 100A Subpanel",Electrical BOS,1,lot,685.00,685.00,N/A,West Texas Elec / Online,NEC 690/706 compliant disconnects & SPD
+COND-PVC-125,1-1/4 in Sch 40 PVC Conduit + #2 Al SER/USE-2 Feeder (35 ft),Feeder,1,lot,240.00,240.00,$6.86/lf,McCoy's Alpine TX,100A 240V buried feeder to cabin main panel
+FAST-LOT-1,"Simpson Ties, #9 Structural Screws, Flashing Tape, Caulk",Hardware,1,lot,165.00,165.00,N/A,McCoy's Alpine TX,115 mph ASCE 7-22 desert wind tie-downs
+TOTAL,solar-battery-shed-4x8 Landed Material Subtotal,,,,,8869.43,,West Texas / Online,Excludes TX sales tax & local haul-in

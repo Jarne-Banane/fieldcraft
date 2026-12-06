@@ -1,0 +1,184 @@
+{
+  "project_slug": "desert-micro-shelter",
+  "project_name": "Mojave 8x8 Micro-Shelter (v2.1 McCoy's Value-Engineered)",
+  "engine_version": "2.1.0",
+  "overall_status": "PASS",
+  "summary": {
+    "total": 7,
+    "total_checks": 7,
+    "passed": 7,
+    "warned": 0,
+    "warnings": 0,
+    "failed": 0,
+    "max_dcr": 0.802
+  },
+  "checks": [
+    {
+      "check_id": "floor_joists_8ft",
+      "category": "framing_span",
+      "status": "PASS",
+      "dcr": 0.802,
+      "message": "2x8 SYP #2 @ 24\" o.c.: 7.75 ft vs max 9-8",
+      "code_ref": "2021 IRC Table R502.3.1(2) (Floor Joists \u2014 Living Areas (40 psf Live, 10 psf Dead, L/360))",
+      "details": {
+        "status": "PASS",
+        "member": "2x8 SYP #2 @ 24\" o.c.",
+        "actual_span_ft": 7.75,
+        "max_span_ft": 9.667,
+        "max_span_display": "9-8",
+        "dcr": 0.802,
+        "code_ref": "2021 IRC Table R502.3.1(2) (Floor Joists \u2014 Living Areas (40 psf Live, 10 psf Dead, L/360))",
+        "source_url": "https://codes.iccsafe.org/s/IRC2021P3/part-iii-building-planning-and-construction/IRC2021P3-Pt03-Ch05-SecR502.3.1"
+      }
+    },
+    {
+      "check_id": "shed_rafters_8ft",
+      "category": "framing_span",
+      "status": "PASS",
+      "dcr": 0.575,
+      "message": "2x8 SYP #2 @ 24\" o.c.: 8.0 ft vs max 13-11",
+      "code_ref": "2021 IRC Table R802.4.1(2) (Rafters \u2014 Ceiling Attached (20 psf Roof Live, 10 psf Dead, L/240))",
+      "details": {
+        "status": "PASS",
+        "member": "2x8 SYP #2 @ 24\" o.c.",
+        "actual_span_ft": 8.0,
+        "max_span_ft": 13.917,
+        "max_span_display": "13-11",
+        "exceeds_26ft": false,
+        "dcr": 0.575,
+        "code_ref": "2021 IRC Table R802.4.1(2) (Rafters \u2014 Ceiling Attached (20 psf Roof Live, 10 psf Dead, L/240))",
+        "source_url": "https://codes.iccsafe.org/s/IRC2021P3/part-iii-building-planning-and-construction/IRC2021P3-Pt03-Ch08-SecR802.4.1"
+      }
+    },
+    {
+      "check_id": "entry_header",
+      "category": "header_span",
+      "status": "PASS",
+      "dcr": 0.542,
+      "message": "2-2x6 (exterior, roof_and_ceiling): 3.25 ft vs max 6-0 (1 jack/end)",
+      "code_ref": "2021 IRC Table R602.7(1)",
+      "details": {
+        "status": "PASS",
+        "header": "2-2x6 (exterior, roof_and_ceiling)",
+        "building_width_ft": 8,
+        "actual_span_ft": 3.25,
+        "max_span_ft": 6.0,
+        "max_span_display": "6-0",
+        "jack_studs_each_end": 1,
+        "unbraced_top_070_applied": false,
+        "dcr": 0.542,
+        "code_ref": "2021 IRC Table R602.7(1)",
+        "source_url": "https://codes.iccsafe.org/s/IRC2021P2/chapter-6-wall-construction/IRC2021P2-Pt03-Ch06-SecR602.7"
+      }
+    },
+    {
+      "check_id": "wind_uplift_asce",
+      "category": "wind_load",
+      "status": "PASS",
+      "dcr": null,
+      "message": "qh=25.92 psf | Z1/Z2/Z3=9.6/17.53/24.13 psf | Z2 tie=280.5 lb (Simpson H2.5A hurricane tie (~600 lb uplift rated)) | Lateral shear=1263.8 lb",
+      "code_ref": "ASCE 7-22 Eq. 26.10-1 (Zones 1/2/3 + Lateral) & IRC R602.10",
+      "details": {
+        "v_ult_mph": 115,
+        "exposure": "C",
+        "Kz": 0.85,
+        "Ke": 0.901,
+        "Kd": 0.85,
+        "qh_psf": 25.92,
+        "zone1_field_asd_psf": 9.6,
+        "zone2_edge_asd_psf": 17.53,
+        "zone3_corner_asd_psf": 24.13,
+        "overhang_asd_psf": 21.76,
+        "net_uplift_asd_psf": 17.53,
+        "uplift_per_connection_lb": 280.5,
+        "lateral_base_shear_lb": 1263.8,
+        "min_braced_wall_length_ft": 5.06,
+        "tie_recommendation": "Simpson H2.5A hurricane tie (~600 lb uplift rated)",
+        "code_ref": "ASCE 7-22 Eq. 26.10-1 (Zones 1/2/3 + Lateral) & IRC R602.10"
+      }
+    },
+    {
+      "check_id": "foundation_bearing",
+      "category": "foundation",
+      "status": "PASS",
+      "dcr": 0.705,
+      "message": "4x 12\" piers: 1410.5 psf vs 2000 psf (11 bags 80lb)",
+      "code_ref": "2021 IRC Table R401.4.1",
+      "details": {
+        "pier_diameter_in": 12,
+        "pier_depth_in": 24,
+        "pier_count": 4,
+        "pier_dead_weight_each_lb": 227.8,
+        "total_pier_ballast_lb": 911.1,
+        "concrete_80lb_bags_total": 11,
+        "soil_class": "Sand, silty sand, clayey sand, silty/clayey gravel (SW, SP, SM, SC, GM, GC)",
+        "allowable_bearing_psf": 2000,
+        "actual_bearing_psf": 1410.5,
+        "bearing_dcr": 0.705,
+        "bearing_status": "PASS",
+        "code_ref": "2021 IRC Table R401.4.1"
+      }
+    },
+    {
+      "check_id": "thermal_iecc_3b",
+      "category": "thermal_envelope",
+      "status": "PASS",
+      "dcr": null,
+      "message": "Unconditioned dry shelter \u2014 exempt from 2021 IECC R402 conditioned-envelope R-values (IECC R101.2 N/A)",
+      "code_ref": "2021 IECC Section R101.2 (Unconditioned Exemption)",
+      "details": {
+        "conditioned": false,
+        "iecc_exempt": true
+      }
+    },
+    {
+      "check_id": "brewster_dark_sky",
+      "category": "ordinance",
+      "status": "PASS",
+      "dcr": null,
+      "message": "Exterior lighting 2700K, shielded=True",
+      "code_ref": "Brewster County Outdoor Lighting Ordinance (2021)",
+      "details": {
+        "solar": {
+          "daily_kwh": 4.0,
+          "pv_kw_annual_avg": 0.96,
+          "pv_kw_winter_safe": 1.67,
+          "panels_400w_winter_safe": 5,
+          "lifepo4_battery_kwh": 9.41,
+          "server_rack_5kwh_units": 2
+        },
+        "rainwater": {
+          "location": "terlingua",
+          "annual_precip_in": 12.13,
+          "annual_harvest_gal": 411.0,
+          "monthly_harvest_gal": {
+            "Jan": 14.6,
+            "Feb": 13.6,
+            "Mar": 11.2,
+            "Apr": 18.3,
+            "May": 28.1,
+            "Jun": 59.0,
+            "Jul": 71.5,
+            "Aug": 61.0,
+            "Sep": 57.6,
+            "Oct": 46.1,
+            "Nov": 14.2,
+            "Dec": 15.9
+          }
+        },
+        "septic_tceq": {
+          "design_flow_gpd": 180,
+          "min_tank_gal": 750,
+          "code_ref": "Texas TCEQ 30 TAC \u00a7285.91(3) Table III"
+        },
+        "dark_sky": {
+          "status": "PASS",
+          "cct_kelvin": 2700,
+          "max_cct_kelvin": 2700,
+          "fully_shielded": true,
+          "code_ref": "Brewster County Outdoor Lighting Ordinance (2021)"
+        }
+      }
+    }
+  ]
+}

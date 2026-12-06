@@ -1,0 +1,224 @@
+{
+  "metadata": {
+    "code": "2021 International Residential Code (IRC)",
+    "sources": [
+      {
+        "label": "2021 IRC Section R602.3 \u2014 ICC Digital Codes",
+        "url": "https://codes.iccsafe.org/s/IRC2021P2/part-iii-building-planning-and-construction/IRC2021P2-Pt03-Ch06-SecR602.3"
+      },
+      {
+        "label": "2021 IRC Section R602.3.1 \u2014 ICC Digital Codes",
+        "url": "https://codes.iccsafe.org/s/IRC2021P2/chapter-6-wall-construction/IRC2021P2-Pt03-Ch06-SecR602.3.1"
+      },
+      {
+        "label": "2021 IRC Section R503.2.1.1 \u2014 ICC Digital Codes",
+        "url": "https://codes.iccsafe.org/s/IRC2021P2/part-iii-building-planning-and-construction/IRC2021P2-Pt03-Ch05-SecR503.2.1.1"
+      }
+    ]
+  },
+  "wall_studs_R602_3_5": {
+    "2x4": {
+      "bearing_max_height_ft": 10,
+      "roof_and_ceiling_only_oc_in": 24,
+      "one_floor_roof_ceiling_oc_in": 16,
+      "two_floors_roof_ceiling_oc_in": null,
+      "one_floor_only_oc_in": 24,
+      "nonbearing_max_height_ft": 14,
+      "nonbearing_max_oc_in": 24,
+      "habitable_attic_max_roof_span_ft": 32
+    },
+    "2x6": {
+      "bearing_max_height_ft": 10,
+      "roof_and_ceiling_only_oc_in": 24,
+      "one_floor_roof_ceiling_oc_in": 24,
+      "two_floors_roof_ceiling_oc_in": 16,
+      "one_floor_only_oc_in": 24,
+      "nonbearing_max_height_ft": 20,
+      "nonbearing_max_oc_in": 24,
+      "r602_3_1_exception2_tall_wall_ft_16oc": 18,
+      "r602_3_1_exception2_tall_wall_ft_12oc": 20
+    }
+  },
+  "wood_structural_panels_R503_2_1_1_1": [
+    {
+      "span_rating": "24/0",
+      "min_nominal_in": [
+        "3/8"
+      ],
+      "roof_ll_16oc_psf": 100,
+      "roof_ll_24oc_psf": 30,
+      "max_roof_span_edge_support_in": 24,
+      "max_roof_span_no_edge_support_in": 20,
+      "max_subfloor_span_in": 0
+    },
+    {
+      "span_rating": "24/16",
+      "min_nominal_in": [
+        "7/16"
+      ],
+      "roof_ll_16oc_psf": 100,
+      "roof_ll_24oc_psf": 40,
+      "max_roof_span_edge_support_in": 24,
+      "max_roof_span_no_edge_support_in": 24,
+      "max_subfloor_span_in": 16
+    },
+    {
+      "span_rating": "32/16",
+      "min_nominal_in": [
+        "15/32",
+        "1/2"
+      ],
+      "roof_ll_16oc_psf": 180,
+      "roof_ll_24oc_psf": 70,
+      "max_roof_span_edge_support_in": 32,
+      "max_roof_span_no_edge_support_in": 28,
+      "max_subfloor_span_in": 16
+    },
+    {
+      "span_rating": "40/20",
+      "min_nominal_in": [
+        "19/32",
+        "5/8"
+      ],
+      "roof_ll_16oc_psf": 305,
+      "roof_ll_24oc_psf": 130,
+      "max_roof_span_edge_support_in": 40,
+      "max_roof_span_no_edge_support_in": 32,
+      "max_subfloor_span_in": 20
+    },
+    {
+      "span_rating": "48/24",
+      "min_nominal_in": [
+        "23/32",
+        "3/4"
+      ],
+      "roof_ll_16oc_psf": null,
+      "roof_ll_24oc_psf": 175,
+      "max_roof_span_edge_support_in": 48,
+      "max_roof_span_no_edge_support_in": 36,
+      "max_subfloor_span_in": 24
+    }
+  ],
+  "fastening_schedule_R602_3_1": [
+    {
+      "irc_item": "2",
+      "connection": "Ceiling joists to top plate",
+      "fasteners": "4-8d box (2.5x0.113) or 3-8d common (2.5x0.131) or 3-10d box (3x0.128)",
+      "method": "Toe nail per joist"
+    },
+    {
+      "irc_item": "3",
+      "connection": "Ceiling joist laps over partitions",
+      "fasteners": "4-10d box or 3-16d common (3.5x0.162)",
+      "method": "Face nail"
+    },
+    {
+      "irc_item": "5",
+      "connection": "Collar tie to rafter",
+      "fasteners": "4-10d box or 3-10d common (3x0.148)",
+      "method": "Face nail each rafter"
+    },
+    {
+      "irc_item": "6",
+      "connection": "Rafter or roof truss to plate",
+      "fasteners": "3-16d box or 3-10d common or 4-10d box",
+      "method": "2 toe nails one side + 1 opposite side (add hurricane tie for high wind)"
+    },
+    {
+      "irc_item": "7",
+      "connection": "Roof rafters to ridge/valley/hip",
+      "fasteners": "Toe: 3-10d common / 4-16d box; End: 2-16d common / 3-16d box",
+      "method": "Toe nail or end nail per rafter"
+    },
+    {
+      "irc_item": "8",
+      "connection": "Stud to stud (non-braced)",
+      "fasteners": "16d common @ 24\" o.c. or 10d box @ 16\" o.c.",
+      "method": "Face nail"
+    },
+    {
+      "irc_item": "9",
+      "connection": "Stud to stud & corner studs (braced wall)",
+      "fasteners": "16d common @ 16\" o.c. or 16d box @ 12\" o.c.",
+      "method": "Face nail"
+    },
+    {
+      "irc_item": "10",
+      "connection": "Built-up header (2x to 2x with 1/2\" spacer)",
+      "fasteners": "16d common @ 16\" o.c. each edge or 16d box @ 12\" o.c.",
+      "method": "Face nail each edge"
+    },
+    {
+      "irc_item": "12",
+      "connection": "Full-height stud to end of header",
+      "fasteners": "3-16d common or 4-16d box",
+      "method": "End nail"
+    },
+    {
+      "irc_item": "13",
+      "connection": "Double top plate (plate to plate)",
+      "fasteners": "16d common @ 16\" o.c. or 10d box @ 12\" o.c.",
+      "method": "Face nail"
+    },
+    {
+      "irc_item": "14",
+      "connection": "Double top plate splice",
+      "fasteners": "8-16d common or 12-16d box each side of joint",
+      "method": "Face nail (min 24\" lap)"
+    },
+    {
+      "irc_item": "15",
+      "connection": "Bottom (sole) plate to joist/rim (non-braced)",
+      "fasteners": "16d common @ 16\" o.c. or 16d box @ 12\" o.c.",
+      "method": "Face nail"
+    },
+    {
+      "irc_item": "16",
+      "connection": "Bottom (sole) plate to joist/rim (braced wall)",
+      "fasteners": "2-16d common or 3-16d box @ 16\" o.c.",
+      "method": "Face nail"
+    },
+    {
+      "irc_item": "17",
+      "connection": "Top or bottom plate to stud",
+      "fasteners": "End: 2-16d common / 3-16d box; Toe: 4-8d common / 3-16d box",
+      "method": "End nail or toe nail per stud"
+    },
+    {
+      "irc_item": "18",
+      "connection": "Top plates, laps at corners & intersections",
+      "fasteners": "2-16d common or 3-10d box",
+      "method": "Face nail"
+    },
+    {
+      "irc_item": "22",
+      "connection": "Floor joist to sill, top plate, or girder",
+      "fasteners": "3-8d common or 4-8d box or 3-10d box",
+      "method": "Toe nail"
+    },
+    {
+      "irc_item": "23",
+      "connection": "Rim/band joist or blocking to sill/top plate",
+      "fasteners": "8d common @ 6\" o.c. or 8d box @ 4\" o.c.",
+      "method": "Toe nail"
+    },
+    {
+      "irc_item": "27",
+      "connection": "Band or rim joist to joist",
+      "fasteners": "3-16d common or 4-10d box",
+      "method": "End nail"
+    },
+    {
+      "irc_item": "31-32",
+      "connection": "Wood structural panel roof sheathing (3/8\"-3/4\")",
+      "fasteners": "8d common (2.5x0.131) or RSRS-01 (2-3/8x0.113 ring shank)",
+      "method": "6\" o.c. edges / 6\" o.c. field (4\" o.c. within 48\" of edges/ridge if Vult > 110 mph Exp C)"
+    },
+    {
+      "irc_item": "R602.3(3)/38",
+      "connection": "Wall sheathing (7/16\") & Subfloor (19/32\"-3/4\")",
+      "fasteners": "8d common (2.5x0.131) or deformed shank",
+      "method": "6\" o.c. edges / 12\" o.c. field"
+    }
+  ]
+}

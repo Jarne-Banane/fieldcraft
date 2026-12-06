@@ -1,0 +1,13 @@
+sku,item,category,qty,unit,unit_price_usd,ext_price_usd,normalized_unit_cost,vendor,notes
+TLV02500,"Enduraplas 2,500-Gal Ribbed Vertical Poly Tank (90 in Dia x 113 in H)",Cistern,1,ea,2199.00,2199.00,$0.88/gal,Enduraplas (Converse TX),"Verified $1,985-$2,399 range; delivered Nov 2026"
+FREIGHT-WTX,West Texas LTL Freight Delivery Allowance (Converse TX -> Terlingua),Freight,1,lot,450.00,450.00,N/A,Regional Carrier,Oversize Freight Class 400 (410 lb)
+AGG-CALICHE,"Crushed Caliche / 3/4 in Road Base Gravel (4 cubic yards, 6 in lift)",Pad,4,cy,68.00,272.00,$2.27/sf,Brewster County Aggregate,"Compacted 10x12 ft pad for 22,351 lb full load"
+PT-4X6-12,4x6x12 Ground-Contact PT Timber Retaining Border + Rebar Pins,Pad,4,ea,34.50,138.00,$2.88/lf,McCoy's Alpine TX,Contains compacted gravel bed against desert washout
+GEO-FAB-120,Woven Geotextile Stabilization Fabric (12x15 ft cut),Pad,1,ea,48.00,48.00,$0.27/sf,McCoy's Alpine TX,Separates caliche base from native clay/rock
+PUMP-BOOST-120,"Variable-Speed Constant-Pressure Booster Pump (120V, 1/2-3/4 HP)",Pumping,1,ea,465.00,465.00,N/A,Pump Supply / Online,35-55 PSI cabin delivery w/ dry-run protection
+FILT-BB-3STG,20 in Big Blue 2-Stage (5-Micron Sediment + Carbon Block) Housing Kit,Filtration,1,kit,185.00,185.00,N/A,Water Filtration Direct,1 in NPT ports; pre-UV particulate removal
+UV-STER-8GPM,"8-12 GPM Stainless Steel Potable UV Sterilizer (120V, 40W Lamp)",Filtration,1,ea,315.00,315.00,N/A,Water Filtration Direct,NSF-grade disinfection for rainwater/hauled water
+SKID-INS-BOX,"Freeze-Protected Insulated Pump Skid Box (2x4, R-13, OSB, Heat Tape)",Freeze Prot,1,lot,295.00,295.00,N/A,McCoy's Alpine TX,Thermostatic 38 F heat trace + 120V GFCI outlet
+FF-DIV-4IN,4 in First-Flush Rainwater Diverter + Leaf Eater Screen + 2 in Bulkhead,Catchment,1,kit,165.00,165.00,N/A,Rainwater Supply,Connects cabin roof gutter to TLV02500 top port
+PEX-TRENCH-1IN,1 in HDPE/PEX-A Buried Supply Line (40 ft) + 2 in Ball Valve + Brass Unions,Trench,1,lot,178.00,178.00,$4.45/lf,McCoy's Alpine TX,18 in buried depth below Terlingua frost line
+TOTAL,rainwater-cistern-pad-2500gal Landed Material Subtotal,,,,,4710.00,,West Texas / Online,Excludes TX sales tax & local haul-in

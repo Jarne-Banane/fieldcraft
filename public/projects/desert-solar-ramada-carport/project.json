@@ -1,0 +1,79 @@
+{
+  "slug": "desert-solar-ramada-carport",
+  "name": "Welded-Steel 16x24 Desert Shade Ramada & 8 kW Solar Carport",
+  "version": "2.1",
+  "status": "verified",
+  "category": "utility_shed",
+  "architecture": "solar_ramada",
+  "conditioned": false,
+  "dimensions": {
+    "footprint_sqft": 384,
+    "width_ft": 16,
+    "length_ft": 24,
+    "peak_height_ft": 14.49,
+    "roof_pitch_deg": 15.0,
+    "roof_area_sqft": 447.2,
+    "pier_grid": [
+      2,
+      3
+    ],
+    "stud_spacing_in": 16
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "terlingua",
+    "elevation_ft": 2894,
+    "wind_v_ult_mph": 115,
+    "exposure": "C",
+    "ground_snow_psf": 10,
+    "soil_class": "sand_silty_sand"
+  },
+  "structural_members": [],
+  "foundation": {
+    "pier_diameter_in": 16,
+    "pier_depth_in": 24,
+    "pier_count": 6,
+    "total_gravity_load_lb": 9200,
+    "roof_dead_load_psf": 6.0,
+    "connection_tributary_sqft": 64
+  },
+  "envelope": {
+    "wall_area_sqft": 0.0,
+    "window_area_sqft": 24,
+    "wall_r": 14.5,
+    "roof_r": 26.0,
+    "floor_r": 19.0,
+    "window_u": 0.28,
+    "window_shgc": 0.25
+  },
+  "offgrid": {
+    "daily_kwh": 4.0,
+    "autonomy_days": 2.0,
+    "bedrooms": 1,
+    "exterior_cct_kelvin": 2700,
+    "exterior_fully_shielded": true
+  },
+  "details_referenced": [
+    "welded-slip-collar-mast",
+    "pier-uplift-abu44"
+  ],
+  "metrics": {
+    "total_material_cost_usd": 4769.03,
+    "cost_per_sqft_usd": 12.42,
+    "total_weight_lb": 4945.4,
+    "trailer_trips_7k_gvwr": 1,
+    "lumber_waste_pct": 5.0,
+    "estimated_build_hours": 71.8,
+    "glb_nodes": 18,
+    "glb_bytes": 7576,
+    "bom_line_count": 6
+  },
+  "realism": {
+    "solo_feasible": false,
+    "heaviest_single_lift_lb": 186,
+    "longest_member_ft": 20,
+    "vehicle_class": "20' Flatbed / Deckover Trailer (10k GVWR)",
+    "tool_tier": "Welder + Angle Grinder + 2-Person Lift",
+    "permit_threshold": "Unincorporated / Permit Required (>200 sq ft)"
+  }
+}

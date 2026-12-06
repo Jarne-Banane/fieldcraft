@@ -1,0 +1,78 @@
+name: Fieldcraft Anti-Slop 3D QA Gate
+
+on:
+  pull_request:
+    paths:
+      - "**/*.glb"
+      - "fieldcraft_geom/**"
+      - "qa_gate.py"
+  workflow_dispatch:
+
+jobs:
+  anti-slop-qa:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install zero-GPU geometry & QA dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run geometric & headless 6-angle visual QA gate
+        id: qa
+        run: |
+          mkdir -p qa_artifacts
+          FAILED=0
+          for glb in $(find . -name "*.glb" -not -path "./node_modules/*"); do
+            echo "::group::Checking $glb"
+            python qa_gate.py "$glb" --out-dir qa_artifacts || FAILED=1
+            echo "::endgroup::"
+          done
+          exit $FAILED
+
+      - name: Upload 6-angle contact sheets & QA reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fieldcraft-qa-contact-sheets
+          path: qa_artifacts/
+          retention-days: 14
+
+      - name: Post QA Gate summary to PR
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const reportPath = 'qa_artifacts/qa_report.json';
+            if (!fs.existsSync(reportPath)) return;
+            const r = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+            const rows = Object.entries(r.checks)
+              .map(([k, v]) => `| \`${k}\` | ${v.pass ? 'PASS' : 'FAIL'} | ${v.detail} |`)
+              .join('\n');
+            const body = [
+              `### Fieldcraft Anti-Slop QA Gate: **${r.overall_pass ? 'PASS' : 'FAIL'}** (\`${r.model_file}\`, ${r.file_size_kb} KB)`,
+              '',
+              '| Check | Status | Metric |',
+              '| --- | :---: | --- |',
+              rows,
+              '',
+              'Download the 6-angle headless contact sheet from the **fieldcraft-qa-contact-sheets** workflow artifact for multimodal visual review.',
+            ].join('\n');
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body,
+            });

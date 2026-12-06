@@ -1,0 +1,142 @@
+{
+  "pod_id": "rainwater-cistern-pad-2500gal",
+  "version": "1.0.0",
+  "name": "Rainwater Cistern Pad & Freeze-Protected Skid (2,500 Gal)",
+  "category": "water",
+  "glb_file": "rainwater-cistern-pad-2500gal.glb",
+  "bom_file": "bom_mccoys_west_tx.csv",
+  "footprint_ft": {
+    "width_x": 10.0,
+    "length_z": 12.0
+  },
+  "height_ft": 10.3,
+  "dry_weight_lb": 940,
+  "operating_weight_lb": 23290,
+  "tank_spec": {
+    "tank_sku": "Enduraplas TLV02500 (2,500 Gal Ribbed Vertical Poly)",
+    "diameter_in": 90,
+    "height_in": 113,
+    "empty_weight_lb": 410,
+    "full_water_weight_lb": 22351,
+    "bearing_pressure_psf": 506,
+    "bulkheads": "2 in PP Female NPT Inlet & Outlet, 16 in Vented Manway"
+  },
+  "compatible_shelters": [
+    "terlingua-12x16-basecamp",
+    "cielo-vista-16x32-cabin"
+  ],
+  "snap_anchors": {
+    "terlingua-12x16-basecamp": [
+      {
+        "slot_id": "nw-catchment-pad",
+        "label": "NW Catchment Pad (10 ft Setback)",
+        "world_xyz_ft": [
+          -15.0,
+          0.0,
+          -14.0
+        ],
+        "rot_y_deg": 0
+      },
+      {
+        "slot_id": "ne-catchment-pad",
+        "label": "NE Catchment Pad (10 ft Setback)",
+        "world_xyz_ft": [
+          15.0,
+          0.0,
+          -14.0
+        ],
+        "rot_y_deg": 0
+      }
+    ],
+    "cielo-vista-16x32-cabin": [
+      {
+        "slot_id": "nw-catchment-pad",
+        "label": "NW Catchment Pad (12 ft Setback)",
+        "world_xyz_ft": [
+          -17.0,
+          0.0,
+          -18.0
+        ],
+        "rot_y_deg": 0
+      },
+      {
+        "slot_id": "sw-catchment-pad",
+        "label": "SW Catchment Pad (12 ft Setback)",
+        "world_xyz_ft": [
+          -17.0,
+          0.0,
+          14.0
+        ],
+        "rot_y_deg": 0
+      }
+    ]
+  },
+  "utility_ports": [
+    {
+      "port_id": "rainwater_inlet_4in",
+      "discipline": "rainwater",
+      "direction": "in",
+      "local_xyz_ft": [
+        3.75,
+        9.2,
+        -1.2
+      ],
+      "spec": "4 in Gutter Downspout -> First-Flush Diverter -> 2 in Top Bulkhead"
+    },
+    {
+      "port_id": "potable_supply_out_1in",
+      "discipline": "potable_water",
+      "direction": "out",
+      "local_xyz_ft": [
+        0.0,
+        0.9,
+        6.0
+      ],
+      "spec": "1 in Buried PEX-A/HDPE (18 in Depth) @ 45 PSI Filtered + UV"
+    },
+    {
+      "port_id": "pump_skid_power_120v",
+      "discipline": "electrical",
+      "direction": "in",
+      "local_xyz_ft": [
+        -1.75,
+        1.5,
+        4.1
+      ],
+      "spec": "120V 20A GFCI Circuit (Booster Pump + 40W UV + 38 F Heat Tape)"
+    },
+    {
+      "port_id": "tank_overflow_2in",
+      "discipline": "rainwater",
+      "direction": "out",
+      "local_xyz_ft": [
+        -3.75,
+        8.8,
+        -1.2
+      ],
+      "spec": "2 in Screened Overflow Piped 10 ft Downslope Away from Pad"
+    }
+  ],
+  "solo_builder_hours": {
+    "excavate_border_and_compact_pad": 8.0,
+    "tank_setting_and_bulkhead_plumbing": 3.5,
+    "pump_filter_uv_skid_build": 6.5,
+    "trenching_and_freeze_protection": 5.0,
+    "total_hours": 23.0
+  },
+  "bom_summary": {
+    "total_usd": 4710.0,
+    "currency": "USD",
+    "pricing_region": "Alpine / Brewster County, West Texas (Dec 2026)"
+  },
+  "code_compliance": [
+    "FDA-Approved Food-Grade UV-Stabilized Polyethylene (Enduraplas Drink-Safe)",
+    "TCEQ Rainwater Harvesting Potable Pre-Filtration (5-Micron + Carbon + UV)",
+    "IECC Zone 3B Freeze-Protection Envelope (Insulated Skid + 38 F Heat Trace + 18 in Trench)"
+  ],
+  "field_lessons_applied": [
+    "Enduraplas TLV02500 (90 in dia x 113 in H) weighs ~22,351 lb full (~506 psf); compacted caliche inside 4x6 PT border prevents desert monsoon edge-washout.",
+    "Dedicated insulated pump/filter/UV box avoids freezing during Terlingua 18-25 F desert winter nights.",
+    "Keep 2 in bottom bulkhead union accessible outside skid for gravity-drain flushing and water-hauler refill hookup."
+  ]
+}

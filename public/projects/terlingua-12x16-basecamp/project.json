@@ -1,0 +1,132 @@
+{
+  "slug": "terlingua-12x16-basecamp",
+  "name": "Terlingua 12x16 Desert Basecamp",
+  "version": "2.0",
+  "status": "verified",
+  "category": "dry_cabin",
+  "architecture": "dry_cabin",
+  "tagline": "192 sq ft Terlingua / Big Bend engineered dry cabin (115 mph Exposure C).",
+  "conditioned": false,
+  "dark_sky_compliant": true,
+  "irc_permit_exempt": true,
+  "catalog_tier": "flagship_expansion",
+  "dimensions": {
+    "footprint_sqft": 192.0,
+    "width_ft": 12.0,
+    "length_ft": 16.0,
+    "front_wall_height_ft": 9.5,
+    "back_wall_height_ft": 7.5,
+    "peak_height_ft": 10.9,
+    "roof_pitch_deg": 9.46,
+    "roof_area_sqft": 256
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "terlingua",
+    "elevation_ft": 2894,
+    "wind_v_ult_mph": 115.0,
+    "exposure": "C",
+    "ground_snow_psf": 10.0,
+    "soil_class": "sand_silty_sand"
+  },
+  "structural_members": [
+    {
+      "id": "floor_joists_12ft",
+      "role": "floor_joist",
+      "size": "2x8",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 11.5,
+      "spacing_in": 12
+    },
+    {
+      "id": "shed_rafters_12ft_2x10",
+      "role": "rafter",
+      "size": "2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 11.75,
+      "spacing_in": 24.0
+    },
+    {
+      "id": "entry_door_header",
+      "role": "header",
+      "size": "2-2x6",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 3.0,
+      "spacing_in": 0.0
+    },
+    {
+      "id": "window_header_2020",
+      "role": "header",
+      "size": "2-2x6",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 2.25,
+      "spacing_in": 0.0
+    }
+  ],
+  "foundation": {
+    "pier_diameter_in": 12,
+    "pier_depth_in": 24,
+    "pier_count": 8,
+    "total_gravity_load_lb": 9600,
+    "roof_dead_load_psf": 8,
+    "connection_tributary_sqft": 24
+  },
+  "envelope": {
+    "wall_area_sqft": 450,
+    "window_area_sqft": 8,
+    "wall_r": 13.5,
+    "roof_r": 29.0,
+    "floor_r": 26.5,
+    "window_u": 0.28,
+    "window_shgc": 0.23
+  },
+  "offgrid": {
+    "daily_kwh": 2.5,
+    "autonomy_days": 2.0,
+    "bedrooms": 1,
+    "exterior_cct_kelvin": 2700,
+    "exterior_fully_shielded": true
+  },
+  "cost_summary": null,
+  "metrics": {
+    "total_material_cost_usd": 4597.19,
+    "cost_per_sqft_usd": 23.94,
+    "total_weight_lb": 5376.0,
+    "trailer_trips_7k_gvwr": 2,
+    "lumber_waste_pct": 5.2,
+    "estimated_build_hours": 61.4,
+    "glb_nodes": 1,
+    "glb_bytes": 82564,
+    "bom_line_count": 48,
+    "shell_cost_usd": 4597.19,
+    "shell_per_sqft_usd": 23.94
+  },
+  "realism": {
+    "solo_feasible": true,
+    "heaviest_single_lift_lb": 72,
+    "longest_member_ft": 20,
+    "vehicle_class": "16' Utility Trailer (7k GVWR)",
+    "tool_tier": "Solo Framing Kit (Circular Saw + Impact)",
+    "permit_threshold": "IRC R105.2 Exempt (<=200 sq ft)"
+  },
+  "has_shop_drawing": true,
+  "layers": [
+    "foundation_piers",
+    "framing_floor",
+    "framing_walls",
+    "framing_roof",
+    "sheathing_osb",
+    "siding_metal",
+    "roofing_metal",
+    "openings_door_windows",
+    "interior_drywall"
+  ],
+  "is_flagship": false,
+  "building_class": "permit_exempt_dry_cabin",
+  "governing_check_id": "foundation_bearing",
+  "governing_check_label": "8x 12\" piers"
+}

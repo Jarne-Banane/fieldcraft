@@ -1,0 +1,9 @@
+Part_ID,Stock_SKU,Cut_Qty,Finished_Length,Compound_Cuts_and_Notches,Nesting_and_Waste_Note
+RAF-01..16 (Ply 1-3),2x12x20 SYP #2 (010518),48,16.95 ft (203.4 in),"Eave birdsmouth: 2.25"" seat @ 34.9 deg; Inner notch: 1.00"" deep @ 14.81'; 9/16"" bore for 1/2""x24"" rod",3.05' offcuts (48 pcs) reused for oculus curb
+PURLIN-R1..R6,2x4x12 SYP #2 (010103),96,1.6' to 5.17' (6 rings),11.25 deg miter each end; bevel bottom edge where crossing twisted rafters to form dead-flat 16-facet cone,30 boards -> 8.2% waste
+OC-CURB-01..16,2x12 Offcuts from RAF,16,1.49 ft (17.9 in),11.25 deg miter each end (16-sided ring),Zero new lumber (100% offcut reuse)
+RB-01..16 (Ply 1-3),2x8x20 SYP #2 (010318),48,4.68 ft (56.2 in),11.25 deg miter each end; stagger ply joints by 1/2 side length,6.4% waste
+WALL-STUDS,"2x6x92-5/8"" Studs (013206)",84,7.72 ft (92.625 in),Square cut; 4 studs/panel + 16 double corners + door/window kings & jacks,0% waste
+WALL-PLATES,2x6x16 SYP #2 (010212),48,4.68 ft (56.2 in),11.25 deg miter each end (1 bottom + 2 top plates x 16 sides),12.2% waste
+FLR-GIRD-OUT/IN,2x10x16 PT (010918),48,4.68 ft (56.2 in),11.25 deg / 22.5 deg miter (2-ply outer & inner pier rings),12.2% waste
+FLR-JOISTS,2x8x16 SYP #2 (010312),44,6.00 ft & 12.00 ft,"Square cut radial/chord deck joists into LUS28Z hangers @ 16"" OC",9.1% waste

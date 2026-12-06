@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fieldcraft AI-vs-Reality Variance Ledger",
+  "type": "object",
+  "required": [
+    "project_slug",
+    "predicted",
+    "field_runs"
+  ],
+  "properties": {
+    "project_slug": {
+      "type": "string"
+    },
+    "predicted": {
+      "type": "object",
+      "required": [
+        "cost_usd",
+        "build_hours",
+        "waste_pct"
+      ]
+    },
+    "field_runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "builder",
+          "location",
+          "date",
+          "status",
+          "actual_cost_usd",
+          "actual_hours",
+          "lessons_learned"
+        ],
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "builder": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "in_progress",
+              "completed"
+            ]
+          },
+          "actual_cost_usd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "actual_hours": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lessons_learned": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

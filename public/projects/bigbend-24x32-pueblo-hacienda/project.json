@@ -1,0 +1,137 @@
+{
+  "slug": "bigbend-24x32-pueblo-hacienda",
+  "name": "Big Bend 24x32 Modern Pueblo Hacienda (2-Bed / 1-Bath)",
+  "version": "2.0",
+  "status": "verified",
+  "category": "off_grid_cabin",
+  "architecture": "offgrid_pueblo_home",
+  "tagline": "768 sq ft Terlingua / Big Bend engineered off grid cabin (115 mph Exposure C).",
+  "conditioned": true,
+  "dark_sky_compliant": true,
+  "irc_permit_exempt": false,
+  "catalog_tier": "flagship_expansion",
+  "dimensions": {
+    "footprint_sqft": 768.0,
+    "portal_sqft": 144,
+    "total_livable_sqft": 912,
+    "width_ft": 24.0,
+    "length_ft": 32.0,
+    "parapet_height_ft": 11.5,
+    "roof_pitch_deg": 7.13,
+    "roof_area_sqft": 768,
+    "peak_height_ft": 11.5
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "terlingua",
+    "elevation_ft": 2894,
+    "wind_v_ult_mph": 115.0,
+    "exposure": "C",
+    "ground_snow_psf": 10.0,
+    "soil_class": "sand_silty_sand"
+  },
+  "structural_members": [
+    {
+      "id": "floor_joists_dual_12ft",
+      "role": "floor_joist",
+      "size": "2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 11.5,
+      "spacing_in": 16
+    },
+    {
+      "id": "roof_rafters_dual_12ft",
+      "role": "rafter",
+      "size": "2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 11.75,
+      "spacing_in": 24.0
+    },
+    {
+      "id": "patio_door_header_6ft",
+      "role": "header",
+      "size": "2-2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 6.25,
+      "spacing_in": 0.0
+    },
+    {
+      "id": "bedroom_window_header",
+      "role": "header",
+      "size": "2-2x6",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 3.25,
+      "spacing_in": 0.0
+    }
+  ],
+  "foundation": {
+    "pier_diameter_in": 16,
+    "pier_depth_in": 24,
+    "pier_count": 21,
+    "total_gravity_load_lb": 41000,
+    "roof_dead_load_psf": 10,
+    "connection_tributary_sqft": 24
+  },
+  "envelope": {
+    "wall_area_sqft": 920,
+    "window_area_sqft": 98,
+    "wall_r": 20.0,
+    "roof_r": 40.0,
+    "floor_r": 25.0,
+    "window_u": 0.28,
+    "window_shgc": 0.23
+  },
+  "offgrid": {
+    "daily_kwh": 9.0,
+    "autonomy_days": 1.8,
+    "bedrooms": 2,
+    "exterior_cct_kelvin": 2700,
+    "exterior_fully_shielded": true
+  },
+  "cost_summary": null,
+  "metrics": {
+    "total_material_cost_usd": 18721.02,
+    "cost_per_sqft_usd": 24.38,
+    "total_weight_lb": 21504.0,
+    "trailer_trips_7k_gvwr": 6,
+    "lumber_waste_pct": 5.2,
+    "estimated_build_hours": 245.8,
+    "glb_nodes": 1,
+    "glb_bytes": 29832,
+    "bom_line_count": 74,
+    "shell_cost_usd": 18721.02,
+    "shell_per_sqft_usd": 24.38,
+    "turnkey_cost_usd": 29427.8,
+    "turnkey_per_sqft_usd": 38.32
+  },
+  "realism": {
+    "solo_feasible": false,
+    "heaviest_single_lift_lb": 115,
+    "longest_member_ft": 20,
+    "vehicle_class": "Flatbed Lumber Delivery (McCoy's Alpine)",
+    "tool_tier": "2-Person Crew + Framing Nailer + Scaffolding",
+    "permit_threshold": "Unincorporated / Permit Required (>200 sq ft)"
+  },
+  "has_shop_drawing": true,
+  "layers": [
+    "foundation_piers",
+    "framing_floor",
+    "framing_walls_2bed",
+    "framing_parapet_roof",
+    "stucco_eps_envelope",
+    "cedar_portal_vigas",
+    "roofing_hidden_pbr",
+    "openings_bronze",
+    "plumbing_bath_kitchen",
+    "electrical_ac_solar",
+    "interior_plaster_pine"
+  ],
+  "is_flagship": false,
+  "building_class": "conditioned_dwelling",
+  "governing_check_id": "patio_door_header_6ft",
+  "governing_check_label": "2-2x10 (exterior, roof_and_ceiling)"
+}

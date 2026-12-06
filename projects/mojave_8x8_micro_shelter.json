@@ -1,0 +1,93 @@
+{
+  "slug": "desert-micro-shelter",
+  "name": "Mojave 8x8 Micro-Shelter",
+  "version": "1.2",
+  "status": "built_and_proven",
+  "category": "dry_cabin",
+  "dimensions": {
+    "footprint_sqft": 64,
+    "width_ft": 8.0,
+    "length_ft": 8.0,
+    "peak_height_ft": 9.5,
+    "roof_pitch_deg": 14.0,
+    "roof_area_sqft": 86
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "terlingua",
+    "elevation_ft": 2894,
+    "wind_v_ult_mph": 115,
+    "exposure": "C",
+    "ground_snow_psf": 10,
+    "soil_class": "sand_silty_sand"
+  },
+  "layers": [
+    "foundation_piers",
+    "framing_floor",
+    "framing_walls",
+    "framing_roof",
+    "sheathing_osb",
+    "siding_panels",
+    "roofing_metal",
+    "interior_finish"
+  ],
+  "structural_members": [
+    {
+      "id": "floor_joists_8ft",
+      "role": "floor_joist",
+      "size": "2x6",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 7.75,
+      "spacing_in": 16,
+      "live_load_psf": 40,
+      "dead_load_psf": 10
+    },
+    {
+      "id": "shed_rafters_8ft",
+      "role": "rafter",
+      "size": "2x6",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 8.0,
+      "spacing_in": 16,
+      "ceiling_attached": true
+    },
+    {
+      "id": "entry_door_header",
+      "role": "header",
+      "wall_type": "exterior",
+      "supporting": "roof_and_ceiling",
+      "size": "2-2x6",
+      "species": "SYP",
+      "grade": "#2",
+      "building_width_ft": 8,
+      "span_ft": 3.25,
+      "spacing_in": 0
+    }
+  ],
+  "foundation": {
+    "pier_diameter_in": 12,
+    "pier_depth_in": 24,
+    "pier_count": 4,
+    "total_gravity_load_lb": 3600,
+    "roof_dead_load_psf": 8,
+    "connection_tributary_sqft": 12
+  },
+  "envelope": {
+    "wall_area_sqft": 264,
+    "window_area_sqft": 18,
+    "wall_r": 14.5,
+    "roof_r": 21.0,
+    "floor_r": 19.0,
+    "window_u": 0.28,
+    "window_shgc": 0.25
+  },
+  "offgrid": {
+    "daily_kwh": 2.5,
+    "autonomy_days": 2.0,
+    "bedrooms": 1,
+    "exterior_cct_kelvin": 2700,
+    "exterior_fully_shielded": true
+  }
+}

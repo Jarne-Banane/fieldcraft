@@ -1,0 +1,24 @@
+line_id,layer,sku,supplier,price_source,name,qty,unit,unit_cost_usd,total_cost_usd,weight_lb,field_note
+LUM-2x10-12FT,framing,010405-SYP,McCoy's Alpine TX,verified_mccoys_alpine,2x10x12' SYP #2 Dimensional Lumber,15,ea,12.99,194.85,684.8,Nested 15 cuts (1.81% waste)
+LUM-2x4-12FT,framing,010105-SYP,McCoy's Alpine TX,verified_mccoys_alpine,2x4x12' SYP #2 Dimensional Lumber,6,ea,5.39,32.34,132.8,Nested 66 cuts (3.38% waste)
+LUM-2x4-16FT,framing,010112-SYP,McCoy's Alpine TX,verified_mccoys_alpine,2x4x16' SYP #2 Dimensional Lumber,33,ea,7.29,240.57,730.6,Nested 66 cuts (3.38% waste)
+LUM-2x6-18FT,framing,010215,McCoy's Alpine TX,verified_mccoys_alpine,2x6x18' SYP #2 Dimensional Lumber,13,ea,9.77,127.01,529.1,Nested 17 cuts (14.36% waste)
+FND-CONC,foundation,06010080,McCoy's Alpine TX / Regional,regional_estimate,80 lb Concrete Mix Bag,32,bag,6.29,201.28,2560.0,12 piers
+FND-TUBE,foundation,06020012,McCoy's Alpine TX / Regional,regional_estimate,"12"" x 4' Concrete Form Tube",6,tube,14.99,89.94,30.0,Concrete pier form tubes
+FND-BASE,foundation,SIM-ABU44,McCoy's Alpine TX / Regional,regional_estimate,Simpson Strong-Tie ABU44Z Post Base,12,ea,19.99,239.88,28.8,Pier-to-frame uplift anchors
+SH-SUBFLOOR,sheathing,021072-TG,McCoy's Alpine TX / Regional,verified_mccoys_alpine,"23/32"" 4x8 T&G OSB Subfloor",7,sheet,26.99,188.93,504.0,23/32 T&G OSB subfloor (+10% waste)
+SH-ROOF-WALL,sheathing,02103901,McCoy's Alpine TX / Regional,verified_mccoys_alpine,"Eclipse 7/16"" 4x8 Radiant Barrier OSB",25,sheet,11.24,281.0,1200.0,Eclipse 7/16 Radiant Barrier OSB
+SD-CEM,siding,02124014,McCoy's Alpine TX / Regional,verified_mccoys_alpine,Cempanel 4x8 Fiber Cement Siding,16,sheet,44.99,719.84,1376.0,Fiber cement exterior siding
+RF-PANEL,roofing,07020154,McCoy's Alpine TX / Regional,verified_mccoys_alpine,"26ga Galvalume R-Panel 20'x36""",5,panel,63.99,319.95,290.0,26ga Galvalume R-Panel 20ft
+RF-UNDER,roofing,RF-SYN1000,McCoy's Alpine TX / Regional,regional_estimate,"Synthetic Roof Underlayment (10 sq / 1,000 sf roll)",1,roll,89.0,89.0,28.0,Synthetic roof underlayment
+RF-DRIP,roofing,RF-DRIP10,McCoy's Alpine TX / Regional,regional_estimate,26ga Galvalume Eave/Rake Drip Edge (10 ft),6,stick,11.5,69.0,18.0,Eave & rake drip edge
+RF-CLOS,roofing,RF-CLOS3,McCoy's Alpine TX / Regional,regional_estimate,R-Panel Inside/Outside Foam Closure Strip (3 ft),11,ea,3.25,35.75,2.2,R-panel foam closure strips
+WR-WRAP,siding,WR-WRAP900,McCoy's Alpine TX / Regional,regional_estimate,Woven House Wrap 9'x100' (900 sf roll),1,roll,115.0,115.0,18.0,Exterior WRB house wrap
+WR-TAPE,siding,WR-BUTYL75,McCoy's Alpine TX / Regional,regional_estimate,"4""x75' High-Temp Butyl Window/Seam Flashing Tape",2,roll,24.5,49.0,5.0,Window/door sill pan & seam butyl tape
+INS-WALL,interior,05010050,McCoy's Alpine TX / Regional,verified_mccoys_alpine,JM K1241 R-13 Fiberglass Batt (106.56 sf),5,bag,18.39,91.95,120.0,JM K1241 R-13 fiberglass batts
+INS-ROOF,interior,05010110,McCoy's Alpine TX / Regional,regional_estimate,R-30 Fiberglass Batt (64 sf),5,bag,42.0,210.0,150.0,R-30 roof cavity batts
+INT-DRY,interior,030139,McCoy's Alpine TX / Regional,verified_mccoys_alpine,"Panel Rey 1/2"" 4x12 Drywall",11,sheet,21.99,241.89,836.0,Panel Rey 1/2in 4x12 drywall
+HW-TIES,framing,SIM-H25A,McCoy's Alpine TX / Regional,regional_estimate,Simpson Strong-Tie H2.5A Hurricane Tie,26,ea,1.49,38.74,5.2,2x hurricane ties per rafter (ASCE 7-22 Zone 2)
+FST-ALL,framing,FST-KIT,McCoy's Alpine TX / Regional,regional_estimate,16d/8d Framing & Sheathing Nails + EPDM Roof Screws + Subfloor Glue,1,lot,145.0,145.0,35.0,"16d/8d nails, EPDM roof screws, subfloor adhesive"
+DR-EXT,glazing,DR-EXT36,McCoy's Alpine TX / Regional,regional_estimate,"36""x80"" Steel Prehung Exterior Door",1,ea,289.0,289.0,95.0,Prehung exterior entry door
+GLZ-WIN,glazing,WN-3040LE,McCoy's Alpine TX / Regional,regional_estimate,"36""x48"" Double-Pane Low-E Vinyl Window",3,ea,195.0,585.0,126.0,Low-E double-pane windows

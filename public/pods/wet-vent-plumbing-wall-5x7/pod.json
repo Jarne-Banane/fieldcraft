@@ -1,0 +1,141 @@
+{
+  "pod_id": "wet-vent-plumbing-wall-5x7",
+  "version": "1.0.0",
+  "name": "IPC Horizontal Wet-Vent Plumbing Wall (5x7)",
+  "category": "plumbing",
+  "glb_file": "wet-vent-plumbing-wall-5x7.glb",
+  "bom_file": "bom_mccoys_west_tx.csv",
+  "footprint_ft": {
+    "width_x": 7.0,
+    "length_z": 5.0
+  },
+  "height_ft": 8.0,
+  "dry_weight_lb": 410,
+  "operating_weight_lb": 820,
+  "fixture_spec": {
+    "bathtub_sku": "Sterling 71171120-0 (60x30 in Right-Drain Vikrell)",
+    "waste_overflow_sku": "Moen 90530",
+    "shower_valve_sku": "Moen 82910 (Banbury Posi-Temp)",
+    "vent_topology": "IPC 2021 Horizontal Wet Vent (2 in vanity branch wets toilet; kitchen 2 in most downstream)",
+    "graywater_prep": "Shower-only 14-18 in accessible straight 2 in section for future 3-way diverter"
+  },
+  "compatible_shelters": [
+    "terlingua-12x16-basecamp",
+    "cielo-vista-16x32-cabin"
+  ],
+  "snap_anchors": {
+    "terlingua-12x16-basecamp": [
+      {
+        "slot_id": "nw-interior-wet-zone",
+        "label": "NW Interior Wet Zone",
+        "world_xyz_ft": [
+          -2.2,
+          1.0,
+          -5.2
+        ],
+        "rot_y_deg": 0
+      },
+      {
+        "slot_id": "ne-interior-wet-zone",
+        "label": "NE Interior Wet Zone",
+        "world_xyz_ft": [
+          2.2,
+          1.0,
+          -5.2
+        ],
+        "rot_y_deg": 0
+      }
+    ],
+    "cielo-vista-16x32-cabin": [
+      {
+        "slot_id": "nw-cielo-vista-layout",
+        "label": "NW Corner (Cielo Vista Actual Layout)",
+        "world_xyz_ft": [
+          -4.0,
+          1.0,
+          -12.5
+        ],
+        "rot_y_deg": 0
+      },
+      {
+        "slot_id": "sw-mirror-layout",
+        "label": "SW Corner (Mirrored Layout)",
+        "world_xyz_ft": [
+          -4.0,
+          1.0,
+          12.5
+        ],
+        "rot_y_deg": 180
+      }
+    ]
+  },
+  "utility_ports": [
+    {
+      "port_id": "potable_cold_in",
+      "discipline": "potable_water",
+      "direction": "in",
+      "local_xyz_ft": [
+        0.3,
+        -0.4,
+        -0.1
+      ],
+      "spec": "3/4 in PEX-A Main Cold Supply from Cistern Skid"
+    },
+    {
+      "port_id": "dwv_septic_out_3in",
+      "discipline": "dwv",
+      "direction": "out",
+      "local_xyz_ft": [
+        3.8,
+        -0.85,
+        0.0
+      ],
+      "spec": "3 in Sch 40 PVC @ 1/4 in/ft Slope to 1,000-Gal Septic Tank"
+    },
+    {
+      "port_id": "graywater_diverter_out",
+      "discipline": "graywater",
+      "direction": "out",
+      "local_xyz_ft": [
+        1.2,
+        -0.55,
+        2.3
+      ],
+      "spec": "2 in Shower-Only Graywater Prep (14-18 in Straight Section -> West Mulch Basin)"
+    },
+    {
+      "port_id": "roof_vent_boot_3in",
+      "discipline": "vent",
+      "direction": "out",
+      "local_xyz_ft": [
+        2.6,
+        9.2,
+        0.0
+      ],
+      "spec": "Single 3 in Shared Roof Vent Boot (Vanity Wet Vent + Tub & Kitchen Dry Vents)"
+    }
+  ],
+  "solo_builder_hours": {
+    "wall_framing_and_layout": 5.0,
+    "beam_clearance_holes_and_dwv": 9.5,
+    "tub_valve_and_pex_roughin": 6.5,
+    "roof_vent_boot_and_pressure_test": 3.0,
+    "total_hours": 24.0
+  },
+  "bom_summary": {
+    "total_usd": 1552.61,
+    "currency": "USD",
+    "pricing_region": "Alpine / Brewster County, West Texas (Dec 2026)"
+  },
+  "code_compliance": [
+    "2021 IPC Section 912 Horizontal Wet Venting (Bathroom Group Only; Kitchen Downstream)",
+    "TCEQ OSSF 1,000-Gal Septic / 2-Line Chambered Leach Field Compatible",
+    "Texas Graywater Shower-Only Diversion Ready (30 TAC Ch. 210 Subchapter F)"
+  ],
+  "field_lessons_applied": [
+    "Vanity 2-1/2 in floor hole shifted inside vanity cabinet footprint cleanly past inner 2x10 sandwich beam.",
+    "Kitchen 1/2 in pilot hole offset ~2-3 in further into cabinet to clear inset foundation girder beam before jigsawing 2-1/2 in hole.",
+    "Vanity wall stack uses 2x2x2 sanitary tee + 2-to-1-1/2 in reducer bushing to dodge existing PEX and stud-bay blocking.",
+    "14-18 in accessible straight section left on 2 in tub/shower drain for future 3-way graywater diverter to jujube/desert willow mulch basin."
+  ]
+}

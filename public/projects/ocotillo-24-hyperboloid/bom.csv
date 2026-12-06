@@ -1,0 +1,11 @@
+part_id,layer,category,item_name,material,nominal_size,cut_length_in,miter_angles,qty,unit_cost_usd,total_cost_usd,notes
+OCT-01,foundation,Foundation,"18""x36"" Concrete Piers (16x Sonotube + 80lb Sakrete + #4 Rebar + 5/8"" J-bolts)",Foundation,ea,,0/0,16,118.0,1888.0,$3.28/sf floor
+OCT-02,steel,Steel Rings,"HSS 3x3x3/16 Base, Waist & Crown Segmented Rings (8-arc bolted weldments w/ 1/4"" knife plates)",Steel Rings,lf,,0/0,182,14.5,2639.0,$2.11/lb steel
+OCT-03,framing,Diagrid Frame,"2x8x20' Douglas Fir #1 Straight Diagrid Struts (32 pcs, 853 bf)",Diagrid Frame,ea,,0/0,32,36.8,1177.6,$1.38/bf
+OCT-04,sheathing,Floor & Deck,"2x8 & 2x10 SYP #2 Floor/Roof Joists + W8x18 Center Spine + 3/4"" Advantech Subfloor & EPDM Deck",Floor & Deck,lot,,0/0,1,4680.0,4680.0,$7.38/sf deck
+OCT-05,framing,Hardware,"1/2""x4.5"" HDG Carriage Bolts (112 node crossings + 64 ring pins), 2"" Sq Washers, Lock Nuts",Hardware,set,,0/0,176,4.25,748.0,$4.25/node
+OCT-06,siding,Glazing & Skin,16mm Bronze Multiwall Polycarbonate Facets (420 sf) + Standing-Seam Galvalume Lower Panels (560 sf),Glazing & Skin,sf,,0/0,980,4.65,4557.0,$4.65/sf skin
+OCT-07,glazing,Entry Dormer,"Triangulated Steel-Frame Glazed Entry Dormer + 36""x80"" Thermally Broken Glass Door",Entry Dormer,ea,,0/0,1,1840.0,1840.0,$38.33/sf
+OCT-08,interior,Stargazing Access,"Welded Steel Ship-Ladder / Mezzanine Hatch + 42"" Cable-Rail Rooftop Guardrail (56 lf)",Stargazing Access,lot,,0/0,1,1650.0,1650.0,$29.46/lf
+OCT-09,interior,Insulation,"2"" Polyiso Rigid Board (R-13) + R-19 Mineral Wool Lower Cavity + Reflective Radiant Barrier",Insulation,sf,,0/0,720,2.45,1764.0,$2.45/sf
+OCT-10,electrical,Off-Grid Solar,Plug-and-Play 3.6kWh LFP Power Station + 1.2kW Bifacial Awning Solar Array + 12k BTU Mini-Split,Off-Grid Solar,kit,,0/0,1,4200.0,4200.0,$3.50/W turnkey

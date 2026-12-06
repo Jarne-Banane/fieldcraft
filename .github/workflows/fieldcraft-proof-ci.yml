@@ -1,0 +1,39 @@
+name: Fieldcraft Lean-for-Buildings Proof CI
+
+on:
+  pull_request:
+    paths:
+      - 'public/projects/**'
+      - 'python/**'
+      - 'compiler/**'
+      - 'data/**'
+  push:
+    branches: [main]
+
+jobs:
+  verify-and-score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install jsonschema
+        run: pip install jsonschema
+      - name: Run Fieldcraft Proof & Geometry Test Suite
+        run: PYTHONPATH=python python3 -m unittest discover -s tests -v
+      - name: Score All Projects & Generate PR Report
+        run: python3 agents/score_submission.py --all --markdown > pr_scorecard.md
+      - name: Post Proof Scorecard to PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('pr_scorecard.md', 'utf8');
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body
+            });

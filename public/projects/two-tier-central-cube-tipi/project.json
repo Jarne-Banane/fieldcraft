@@ -1,0 +1,103 @@
+{
+  "slug": "two-tier-central-cube-tipi",
+  "name": "Flagship 2-Tier Central-Cube Pyramid Tipi",
+  "version": "2.1",
+  "status": "concept",
+  "category": "tipi_pyramid",
+  "architecture": "two_tier_tipi",
+  "conditioned": true,
+  "dimensions": {
+    "footprint_sqft": 452,
+    "width_ft": 24,
+    "length_ft": 24,
+    "peak_height_ft": 20.88,
+    "roof_pitch_deg": 55.0,
+    "roof_area_sqft": 972.1,
+    "pier_grid": [
+      16,
+      1
+    ],
+    "stud_spacing_in": 16
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "terlingua",
+    "elevation_ft": 2894,
+    "wind_v_ult_mph": 115,
+    "exposure": "C",
+    "ground_snow_psf": 10,
+    "soil_class": "sand_silty_sand"
+  },
+  "structural_members": [
+    {
+      "id": "lower_tipi_beam_column",
+      "role": "nds_beam_column",
+      "size": "2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 20.0,
+      "spacing_in": 24,
+      "pitch_deg": 55.0,
+      "gravity_plf": 52.0,
+      "axial_load_lb": 780.0
+    },
+    {
+      "id": "central_cube_loft_joist",
+      "role": "floor_joist",
+      "size": "2x8",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 8.0,
+      "spacing_in": 16,
+      "live_load_psf": 30,
+      "dead_load_psf": 10
+    }
+  ],
+  "foundation": {
+    "pier_diameter_in": 16,
+    "pier_depth_in": 24,
+    "pier_count": 16,
+    "total_gravity_load_lb": 24860,
+    "roof_dead_load_psf": 10,
+    "connection_tributary_sqft": 16
+  },
+  "envelope": {
+    "wall_area_sqft": 120.0,
+    "window_area_sqft": 24,
+    "wall_r": 21.0,
+    "roof_r": 30.0,
+    "floor_r": 19.0,
+    "window_u": 0.28,
+    "window_shgc": 0.25
+  },
+  "offgrid": {
+    "daily_kwh": 4.0,
+    "autonomy_days": 2.0,
+    "bedrooms": 1,
+    "exterior_cct_kelvin": 2700,
+    "exterior_fully_shielded": true
+  },
+  "details_referenced": [
+    "tipi-48in-compression-ring",
+    "pier-uplift-abu44"
+  ],
+  "metrics": {
+    "total_material_cost_usd": 4707.93,
+    "cost_per_sqft_usd": 10.42,
+    "total_weight_lb": 11766.7,
+    "trailer_trips_7k_gvwr": 3,
+    "lumber_waste_pct": 4.48,
+    "estimated_build_hours": 144.6,
+    "glb_nodes": 93,
+    "glb_bytes": 26844,
+    "bom_line_count": 17
+  },
+  "realism": {
+    "solo_feasible": false,
+    "heaviest_single_lift_lb": 82,
+    "longest_member_ft": 20,
+    "vehicle_class": "20' Flatbed / Deckover Trailer (10k GVWR)",
+    "tool_tier": "Circular Saw + Impact + Gin Pole (2-Person)",
+    "permit_threshold": "Unincorporated / Permit Required (>200 sq ft)"
+  }
+}

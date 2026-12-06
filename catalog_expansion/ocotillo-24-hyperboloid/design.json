@@ -1,0 +1,333 @@
+{
+  "schema": "fieldcraft/v3.0",
+  "license": "MIT / CERN-OHL-S-2.0",
+  "params": {
+    "id": "ocotillo-24-hyperboloid",
+    "name": "Ocotillo-24 Hyperboloid Pavilion",
+    "subtitle": "Doubly-Ruled Straight-Lumber Diagrid Desert Cabin & Stargazing Tower",
+    "location": "Brewster County / Terlingua, TX (IRC Climate Zone 3B)",
+    "base_diameter_ft": 22.0,
+    "crown_diameter_ft": 18.0,
+    "strut_pairs": 16,
+    "twist_deg": 67.5,
+    "strut_stock_len_ft": 20.0,
+    "strut_pin_len_ft": 19.5,
+    "strut_w_in": 1.5,
+    "strut_d_in": 7.25,
+    "wind_speed_mph": 115.0,
+    "exposure": "C",
+    "soil_bearing_psf": 2500.0
+  },
+  "solo_builder_realism": {
+    "score": "9.4/10",
+    "max_piece_weight_lb": 59.4,
+    "crane_required": false,
+    "curved_lumber_required": false,
+    "crew_size": "1-2 builders (gin-pole / sequential ring-lift)"
+  },
+  "cost_summary": {
+    "shell_usd": 19179.6,
+    "shell_per_sf_floor": 55.37,
+    "turnkey_offgrid_usd": 25143.6,
+    "turnkey_per_sf_floor": 72.59,
+    "lumber_unit_rate_per_bf": 1.38,
+    "skin_unit_rate_per_sf": 4.65
+  },
+  "bom": [
+    {
+      "cat": "Foundation",
+      "item": "18\"x36\" Concrete Piers (16x Sonotube + 80lb Sakrete + #4 Rebar + 5/8\" J-bolts)",
+      "qty": 16,
+      "unit": "ea",
+      "unit_cost": 118.0,
+      "norm": "$3.28/sf floor",
+      "total": 1888.0
+    },
+    {
+      "cat": "Steel Rings",
+      "item": "HSS 3x3x3/16 Base, Waist & Crown Segmented Rings (8-arc bolted weldments w/ 1/4\" knife plates)",
+      "qty": 182,
+      "unit": "lf",
+      "unit_cost": 14.5,
+      "norm": "$2.11/lb steel",
+      "total": 2639.0
+    },
+    {
+      "cat": "Diagrid Frame",
+      "item": "2x8x20' Douglas Fir #1 Straight Diagrid Struts (32 pcs, 853 bf)",
+      "qty": 32,
+      "unit": "ea",
+      "unit_cost": 36.8,
+      "norm": "$1.38/bf",
+      "total": 1177.6
+    },
+    {
+      "cat": "Floor & Deck",
+      "item": "2x8 & 2x10 SYP #2 Floor/Roof Joists + W8x18 Center Spine + 3/4\" Advantech Subfloor & EPDM Deck",
+      "qty": 1,
+      "unit": "lot",
+      "unit_cost": 4680.0,
+      "norm": "$7.38/sf deck",
+      "total": 4680.0
+    },
+    {
+      "cat": "Hardware",
+      "item": "1/2\"x4.5\" HDG Carriage Bolts (112 node crossings + 64 ring pins), 2\" Sq Washers, Lock Nuts",
+      "qty": 176,
+      "unit": "set",
+      "unit_cost": 4.25,
+      "norm": "$4.25/node",
+      "total": 748.0
+    },
+    {
+      "cat": "Glazing & Skin",
+      "item": "16mm Bronze Multiwall Polycarbonate Facets (420 sf) + Standing-Seam Galvalume Lower Panels (560 sf)",
+      "qty": 980,
+      "unit": "sf",
+      "unit_cost": 4.65,
+      "norm": "$4.65/sf skin",
+      "total": 4557.0
+    },
+    {
+      "cat": "Entry Dormer",
+      "item": "Triangulated Steel-Frame Glazed Entry Dormer + 36\"x80\" Thermally Broken Glass Door",
+      "qty": 1,
+      "unit": "ea",
+      "unit_cost": 1840.0,
+      "norm": "$38.33/sf",
+      "total": 1840.0
+    },
+    {
+      "cat": "Stargazing Access",
+      "item": "Welded Steel Ship-Ladder / Mezzanine Hatch + 42\" Cable-Rail Rooftop Guardrail (56 lf)",
+      "qty": 1,
+      "unit": "lot",
+      "unit_cost": 1650.0,
+      "norm": "$29.46/lf",
+      "total": 1650.0
+    },
+    {
+      "cat": "Insulation",
+      "item": "2\" Polyiso Rigid Board (R-13) + R-19 Mineral Wool Lower Cavity + Reflective Radiant Barrier",
+      "qty": 720,
+      "unit": "sf",
+      "unit_cost": 2.45,
+      "norm": "$2.45/sf",
+      "total": 1764.0
+    },
+    {
+      "cat": "Off-Grid Solar",
+      "item": "Plug-and-Play 3.6kWh LFP Power Station + 1.2kW Bifacial Awning Solar Array + 12k BTU Mini-Split",
+      "qty": 1,
+      "unit": "kit",
+      "unit_cost": 4200.0,
+      "norm": "$3.50/W turnkey",
+      "total": 4200.0
+    }
+  ],
+  "engineering_proof": {
+    "design_id": "ocotillo-24-hyperboloid",
+    "code_basis": [
+      "2021 IRC",
+      "NDS 2024",
+      "ASCE 7-22 (115 mph Exp C)",
+      "AISC 360-22",
+      "2021 IECC Zone 3B"
+    ],
+    "all_passed": true,
+    "pass_count": "10/10",
+    "geometry": {
+      "base_diameter_ft": 22.0,
+      "waist_diameter_ft": 16.28,
+      "waist_height_ft": 10.49,
+      "crown_diameter_ft": 18.0,
+      "total_height_ft": 15.94,
+      "strut_inclination_deg": 54.82,
+      "max_unbraced_segment_ft": 4.346,
+      "segment_lengths_ft": [
+        4.346,
+        3.418,
+        2.962,
+        2.79,
+        2.844,
+        3.14
+      ],
+      "floor_area_sf": 346.4,
+      "mezzanine_area_sf": 112.0,
+      "roof_deck_area_sf": 240.5,
+      "shell_surface_area_sf": 928.1,
+      "intersection_rings": [
+        {
+          "ring_index": 0,
+          "label": "Base Ring",
+          "t": 0.0,
+          "height_ft": 0.0,
+          "radius_ft": 11.0,
+          "diameter_ft": 22.0,
+          "bolt_dist_from_base_pin_ft": 0.0,
+          "bolt_dist_from_board_end_in": 3.0
+        },
+        {
+          "ring_index": 1,
+          "label": "Node Ring 1",
+          "t": 0.22286,
+          "height_ft": 3.552,
+          "radius_ft": 9.499,
+          "diameter_ft": 18.997,
+          "bolt_dist_from_base_pin_ft": 4.346,
+          "bolt_dist_from_board_end_in": 55.15
+        },
+        {
+          "ring_index": 2,
+          "label": "Node Ring 2",
+          "t": 0.39812,
+          "height_ft": 6.345,
+          "radius_ft": 8.65,
+          "diameter_ft": 17.301,
+          "bolt_dist_from_base_pin_ft": 7.763,
+          "bolt_dist_from_board_end_in": 96.16
+        },
+        {
+          "ring_index": 3,
+          "label": "Node Ring 3",
+          "t": 0.55,
+          "height_ft": 8.766,
+          "radius_ft": 8.232,
+          "diameter_ft": 16.463,
+          "bolt_dist_from_base_pin_ft": 10.725,
+          "bolt_dist_from_board_end_in": 131.7
+        },
+        {
+          "ring_index": 4,
+          "label": "Node Ring 4",
+          "t": 0.6931,
+          "height_ft": 11.047,
+          "radius_ft": 8.15,
+          "diameter_ft": 16.3,
+          "bolt_dist_from_base_pin_ft": 13.515,
+          "bolt_dist_from_board_end_in": 165.18
+        },
+        {
+          "ring_index": 5,
+          "label": "Node Ring 5",
+          "t": 0.83895,
+          "height_ft": 13.371,
+          "radius_ft": 8.39,
+          "diameter_ft": 16.779,
+          "bolt_dist_from_base_pin_ft": 16.359,
+          "bolt_dist_from_board_end_in": 199.31
+        },
+        {
+          "ring_index": 6,
+          "label": "Crown Ring",
+          "t": 1.0,
+          "height_ft": 15.938,
+          "radius_ft": 9.0,
+          "diameter_ft": 18.0,
+          "bolt_dist_from_base_pin_ft": 19.5,
+          "bolt_dist_from_board_end_in": 237.0
+        }
+      ]
+    },
+    "loads": {
+      "qz_psf": 22.01,
+      "design_wind_pressure_psf": 15.91,
+      "base_shear_lb": 4665.0,
+      "overturning_moment_ftlb": 38659.0,
+      "max_strut_axial_asd_lb": 708.0,
+      "ring_hoop_tension_lb": 1993.0
+    },
+    "checks": [
+      {
+        "id": "NDS-1",
+        "code": "NDS 2024 \u00a73.7",
+        "name": "Strut Slenderness (Le/d <= 50)",
+        "demand": "34.8",
+        "capacity": "50.0",
+        "dcr": 0.695,
+        "status": "PASS"
+      },
+      {
+        "id": "NDS-2",
+        "code": "NDS 2024 \u00a73.7",
+        "name": "2x8 DF#1 Axial Buckling (ASD)",
+        "demand": "708 lb",
+        "capacity": "4406 lb",
+        "dcr": 0.161,
+        "status": "PASS"
+      },
+      {
+        "id": "NDS-3",
+        "code": "NDS 2024 \u00a73.9",
+        "name": "Combined Axial + Wind Bending",
+        "demand": "0.081",
+        "capacity": "1.000",
+        "dcr": 0.081,
+        "status": "PASS"
+      },
+      {
+        "id": "NDS-4",
+        "code": "NDS 2024 T12A",
+        "name": "1/2\" Node Bolt Bearing Shear",
+        "demand": "149 lb",
+        "capacity": "752 lb",
+        "dcr": 0.198,
+        "status": "PASS"
+      },
+      {
+        "id": "AISC-1",
+        "code": "AISC 360 Ch.D",
+        "name": "HSS 3x3x3/16 Tension/Hoop Ring",
+        "demand": "1993 lb",
+        "capacity": "56700 lb",
+        "dcr": 0.035,
+        "status": "PASS"
+      },
+      {
+        "id": "ASCE-1",
+        "code": "ASCE 7-22 Ch.29",
+        "name": "115 mph Exp-C Pier Uplift",
+        "demand": "110 lb",
+        "capacity": "2400 lb",
+        "dcr": 0.046,
+        "status": "PASS"
+      },
+      {
+        "id": "IRC-1",
+        "code": "2021 IRC R401",
+        "name": "Caliche Soil Bearing (16 Piers)",
+        "demand": "777 psf",
+        "capacity": "2500 psf",
+        "dcr": 0.311,
+        "status": "PASS"
+      },
+      {
+        "id": "IRC-2",
+        "code": "2021 IRC R502",
+        "name": "Roof Deck Joist Deflection (L/360)",
+        "demand": "0.087 in",
+        "capacity": "0.292 in",
+        "dcr": 0.298,
+        "status": "PASS"
+      },
+      {
+        "id": "IECC-1",
+        "code": "2021 IECC Z3B",
+        "name": "Desert Envelope (R-30 Roof / SHGC 0.25)",
+        "demand": "SHGC 0.24 / R-30",
+        "capacity": "SHGC<=0.25 / R-30",
+        "dcr": 0.96,
+        "status": "PASS"
+      },
+      {
+        "id": "SOLO-1",
+        "code": "Fieldcraft SBR",
+        "name": "Solo-Builder Max Piece Weight (<=65 lb)",
+        "demand": "59.4 lb",
+        "capacity": "65.0 lb",
+        "dcr": 0.914,
+        "status": "PASS"
+      }
+    ]
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "metadata": {
+    "region": "Brewster County, West Texas (Alpine & Terlingua)",
+    "sources": [
+      {
+        "label": "2021 IECC Table R402.1.3 \u2014 ICC Digital Codes",
+        "url": "https://codes.iccsafe.org/s/IECC2021P3/chapter-4-re-residential-energy-efficiency/IECC2021P3-RE-Ch04-SecR402.1.3"
+      },
+      {
+        "label": "Archtoolbox R-Values",
+        "url": "https://www.archtoolbox.com/r-values/"
+      },
+      {
+        "label": "US Climate Data \u2014 Alpine TX",
+        "url": "https://usclimatedata.com/climate/alpine/texas/united-states/ustx0023"
+      },
+      {
+        "label": "US Climate Data \u2014 Terlingua TX",
+        "url": "https://usclimatedata.com/climate/terlingua/texas/united-states/ustx2692"
+      },
+      {
+        "label": "EPA AP-42 Table 7.1-7 Solar Data",
+        "url": "https://www.epa.gov/system/files/documents/2026-08/c7s1_2026.pdf"
+      },
+      {
+        "label": "Brewster County 2021 Outdoor Lighting Ordinance",
+        "url": "http://mcdonaldobservatory.org/wp-content/uploads/2026/07/Brewster-Country-Outloor-Lighting-Ordinance-2021.pdf"
+      },
+      {
+        "label": "Texas TCEQ 30 TAC \u00a7285.91(3) Table III",
+        "url": "https://texashistory.unt.edu/ark:/67531/metapth90788/m3/22/high_res_d/tables-and-graphics/200801544-4.html"
+      },
+      {
+        "label": "TWDB Texas Manual on Rainwater Harvesting",
+        "url": "https://www.twdb.texas.gov/innovativewater/rainwater/doc/rainwaterharvestingmanual_3rdedition.pdf"
+      },
+      {
+        "label": "NEC Table 310.16 Copper Ampacities",
+        "url": "https://lugsdirect.com/WireCurrentAmpacitiesNEC-Table-301-16.htm"
+      }
+    ]
+  },
+  "iecc_2021_climate_zone_3B": {
+    "ceiling_R_min": 49,
+    "ceiling_U_max": 0.026,
+    "wood_frame_wall_R_options": [
+      "R-20",
+      "R-13+5ci",
+      "R-0+15ci"
+    ],
+    "wood_frame_wall_U_max": 0.06,
+    "floor_R_min": 19,
+    "floor_U_max": 0.047,
+    "fenestration_U_max": 0.3,
+    "fenestration_U_max_over_4000ft": 0.32,
+    "fenestration_SHGC_max": 0.25,
+    "skylight_U_max": 0.55,
+    "skylight_SHGC_max": 0.3,
+    "slab_edge_R_min": 10,
+    "slab_edge_depth_ft": 2
+  },
+  "material_r_values": {
+    "fiberglass_batt_std": {
+      "r_per_in": 3.14,
+      "presets": {
+        "2x4_3.5in": 13.0,
+        "2x6_5.5in": 19.0
+      }
+    },
+    "fiberglass_batt_hd": {
+      "r_per_in": 3.71,
+      "presets": {
+        "2x4_3.5in": 15.0,
+        "2x6_5.5in": 21.0,
+        "2x10_8.25in_vented": 30.0
+      }
+    },
+    "mineral_wool_comfortbatt": {
+      "r_per_in": 4.0,
+      "presets": {
+        "2x4_3.5in": 15.0,
+        "2x6_5.5in": 23.0,
+        "8.0in": 30.0
+      }
+    },
+    "polyiso_foil_aged": {
+      "r_per_in": 6.25
+    },
+    "xps_foam": {
+      "r_per_in": 5.0
+    },
+    "eps_foam": {
+      "r_per_in": 3.9
+    },
+    "osb_sheathing": {
+      "r_per_in": 1.39,
+      "presets": {
+        "7_16in": 0.62,
+        "1_2in": 0.68
+      }
+    },
+    "plywood_softwood": {
+      "r_per_in": 1.25,
+      "presets": {
+        "1_2in": 0.63,
+        "3_4in": 0.94
+      }
+    },
+    "gypsum_drywall": {
+      "r_per_in": 0.9,
+      "presets": {
+        "1_2in": 0.45,
+        "5_8in": 0.56
+      }
+    },
+    "softwood_lumber": {
+      "r_per_in": 1.25
+    },
+    "radiant_barrier_airspace_summer_roof_down": {
+      "r_assembly": 8.19
+    },
+    "radiant_barrier_airspace_wall_horiz": {
+      "r_assembly": 3.4
+    },
+    "double_pane_low_e_glass": {
+      "u_factor": 0.25,
+      "r_assembly": 4.0
+    },
+    "polycarbonate_8mm_twin": {
+      "u_factor": 0.58,
+      "r_assembly": 1.73
+    },
+    "polycarbonate_10mm_twin": {
+      "u_factor": 0.55,
+      "r_assembly": 1.82
+    },
+    "polycarbonate_16mm_xwall": {
+      "u_factor": 0.35,
+      "r_assembly": 2.86
+    },
+    "interior_air_film_wall": {
+      "r_assembly": 0.68
+    },
+    "exterior_air_film_summer": {
+      "r_assembly": 0.25
+    },
+    "exterior_air_film_winter": {
+      "r_assembly": 0.17
+    }
+  },
+  "climate_monthly": {
+    "months": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "alpine_precip_in": [
+      0.54,
+      0.57,
+      0.46,
+      0.6,
+      1.48,
+      2.62,
+      2.74,
+      2.93,
+      2.6,
+      1.4,
+      0.47,
+      0.59
+    ],
+    "terlingua_precip_in": [
+      0.43,
+      0.4,
+      0.33,
+      0.54,
+      0.83,
+      1.74,
+      2.11,
+      1.8,
+      1.7,
+      1.36,
+      0.42,
+      0.47
+    ],
+    "west_tx_ghi_kwh_m2_day": [
+      3.2,
+      4.08,
+      5.35,
+      6.59,
+      7.02,
+      7.46,
+      7.17,
+      6.54,
+      5.6,
+      4.6,
+      3.6,
+      3.07
+    ],
+    "trans_pecos_annual_tilted_psh": 6.1,
+    "design_temps_F": {
+      "alpine_proxy_marfa": {
+        "cooling_1pct_F": 92,
+        "heating_99pct_F": 19,
+        "elevation_ft": 4481
+      },
+      "terlingua_desert_floor": {
+        "cooling_1pct_F": 102,
+        "heating_99pct_F": 25,
+        "elevation_ft": 2894
+      }
+    }
+  },
+  "brewster_dark_sky_2021": {
+    "max_cct_kelvin_mandatory": 2700,
+    "max_cct_kelvin_encouraged": 2200,
+    "full_shielding_required": true,
+    "residential_lumens_per_net_acre": 25000,
+    "nonresidential_lumens_per_net_acre": 50000,
+    "unshielded_max_lumens_per_fixture": 200,
+    "string_light_max_lumens_per_lamp": 50,
+    "string_light_max_total_lumens": 6000,
+    "shielded_spotlight_max_lumens": 500,
+    "max_fine_usd": 200
+  },
+  "rainwater_catchment": {
+    "gal_per_sqft_per_inch": 0.623,
+    "metal_roof_runoff_coeff_conservative": 0.85,
+    "metal_roof_runoff_coeff_smooth": 0.9
+  },
+  "tceq_ossf_septic_table_III": [
+    {
+      "bedrooms": "1-2",
+      "max_sqft": 1500,
+      "gpd_standard": 225,
+      "gpd_water_saving": 180,
+      "min_tank_gal_std": 750
+    },
+    {
+      "bedrooms": "3",
+      "max_sqft": 2500,
+      "gpd_standard": 300,
+      "gpd_water_saving": 240,
+      "min_tank_gal_std": 1000
+    },
+    {
+      "bedrooms": "4",
+      "max_sqft": 3500,
+      "gpd_standard": 375,
+      "gpd_water_saving": 300,
+      "min_tank_gal_std": 1250
+    },
+    {
+      "bedrooms": "5",
+      "max_sqft": 4500,
+      "gpd_standard": 450,
+      "gpd_water_saving": 360,
+      "min_tank_gal_std": 1250
+    }
+  ],
+  "nec_copper_75C": {
+    "K_copper_75C": 12.9,
+    "K_aluminum_75C": 21.2,
+    "conductors": {
+      "14": {
+        "ampacity_75C": 20,
+        "ocpd_max_A": 15,
+        "cmil": 4110
+      },
+      "12": {
+        "ampacity_75C": 25,
+        "ocpd_max_A": 20,
+        "cmil": 6530
+      },
+      "10": {
+        "ampacity_75C": 35,
+        "ocpd_max_A": 30,
+        "cmil": 10380
+      },
+      "8": {
+        "ampacity_75C": 50,
+        "ocpd_max_A": 50,
+        "cmil": 16510
+      },
+      "6": {
+        "ampacity_75C": 65,
+        "ocpd_max_A": 65,
+        "cmil": 26240
+      },
+      "4": {
+        "ampacity_75C": 85,
+        "ocpd_max_A": 85,
+        "cmil": 41740
+      },
+      "2": {
+        "ampacity_75C": 115,
+        "ocpd_max_A": 115,
+        "cmil": 66360
+      },
+      "1/0": {
+        "ampacity_75C": 150,
+        "ocpd_max_A": 150,
+        "cmil": 105600
+      },
+      "2/0": {
+        "ampacity_75C": 175,
+        "ocpd_max_A": 175,
+        "cmil": 133100
+      },
+      "4/0": {
+        "ampacity_75C": 230,
+        "ocpd_max_A": 230,
+        "cmil": 211600
+      }
+    }
+  }
+}

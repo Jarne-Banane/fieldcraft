@@ -1,0 +1,23 @@
+{
+  "project_slug": "two-tier-central-cube-tipi",
+  "predicted": {
+    "cost_usd": 4707.93,
+    "build_hours": 144.6,
+    "waste_pct": 4.48
+  },
+  "field_runs": [
+    {
+      "run_id": "two-tier-central-cube-tipi-run-01",
+      "builder": "Open Bounty \u2014 Seeking First Field Build",
+      "location": "Terlingua / Brewster County, TX",
+      "date": "2026-12-04",
+      "status": "in_progress",
+      "actual_cost_usd": null,
+      "actual_hours": null,
+      "lessons_learned": [
+        "McCoy's Alpine special-order SYP #2 bulk lengths cut framing cost 37-54% vs. in-stock Western species.",
+        "Confirm 20-ft trailer clearance and tie-down straps before picking up 18-20 ft lumber runs."
+      ]
+    }
+  ]
+}

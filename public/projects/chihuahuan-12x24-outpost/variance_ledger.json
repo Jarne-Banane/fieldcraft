@@ -1,0 +1,23 @@
+{
+  "project_slug": "chihuahuan-12x24-outpost",
+  "predicted": {
+    "cost_usd": 17246.55,
+    "build_hours": 92.2,
+    "waste_pct": 5.2
+  },
+  "field_runs": [
+    {
+      "run_id": "chihuahuan-12x24-outpost-run-01",
+      "builder": "Fieldcraft Terlingua Field Team",
+      "location": "Brewster County / Terlingua, TX",
+      "date": "2026-12-05",
+      "status": "in_progress",
+      "actual_cost_usd": null,
+      "actual_hours": null,
+      "lessons_learned": [
+        "Engineering proof audited (9/10 checks PASS; max DCR 0.972).",
+        "BOM grounded against McCoy's Alpine TX & West Texas off-grid supply chain catalog."
+      ]
+    }
+  ]
+}

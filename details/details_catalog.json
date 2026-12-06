@@ -1,0 +1,102 @@
+[
+  {
+    "id": "pier-uplift-abu44",
+    "title": "12\" Sonotube Pier & Simpson ABU44Z Uplift Path",
+    "category": "foundation",
+    "code_ref": "IRC R401.4.1 & ASCE 7-22 Uplift",
+    "hardware": [
+      "Simpson ABU44Z post base",
+      "1/2\"x7\" J-bolt or wedge anchor",
+      "12\" Sonotube 24\" deep (2x #4 rebar)"
+    ],
+    "svg_file": "details/svg/pier-uplift-abu44.svg"
+  },
+  {
+    "id": "desert-vented-roof-ridge",
+    "title": "Desert Vented Metal Roof & Radiant Barrier Assembly",
+    "category": "roofing",
+    "code_ref": "2021 IECC 3B & IRC R806.2",
+    "hardware": [
+      "26ga Galvalume R-Panel",
+      "1x4 Purlin / 1\" Vent Air Space",
+      "Eclipse 7/16\" Radiant Barrier OSB",
+      "R-30 Batt Insulation"
+    ],
+    "svg_file": "details/svg/desert-vented-roof-ridge.svg"
+  },
+  {
+    "id": "shed-drip-edge-closure",
+    "title": "Shed Eave Drip Edge, Closure Strip & H2.5A Tie",
+    "category": "roofing",
+    "code_ref": "IRC R602.3(1) Item 6 & ASCE 7-22",
+    "hardware": [
+      "26ga Drip Edge Flashing",
+      "R-Panel Foam Closure Strip",
+      "Simpson H2.5A Hurricane Tie (10x 8d nails)"
+    ],
+    "svg_file": "details/svg/shed-drip-edge-closure.svg"
+  },
+  {
+    "id": "desert-window-buck-flashing",
+    "title": "Desert Window Sill Pan & Butyl Flashing Sequence",
+    "category": "envelope",
+    "code_ref": "IRC R703.4 & IECC Zone 3B",
+    "hardware": [
+      "Flex-wrap butyl sill pan",
+      "Low-E Vinyl Window (U<=0.30, SHGC<=0.25)",
+      "Low-expansion spray foam",
+      "Metal Z-flashing head drip"
+    ],
+    "svg_file": "details/svg/desert-window-buck-flashing.svg"
+  },
+  {
+    "id": "tipi-48in-compression-ring",
+    "title": "20-ft Tipi 48\" Top Compression Ring & 16-Rafter Node",
+    "category": "tipi_pyramid",
+    "code_ref": "AWC NDS 2024 + Explicit 3D FEA",
+    "hardware": [
+      "16x 2x10 SYP #2 Rafters @ 55\u00b0",
+      "Double 2x10 Mitered Compression Ring",
+      "2x Simpson SDWS22300DB 3\" Structural Screws/joint"
+    ],
+    "svg_file": "details/svg/tipi-48in-compression-ring.svg"
+  },
+  {
+    "id": "tipi-dormer-valley-flashing",
+    "title": "Glazed Tipi Dormer Valley Flashing & 16mm Polycarbonate",
+    "category": "tipi_pyramid",
+    "code_ref": "IRC R903.2 Flashing & R308 Glazing",
+    "hardware": [
+      "24\" W-Valley Metal Flashing",
+      "16mm X-Wall Clear Polycarbonate (U=0.35)",
+      "Aluminum H-Profile + EPDM Gasket"
+    ],
+    "svg_file": "details/svg/tipi-dormer-valley-flashing.svg"
+  },
+  {
+    "id": "ipc-horizontal-wet-vent-dwv",
+    "title": "IPC Horizontal Wet-Vent Bathroom DWV + Graywater Stub",
+    "category": "plumbing",
+    "code_ref": "2021 IPC Section 912 & Texas OSSF",
+    "hardware": [
+      "3\" Main Drain (1/4\"/ft slope)",
+      "3x3x2 Wye + 2\" Vanity Wet Vent",
+      "2\" Tub/Shower 18\" Straight Diverter Stub",
+      "Single 3\" Roof Vent Boot"
+    ],
+    "svg_file": "details/svg/ipc-horizontal-wet-vent-dwv.svg"
+  },
+  {
+    "id": "welded-slip-collar-mast",
+    "title": "Zero-Wobble 5\" Sch 40 over 4\" Sch 40 Welded Slip-Collar",
+    "category": "steel",
+    "code_ref": "AISC / AWS D1.1 Fieldcraft Steel Detail",
+    "hardware": [
+      "4\" Sch 40 Steel Mast",
+      "5\" Sch 40 Outer Slip Collar",
+      "4x 1/4\"x1\" Vertical Flat-Bar Shims (90\u00b0)",
+      "2x 5/8\" Grade 8 Through-Bolts + 4x 1/2\"-13 Set Screws"
+    ],
+    "svg_file": "details/svg/welded-slip-collar-mast.svg"
+  }
+]

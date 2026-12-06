@@ -1,0 +1,1845 @@
+{
+  "metadata": {
+    "code": "2021 International Residential Code (IRC)",
+    "section": "R802.4.1",
+    "sources": [
+      {
+        "label": "2021 IRC Section R802.4.1 \u2014 ICC Digital Codes",
+        "url": "https://codes.iccsafe.org/s/IRC2021P3/part-iii-building-planning-and-construction/IRC2021P3-Pt03-Ch08-SecR802.4.1"
+      },
+      {
+        "label": "2021 IRC Chapter 8 Roof-Ceiling Construction \u2014 ICC Digital Codes",
+        "url": "https://codes.iccsafe.org/content/IRC2021P3/chapter-8-roof-ceiling-construction"
+      }
+    ],
+    "notes": "Spans are horizontal projections of rafters in feet-inches (and inches). Note b = span exceeds 26 ft."
+  },
+  "tables": {
+    "R802.4.1(1)_LL20_DL10_L180": {
+      "title": "Rafters \u2014 Ceiling Not Attached (20 psf Roof Live, 10 psf Dead, L/180)",
+      "live_load_psf": 20,
+      "dead_load_psf": 10,
+      "deflection_limit": 180,
+      "ceiling_attached": false,
+      "spans": {
+        "12": {
+          "DF-L": {
+            "#1": {
+              "2x4": {
+                "display": "11-1",
+                "inches": 133,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "17-4",
+                "inches": 208,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "22-5",
+                "inches": 269,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "10-10",
+                "inches": 130,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "16-10",
+                "inches": 202,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "21-4",
+                "inches": 256,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "26-0",
+                "inches": 312,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            }
+          },
+          "SYP": {
+            "#1": {
+              "2x4": {
+                "display": "10-10",
+                "inches": 130,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "17-0",
+                "inches": 204,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "22-5",
+                "inches": 269,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "10-4",
+                "inches": 124,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "15-7",
+                "inches": 187,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "19-8",
+                "inches": 236,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "23-5",
+                "inches": 281,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            }
+          },
+          "HF": {
+            "#1": {
+              "2x4": {
+                "display": "10-7",
+                "inches": 127,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "16-8",
+                "inches": 200,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "22-0",
+                "inches": 264,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "10-1",
+                "inches": 121,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "15-11",
+                "inches": 191,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "20-8",
+                "inches": 248,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "25-3",
+                "inches": 303,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            }
+          },
+          "SPF": {
+            "#1": {
+              "2x4": {
+                "display": "10-4",
+                "inches": 124,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "16-3",
+                "inches": 195,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "21-0",
+                "inches": 252,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "25-8",
+                "inches": 308,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "10-4",
+                "inches": 124,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "16-3",
+                "inches": 195,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "21-0",
+                "inches": 252,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "25-8",
+                "inches": 308,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            }
+          }
+        },
+        "16": {
+          "DF-L": {
+            "#1": {
+              "2x4": {
+                "display": "10-0",
+                "inches": 120,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "15-4",
+                "inches": 184,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "19-5",
+                "inches": 233,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "23-9",
+                "inches": 285,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "9-10",
+                "inches": 118,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "14-7",
+                "inches": 175,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "18-5",
+                "inches": 221,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "22-6",
+                "inches": 270,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "26-0",
+                "inches": 312,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "SYP": {
+            "#1": {
+              "2x4": {
+                "display": "9-10",
+                "inches": 118,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "15-6",
+                "inches": 186,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "19-10",
+                "inches": 238,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "23-2",
+                "inches": 278,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "9-0",
+                "inches": 108,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "13-6",
+                "inches": 162,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "17-1",
+                "inches": 205,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "20-3",
+                "inches": 243,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "23-10",
+                "inches": 286,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "HF": {
+            "#1": {
+              "2x4": {
+                "display": "9-8",
+                "inches": 116,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "15-2",
+                "inches": 182,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "19-2",
+                "inches": 230,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "23-5",
+                "inches": 281,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "9-2",
+                "inches": 110,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "14-2",
+                "inches": 170,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "17-11",
+                "inches": 215,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "21-11",
+                "inches": 263,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "25-5",
+                "inches": 305,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "SPF": {
+            "#1": {
+              "2x4": {
+                "display": "9-5",
+                "inches": 113,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "14-4",
+                "inches": 172,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "18-2",
+                "inches": 218,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "22-3",
+                "inches": 267,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "25-9",
+                "inches": 309,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "9-5",
+                "inches": 113,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "14-4",
+                "inches": 172,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "18-2",
+                "inches": 218,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "22-3",
+                "inches": 267,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "25-9",
+                "inches": 309,
+                "exceeds_26ft": false
+              }
+            }
+          }
+        },
+        "19.2": {
+          "DF-L": {
+            "#1": {
+              "2x4": {
+                "display": "9-5",
+                "inches": 113,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "14-0",
+                "inches": 168,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "17-9",
+                "inches": 213,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "21-8",
+                "inches": 260,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "25-2",
+                "inches": 302,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "9-1",
+                "inches": 109,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "13-3",
+                "inches": 159,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "16-10",
+                "inches": 202,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "20-7",
+                "inches": 247,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "23-10",
+                "inches": 286,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "SYP": {
+            "#1": {
+              "2x4": {
+                "display": "9-3",
+                "inches": 111,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "14-3",
+                "inches": 171,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "18-1",
+                "inches": 217,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "21-2",
+                "inches": 254,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "25-2",
+                "inches": 302,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "8-2",
+                "inches": 98,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "12-3",
+                "inches": 147,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "15-7",
+                "inches": 187,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "18-6",
+                "inches": 222,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "21-9",
+                "inches": 261,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "HF": {
+            "#1": {
+              "2x4": {
+                "display": "9-1",
+                "inches": 109,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "13-10",
+                "inches": 166,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "17-6",
+                "inches": 210,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "21-5",
+                "inches": 257,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "24-10",
+                "inches": 298,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "8-8",
+                "inches": 104,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "12-11",
+                "inches": 155,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "16-4",
+                "inches": 196,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "20-0",
+                "inches": 240,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "23-2",
+                "inches": 278,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "SPF": {
+            "#1": {
+              "2x4": {
+                "display": "8-10",
+                "inches": 106,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "13-1",
+                "inches": 157,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "16-7",
+                "inches": 199,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "20-3",
+                "inches": 243,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "23-6",
+                "inches": 282,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "8-10",
+                "inches": 106,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "13-1",
+                "inches": 157,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "16-7",
+                "inches": 199,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "20-3",
+                "inches": 243,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "23-6",
+                "inches": 282,
+                "exceeds_26ft": false
+              }
+            }
+          }
+        },
+        "24": {
+          "DF-L": {
+            "#1": {
+              "2x4": {
+                "display": "8-7",
+                "inches": 103,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "12-6",
+                "inches": 150,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "15-10",
+                "inches": 190,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "19-5",
+                "inches": 233,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "22-6",
+                "inches": 270,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "8-2",
+                "inches": 98,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "11-11",
+                "inches": 143,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "15-1",
+                "inches": 181,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "18-5",
+                "inches": 221,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "21-4",
+                "inches": 256,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "SYP": {
+            "#1": {
+              "2x4": {
+                "display": "8-7",
+                "inches": 103,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "12-9",
+                "inches": 153,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "16-2",
+                "inches": 194,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "18-11",
+                "inches": 227,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "22-6",
+                "inches": 270,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "7-4",
+                "inches": 88,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "11-0",
+                "inches": 132,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "13-11",
+                "inches": 167,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "16-6",
+                "inches": 198,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "19-6",
+                "inches": 234,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "HF": {
+            "#1": {
+              "2x4": {
+                "display": "8-5",
+                "inches": 101,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "12-4",
+                "inches": 148,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "15-8",
+                "inches": 188,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "19-2",
+                "inches": 230,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "22-2",
+                "inches": 266,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "7-11",
+                "inches": 95,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "11-7",
+                "inches": 139,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "14-8",
+                "inches": 176,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "17-10",
+                "inches": 214,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "20-9",
+                "inches": 249,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "SPF": {
+            "#1": {
+              "2x4": {
+                "display": "8-0",
+                "inches": 96,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "11-9",
+                "inches": 141,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "14-10",
+                "inches": 178,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "18-2",
+                "inches": 218,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "21-0",
+                "inches": 252,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "8-0",
+                "inches": 96,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "11-9",
+                "inches": 141,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "14-10",
+                "inches": 178,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "18-2",
+                "inches": 218,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "21-0",
+                "inches": 252,
+                "exceeds_26ft": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "R802.4.1(2)_LL20_DL10_L240": {
+      "title": "Rafters \u2014 Ceiling Attached (20 psf Roof Live, 10 psf Dead, L/240)",
+      "live_load_psf": 20,
+      "dead_load_psf": 10,
+      "deflection_limit": 240,
+      "ceiling_attached": true,
+      "spans": {
+        "12": {
+          "DF-L": {
+            "#1": {
+              "2x4": {
+                "display": "10-0",
+                "inches": 120,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "15-9",
+                "inches": 189,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "20-10",
+                "inches": 250,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "9-10",
+                "inches": 118,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "15-6",
+                "inches": 186,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "20-5",
+                "inches": 245,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "26-0",
+                "inches": 312,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            }
+          },
+          "SYP": {
+            "#1": {
+              "2x4": {
+                "display": "9-10",
+                "inches": 118,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "15-6",
+                "inches": 186,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "20-5",
+                "inches": 245,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "9-5",
+                "inches": 113,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "14-9",
+                "inches": 177,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "19-6",
+                "inches": 234,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "23-5",
+                "inches": 281,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            }
+          },
+          "HF": {
+            "#1": {
+              "2x4": {
+                "display": "9-8",
+                "inches": 116,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "15-2",
+                "inches": 182,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "19-11",
+                "inches": 239,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "25-5",
+                "inches": 305,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "9-2",
+                "inches": 110,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "14-5",
+                "inches": 173,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "19-0",
+                "inches": 228,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "24-3",
+                "inches": 291,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            }
+          },
+          "SPF": {
+            "#1": {
+              "2x4": {
+                "display": "9-5",
+                "inches": 113,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "14-9",
+                "inches": 177,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "19-6",
+                "inches": 234,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "24-10",
+                "inches": 298,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "9-5",
+                "inches": 113,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "14-9",
+                "inches": 177,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "19-6",
+                "inches": 234,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "24-10",
+                "inches": 298,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            }
+          }
+        },
+        "16": {
+          "DF-L": {
+            "#1": {
+              "2x4": {
+                "display": "9-1",
+                "inches": 109,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "14-4",
+                "inches": 172,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "18-11",
+                "inches": 227,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "23-9",
+                "inches": 285,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "8-11",
+                "inches": 107,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "14-1",
+                "inches": 169,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "18-5",
+                "inches": 221,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "22-6",
+                "inches": 270,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "26-0",
+                "inches": 312,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "SYP": {
+            "#1": {
+              "2x4": {
+                "display": "8-11",
+                "inches": 107,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "14-1",
+                "inches": 169,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "18-6",
+                "inches": 222,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "23-2",
+                "inches": 278,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "8-7",
+                "inches": 103,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "13-5",
+                "inches": 161,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "17-1",
+                "inches": 205,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "20-3",
+                "inches": 243,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "23-10",
+                "inches": 286,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "HF": {
+            "#1": {
+              "2x4": {
+                "display": "8-9",
+                "inches": 105,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "13-9",
+                "inches": 165,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "18-1",
+                "inches": 217,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "23-1",
+                "inches": 277,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": ">26-0",
+                "inches": 312,
+                "exceeds_26ft": true
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "8-4",
+                "inches": 100,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "13-1",
+                "inches": 157,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "17-3",
+                "inches": 207,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "21-11",
+                "inches": 263,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "25-5",
+                "inches": 305,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "SPF": {
+            "#1": {
+              "2x4": {
+                "display": "8-7",
+                "inches": 103,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "13-5",
+                "inches": 161,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "17-9",
+                "inches": 213,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "22-3",
+                "inches": 267,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "25-9",
+                "inches": 309,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "8-7",
+                "inches": 103,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "13-5",
+                "inches": 161,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "17-9",
+                "inches": 213,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "22-3",
+                "inches": 267,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "25-9",
+                "inches": 309,
+                "exceeds_26ft": false
+              }
+            }
+          }
+        },
+        "19.2": {
+          "DF-L": {
+            "#1": {
+              "2x4": {
+                "display": "8-7",
+                "inches": 103,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "13-6",
+                "inches": 162,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "17-9",
+                "inches": 213,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "21-8",
+                "inches": 260,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "25-2",
+                "inches": 302,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "8-5",
+                "inches": 101,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "13-3",
+                "inches": 159,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "16-10",
+                "inches": 202,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "20-7",
+                "inches": 247,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "23-10",
+                "inches": 286,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "SYP": {
+            "#1": {
+              "2x4": {
+                "display": "8-5",
+                "inches": 101,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "13-3",
+                "inches": 159,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "17-5",
+                "inches": 209,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "21-2",
+                "inches": 254,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "25-2",
+                "inches": 302,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "8-1",
+                "inches": 97,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "12-3",
+                "inches": 147,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "15-7",
+                "inches": 187,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "18-6",
+                "inches": 222,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "21-9",
+                "inches": 261,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "HF": {
+            "#1": {
+              "2x4": {
+                "display": "8-3",
+                "inches": 99,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "12-11",
+                "inches": 155,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "17-1",
+                "inches": 205,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "21-5",
+                "inches": 257,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "24-10",
+                "inches": 298,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "7-10",
+                "inches": 94,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "12-4",
+                "inches": 148,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "16-3",
+                "inches": 195,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "20-0",
+                "inches": 240,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "23-2",
+                "inches": 278,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "SPF": {
+            "#1": {
+              "2x4": {
+                "display": "8-1",
+                "inches": 97,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "12-8",
+                "inches": 152,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "16-7",
+                "inches": 199,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "20-3",
+                "inches": 243,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "23-6",
+                "inches": 282,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "8-1",
+                "inches": 97,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "12-8",
+                "inches": 152,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "16-7",
+                "inches": 199,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "20-3",
+                "inches": 243,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "23-6",
+                "inches": 282,
+                "exceeds_26ft": false
+              }
+            }
+          }
+        },
+        "24": {
+          "DF-L": {
+            "#1": {
+              "2x4": {
+                "display": "8-0",
+                "inches": 96,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "12-6",
+                "inches": 150,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "15-10",
+                "inches": 190,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "19-5",
+                "inches": 233,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "22-6",
+                "inches": 270,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "7-10",
+                "inches": 94,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "11-11",
+                "inches": 143,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "15-1",
+                "inches": 181,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "18-5",
+                "inches": 221,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "21-4",
+                "inches": 256,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "SYP": {
+            "#1": {
+              "2x4": {
+                "display": "7-10",
+                "inches": 94,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "12-3",
+                "inches": 147,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "16-2",
+                "inches": 194,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "18-11",
+                "inches": 227,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "22-6",
+                "inches": 270,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "7-4",
+                "inches": 88,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "11-0",
+                "inches": 132,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "13-11",
+                "inches": 167,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "16-6",
+                "inches": 198,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "19-6",
+                "inches": 234,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "HF": {
+            "#1": {
+              "2x4": {
+                "display": "7-8",
+                "inches": 92,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "12-0",
+                "inches": 144,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "15-8",
+                "inches": 188,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "19-2",
+                "inches": 230,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "22-2",
+                "inches": 266,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "7-3",
+                "inches": 87,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "11-5",
+                "inches": 137,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "14-8",
+                "inches": 176,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "17-10",
+                "inches": 214,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "20-9",
+                "inches": 249,
+                "exceeds_26ft": false
+              }
+            }
+          },
+          "SPF": {
+            "#1": {
+              "2x4": {
+                "display": "7-6",
+                "inches": 90,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "11-9",
+                "inches": 141,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "14-10",
+                "inches": 178,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "18-2",
+                "inches": 218,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "21-0",
+                "inches": 252,
+                "exceeds_26ft": false
+              }
+            },
+            "#2": {
+              "2x4": {
+                "display": "7-6",
+                "inches": 90,
+                "exceeds_26ft": false
+              },
+              "2x6": {
+                "display": "11-9",
+                "inches": 141,
+                "exceeds_26ft": false
+              },
+              "2x8": {
+                "display": "14-10",
+                "inches": 178,
+                "exceeds_26ft": false
+              },
+              "2x10": {
+                "display": "18-2",
+                "inches": 218,
+                "exceeds_26ft": false
+              },
+              "2x12": {
+                "display": "21-0",
+                "inches": 252,
+                "exceeds_26ft": false
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

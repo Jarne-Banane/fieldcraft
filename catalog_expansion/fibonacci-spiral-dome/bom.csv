@@ -1,0 +1,41 @@
+Tier,Category,SKU,Item,Qty,Unit,Unit_Price_USD,Extended_USD,Normalized_Rate,Supplier,Availability
+Tier 1: Shell,Foundation,04020002,Quikrete 1101-80 Concrete Mix 80 lb Bag (94 bags: 24 piers @ 2.33 cf/pier),94,bag,5.99,563.06,$0.075/lb,McCoy's Alpine,In Stock at Alpine
+Tier 1: Shell,Foundation,040324,Best Block Concrete Pad 4x16x16 in (base pads for 24 piers),24,ea,9.29,222.96,$5.23/sf,McCoy's Alpine,In Stock at Alpine
+Tier 1: Shell,Foundation,SSTB16,"Simpson Strong-Tie 5/8""x17-5/8"" Wet-Set Anchor Bolts (24 piers)",24,ea,8.49,203.76,$8.49/ea,West TX Supply DB,Regional / Online
+Tier 1: Shell,Foundation,ABA44Z,Simpson Strong-Tie 4x4 ZMAX Post Base (24 piers),24,ea,10.99,263.76,$10.99/ea,West TX Supply DB,Regional / Online
+Tier 1: Shell,Foundation,011003,4x4x8 ft #2 Ground Contact Treated Pine (short pier posts),6,ea,11.49,68.94,$1.077/bf,McCoy's Alpine,In Stock at Alpine
+Tier 1: Shell,Floor Framing,010918,2x10x16 ft #1 Ground Contact PT (2-ply perimeter + inner ring girders),20,ea,36.39,727.80,$1.365/bf,McCoy's Alpine,In Stock at Alpine
+Tier 1: Shell,Floor Framing,010312,"2x8x16 ft SYP #2 KD S4S (radial/chord floor joists @ 16"" OC, bulk 24+)",26,ea,11.72,304.72,$0.549/bf,McCoy's Alpine,In Stock at Alpine
+Tier 1: Shell,Floor Framing,LUS28Z,Simpson Strong-Tie 2x8 ZMAX Face-Mount Joist Hangers (32 radial joists x 2),64,ea,2.49,159.36,$2.49/ea,West TX Supply DB,Regional / Online
+Tier 1: Shell,Floor Framing,021007,"23/32""x4x8 ft T&G OSB Subfloor (441 sf + 18% polygon cut allowance)",17,sheet,28.29,480.93,$0.884/sf,McCoy's Alpine,In Stock at Alpine
+Tier 1: Shell,Wall Framing & Ring Beam,013206,"2x6x92-5/8"" Precut Studs (16 wall panels @ 16"" OC + kings/jacks, bulk 64+)",84,ea,6.29,528.36,$0.815/bf,McCoy's Alpine,In Stock at Alpine
+Tier 1: Shell,Wall Framing & Ring Beam,010212,2x6x16 ft SYP #2 KD S4S (bottom/top wall plates & window sills),16,ea,14.79,236.64,$0.924/bf,McCoy's Alpine,In Stock at Alpine
+Tier 1: Shell,Wall Framing & Ring Beam,010318,2x8x20 ft SYP #2 KD S4S (3-ply continuous 16-sided tension ring beam),14,ea,16.39,229.46,$0.615/bf,McCoy's Alpine,In Stock at Alpine
+Tier 1: Shell,Reciprocal Spiral Roof,010518,"2x12x20 ft SYP #2 KD S4S (16x 3-ply spiral rafters + offcuts for oculus curb, bulk)",48,ea,26.09,1252.32,$0.652/bf,McCoy's Alpine,In Stock at Alpine
+Tier 1: Shell,Reciprocal Spiral Roof,010103,"2x4x12 ft SYP #2 KD S4S (stepped roof purlins @ 24"" OC -> flat 16-facet plane + 3.5"" vent gap)",30,ea,6.09,182.70,$0.761/bf,McCoy's Alpine,In Stock at Alpine
+Tier 1: Shell,Reciprocal Spiral Roof,02103901,"Eclipse 7/16""x4x8 ft Radiant-Barrier OSB (roof sheathing, 594 sf + 20% bevel waste)",23,sheet,12.49,287.27,$0.390/sf,McCoy's Alpine,In Stock at Alpine
+Tier 1: Shell,Reciprocal Spiral Roof,OC-PSU30,"Owens Corning Titanium PSU30 High-Temp Underlayment (240°F, 216 sf/roll)",4,roll,136.00,544.00,$0.630/sf,West TX Supply DB,Schafer Metals
+Tier 1: Shell,Reciprocal Spiral Roof,07020150,"Metal Sales 26ga R-Panel 12'x36"" Galvalume (24 panels: true 62""-wide eave trapezoid nesting)",24,panel,40.99,983.76,$1.139/sf,McCoy's Alpine,Ship-to-Store
+Tier 1: Shell,Reciprocal Spiral Roof,GSSI-TRIM-299,Full 16-Hip Cap (192 lf) + Eave Drip (83 lf) + Oculus Flashing (24 lf) + Butyl & Closures,1,lot,895.00,895.00,$2.99/lf trim,West TX Supply DB,AMSI / Southeastern
+Tier 1: Shell,7.5-ft Oculus Cupola,POLY-25MM,"CoverLite 25mm 7-Wall Clear Polycarbonate (4'x12' sheets, R-3.68, U-0.27)",3,sheet,261.60,784.80,$5.450/sf,West TX Supply DB,AmeriLux / ePlast
+Tier 1: Shell,7.5-ft Oculus Cupola,SPECTREM1,Tremco Spectrem 1 High-Temp Silicone + EPDM Glazing Tape & Washers,1,lot,245.00,245.00,$5.56/sf oc,West TX Supply DB,White Cap / GM
+Tier 1: Shell,Siding & Openings,020303,"19/32""x4x8 ft T1-11 Southern Pine 4"" OC (structural shearwall + charred cladding)",24,sheet,58.99,1415.76,$1.843/sf,McCoy's Alpine,In Stock at Alpine
+Tier 1: Shell,Siding & Openings,8047508-052303-28,PermaPro 509100 PRO House Wrap (9'x100' = 900 sf),1,roll,98.49,98.49,$0.109/sf,McCoy's Alpine,Ship-to-Store
+Tier 1: Shell,Siding & Openings,3M-8067,"3M All Weather Flashing Tape 8067 (6""x75', 240°F rated)",2,roll,90.00,180.00,$1.20/lf,West TX Supply DB,ULINE / 3M
+Tier 1: Shell,Siding & Openings,IGU-3476,"Stock Patio Door Tempered LoE-270 IGU 34""x76""x5/8"" (3 desert view windows)",3,ea,200.00,600.00,$11.15/sf,West TX Supply DB,Door & Window Parts
+Tier 1: Shell,Siding & Openings,IGU-SILL-KIT,"Sloped Aluminum Sill Pans, EPDM Setting Blocks & Cedar Glazing Stops (3 frameless IGUs)",1,lot,195.00,195.00,$65.00/win,West TX Supply DB,C.R. Laurence / Local
+Tier 1: Shell,Siding & Openings,DOOR-EXT,"36""x80"" Insulated Steel/Fiberglass Exterior Prehung Door + Lockset",1,ea,480.00,480.00,$24.00/sf,Allowance (Alpine),Local Retail
+Tier 1: Shell,Structural Hardware,LSTA24,Simpson Strong-Tie LSTA24 Tension Straps (32 hoop straps + 16 floor girder splices),48,ea,1.79,85.92,$1.79/ea,West TX Supply DB,Regional / Online
+Tier 1: Shell,Structural Hardware,H10A,"Simpson Strong-Tie H10A Hurricane Ties (2 per rafter x 16 = 32 for 1,130 lb F1 thrust)",32,ea,2.99,95.68,$2.99/ea,West TX Supply DB,Regional / Online
+Tier 1: Shell,Structural Hardware,SDWS22400DB,"Simpson SDWS 4"" Structural Timber Screws (3-ply 4.5"" lamination, no poke-through, 500-pk)",1,lot,270.00,270.00,$0.54/ea,West TX Supply DB,Regional / Online
+Tier 1: Shell,Structural Hardware,ATR-12X24-HDG,"1/2""x24"" ASTM A307 HDG Threaded Rods + Nuts (16 full-stack reciprocal node locks)",16,ea,7.80,124.80,$7.80/ea,Conquest / Local,Regional / Online
+Tier 1: Shell,Structural Hardware,BP-58-3HDG,"Simpson 3""x3""x1/4"" HDG Bearing Plate Washers (top & bottom of 16 node rods = 32)",32,ea,3.83,122.56,$3.83/ea,West TX Supply DB,Regional / Online
+Tier 1: Shell,Structural Hardware,SD9112R100,"Simpson #9x1-1/2"" Connector Screws (100-pk, for LSTA24, H10A, LUS28Z, ABA44Z)",14,pk,13.99,195.86,$0.14/ea,West TX Supply DB,Regional / Online
+Tier 1: Shell,Structural Hardware,FASTEN-MISC,"Framing Nails, 2-1/2"" Subfloor Screws, Metal Roof Screws, Construction Adhesive",1,lot,360.00,360.00,$0.82/sf flr,Allowance (Alpine),Local Retail
+Tier 2: Interior,Insulation,05010160,"JM K1243 R-30 Fiberglass Batt 24""x48""x10.25"" (88 sf/bag, uncompressed in 11.25"" cavity)",8,bag,29.19,233.52,$0.332/sf,McCoy's Alpine,In Stock at Alpine
+Tier 2: Interior,Insulation,05010050,"JM K1241 R-13 Fiberglass Batt 15""x93""x3.5"" (106.6 sf/bag, double R-26 floor + walls)",14,bag,18.39,257.46,$0.173/sf,McCoy's Alpine,In Stock at Alpine
+Tier 2: Interior,Floor Belly Board,021003,"7/16""x4x8 ft Straight-Edge OSB (rodent-sealed under-floor belly board)",15,sheet,12.49,187.35,$0.390/sf,McCoy's Alpine,In Stock at Alpine
+Tier 2: Interior,Ceiling & Wall Finish,03010600,"Georgia-Pacific 1/2""x4x8 ft Drywall (interior wall finish + joint compound/tape)",22,sheet,15.69,345.18,$0.490/sf,McCoy's Alpine,In Stock at Alpine
+Tier 2: Interior,Ceiling & Wall Finish,PINE-TG-1X6,1x6 Southern Pine T&G Ceiling Decking (exposed wood soffit between spiral rafters),650,sf,2.15,1397.50,$2.150/sf,Allowance (Alpine),Local Lumber
+Tier 2: Interior,Finishes & Venting,FINISH-LOT,"Torch-Char Oil Sealant, 1/8"" Corrugated Eave Insect Vent Mesh, Drywall Mud/Paint",1,lot,420.00,420.00,$0.95/sf flr,Allowance (Alpine),Local Retail
+Tier 3: Glass Oculus,Tempered Low-E Glass,ELPASO-IGU-16,16x CNC-Cut Triangular LoE3-366 Tempered Dual-Pane IGUs (delta over Polycarb),1,lot,1450.00,1450.00,$32.89/sf oc,Temp Glass El Paso,El Paso A-Frame Pickup

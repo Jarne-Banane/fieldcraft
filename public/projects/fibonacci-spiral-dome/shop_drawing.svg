@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960" width="1400" height="960">
+<rect width="1400" height="960" fill="#FAFBFC"/>
+<rect x="24" y="24" width="1352" height="912" fill="none" stroke="#1F2937" stroke-width="2"/>
+<line x1="24" y1="88" x2="1376" y2="88" stroke="#1F2937" stroke-width="1.5"/>
+<text x="48" y="64" font-family="sans-serif" font-size="24" font-weight="700" fill="#111827">FIELDCRAFT DESIGN #5 — FIBONACCI SPIRAL DOME (24'-0" DIA / 16-SIDED RECIPROCAL)</text>
+<text x="1352" y="64" text-anchor="end" font-family="monospace" font-size="14" fill="#4B5563">440.9 SQ FT | 34.9° (8.4:12) | 3-PLY 2x12x20 SYP #2 | 115 MPH EXP C | v2.0 HARDENED | 15/15 PASS | 2x4 PURLINS | 1/2"x24" RODS</text>
+<line x1="700" y1="88" x2="700" y2="936" stroke="#CBD5E1" stroke-width="1.5"/>
+<line x1="700" y1="530" x2="1376" y2="530" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="48" y="122" font-family="sans-serif" font-size="16" font-weight="700" fill="#111827">A. 24-PIER FOUNDATION GRID &amp; DIAGONAL SQUARE CHECK</text>
+<text x="48" y="142" font-family="monospace" font-size="12" fill="#4B5563">Outer Ring: 16 piers @ R = 12'-0" (chord = 4'-8-3/16") | Inner Ring: 8 piers @ R = 6'-0" | 16"x16" footings</text>
+<circle cx="362.0" cy="505.0" r="258.0" fill="none" stroke="#94A3B8" stroke-dasharray="6,4" stroke-width="1"/>
+<circle cx="362.0" cy="505.0" r="129.0" fill="none" stroke="#94A3B8" stroke-dasharray="4,4" stroke-width="1"/>
+<line x1="104.0" y1="505.0" x2="620.0" y2="505.0" stroke="#2563EB" stroke-dasharray="8,4" stroke-width="1.2"/>
+<line x1="362.0" y1="247.0" x2="362.0" y2="763.0" stroke="#2563EB" stroke-dasharray="8,4" stroke-width="1.2"/>
+<text x="374.0" y="497.0" font-family="monospace" font-size="12" fill="#1D4ED8">OPP PIER = 24'-0"</text>
+<polygon points="620.0,505.0 600.4,406.3 544.4,322.6 460.7,266.6 362.0,247.0 263.3,266.6 179.6,322.6 123.6,406.3 104.0,505.0 123.6,603.7 179.6,687.4 263.3,743.4 362.0,763.0 460.7,743.4 544.4,687.4 600.4,603.7" fill="none" stroke="#111827" stroke-width="2"/>
+<rect x="613.0" y="498.0" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="656.5" y="509.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P1</text>
+<rect x="593.4" y="399.3" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="634.1" y="396.3" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P2</text>
+<rect x="537.4" y="315.6" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="570.3" y="300.7" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P3</text>
+<rect x="453.7" y="259.6" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="474.7" y="236.9" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P4</text>
+<rect x="355.0" y="240.0" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="362.0" y="214.4" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P5</text>
+<rect x="256.3" y="259.6" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="249.3" y="236.9" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P6</text>
+<rect x="172.6" y="315.6" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="153.7" y="300.7" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P7</text>
+<rect x="116.6" y="399.3" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="89.9" y="396.3" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P8</text>
+<rect x="97.0" y="498.0" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="67.4" y="509.0" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P9</text>
+<rect x="116.6" y="596.7" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="89.9" y="621.7" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P10</text>
+<rect x="172.6" y="680.4" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="153.7" y="717.3" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P11</text>
+<rect x="256.3" y="736.4" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="249.3" y="781.1" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P12</text>
+<rect x="355.0" y="756.0" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="362.0" y="803.5" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P13</text>
+<rect x="453.7" y="736.4" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="474.7" y="781.1" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P14</text>
+<rect x="537.4" y="680.4" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="570.3" y="717.3" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P15</text>
+<rect x="593.4" y="596.7" width="14" height="14" fill="#B45309" stroke="#111827" stroke-width="1"/>
+<text x="634.1" y="621.7" text-anchor="middle" font-family="monospace" font-size="11" fill="#111827">P16</text>
+<rect x="485.0" y="499.0" width="12" height="12" fill="#475569" stroke="#111827" stroke-width="1"/>
+<rect x="447.2" y="407.8" width="12" height="12" fill="#475569" stroke="#111827" stroke-width="1"/>
+<rect x="356.0" y="370.0" width="12" height="12" fill="#475569" stroke="#111827" stroke-width="1"/>
+<rect x="264.8" y="407.8" width="12" height="12" fill="#475569" stroke="#111827" stroke-width="1"/>
+<rect x="227.0" y="499.0" width="12" height="12" fill="#475569" stroke="#111827" stroke-width="1"/>
+<rect x="264.8" y="590.2" width="12" height="12" fill="#475569" stroke="#111827" stroke-width="1"/>
+<rect x="356.0" y="628.0" width="12" height="12" fill="#475569" stroke="#111827" stroke-width="1"/>
+<rect x="447.2" y="590.2" width="12" height="12" fill="#475569" stroke="#111827" stroke-width="1"/>
+<text x="48" y="882" font-family="monospace" font-size="12" fill="#374151">Layout Tip: Drive center stake (0,0), pull 12'-0" steel tape for P1-P16, verify 90° chord P1-P5 = 16'-11-5/8".</text>
+<text x="48" y="902" font-family="monospace" font-size="12" fill="#374151">Door Opening: Panel P1-P2 (36"x80") | View Windows: Panels P5-P6, P9-P10, P13-P14 (34"x76" LoE-270 IGU).</text>
+<text x="724" y="122" font-family="sans-serif" font-size="16" font-weight="700" fill="#111827">B. RECIPROCAL SPIRAL ROOF PLAN (16x 3-PLY 2x12)</text>
+<text x="724" y="142" font-family="monospace" font-size="12" fill="#4B5563">Oculus R = 3'-9" (7'-6" dia) | t_sup = 10.65' | t_bear = 12.14' | Clockwise interlock</text>
+<circle cx="1038.0" cy="332.0" r="48.8" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/>
+<line x1="1209.4" y1="337.1" x2="1037.8" y2="280.6" stroke="#B45309" stroke-width="4.2" stroke-linecap="round"/>
+<line x1="1198.3" y1="271.1" x2="1018.2" y2="284.6" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1162.8" y1="214.4" x2="1001.6" y2="295.8" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1108.3" y1="175.6" x2="990.5" y2="312.5" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1043.1" y1="160.6" x2="986.6" y2="332.2" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="977.1" y1="171.7" x2="990.6" y2="351.8" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="920.4" y1="207.2" x2="1001.8" y2="368.4" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="881.6" y1="261.7" x2="1018.5" y2="379.5" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="866.6" y1="326.9" x2="1038.2" y2="383.4" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="877.7" y1="392.9" x2="1057.8" y2="379.4" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="913.2" y1="449.6" x2="1074.4" y2="368.2" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="967.7" y1="488.4" x2="1085.5" y2="351.5" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1032.9" y1="503.4" x2="1089.4" y2="331.8" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1098.9" y1="492.3" x2="1085.4" y2="312.2" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1155.6" y1="456.8" x2="1074.2" y2="295.6" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1194.4" y1="402.3" x2="1057.5" y2="284.5" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+<text x="1038.0" y="336.0" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#0369A1">7'-6" OCULUS</text>
+<text x="724" y="562" font-family="sans-serif" font-size="16" font-weight="700" fill="#111827">C. 3-PLY 2x12 RAFTER CUT TEMPLATE (CUT 48 FROM 20' STOCK)</text>
+<text x="724" y="582" font-family="monospace" font-size="12" fill="#4B5563">Total Length = 16.95' (203.4") | Pitch = 34.9° (8.4:12) | 1.00" Inner Seat Notch</text>
+<rect x="745.0" y="680.0" width="589.8" height="52.0" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
+<rect x="790.1" y="720.0" width="16" height="12" fill="#FAFBFC" stroke="#92400E" stroke-width="1.5"/>
+<rect x="1305.6" y="722.0" width="16" height="10" fill="#FAFBFC" stroke="#B91C1C" stroke-width="1.8"/>
+<circle cx="1250.2" cy="680.0" r="5" fill="#1D4ED8"/>
+<circle cx="1313.6" cy="722.0" r="5" fill="#B91C1C"/>
+<line x1="745.0" y1="775" x2="1334.8" y2="775" stroke="#111827" stroke-width="1.2"/>
+<text x="1039.9" y="795" text-anchor="middle" font-family="monospace" font-size="12" fill="#111827">TOTAL CUT LENGTH = 16'-11-1/2" (3.05' OFFCUT -&gt; OCULUS CURB)</text>
+<text x="798.1" y="660" text-anchor="middle" font-family="monospace" font-size="11" fill="#92400E">WALL SEAT (2x H10A)</text>
+<text x="1250.2" y="642" text-anchor="middle" font-family="monospace" font-size="11" fill="#1D4ED8">SUPPORTS NEXT RAFTER (12.99')</text>
+<text x="1295.6" y="756" text-anchor="middle" font-family="monospace" font-size="11" fill="#B91C1C">1.00" NOTCH + 1/2"x24" HDG ROD + 3" BP (14.81')</text>
+<text x="724" y="845" font-family="monospace" font-size="12" fill="#374151">FIELD ERECTION NOTE (ZERO CRANE): Lift Ply #1 (66 lb) onto temporary 16' center prop to lock</text>
+<text x="724" y="865" font-family="monospace" font-size="12" fill="#374151">the 16-member primary spiral first. Once self-supporting, screw-laminate Ply #2 &amp; Ply #3</text>
+<text x="724" y="885" font-family="monospace" font-size="12" fill="#374151">in place with SDWS22400DB 4" screws @ 12" OC + 1/2"x24" HDG rod w/ 3"x3" BP plates + 2x4 purlins.</text>
+</svg>

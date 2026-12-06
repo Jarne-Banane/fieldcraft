@@ -1,0 +1,23 @@
+{
+  "project_slug": "terlingua-courtyard-tower",
+  "predicted": {
+    "cost_usd": 30840.55,
+    "build_hours": 169.0,
+    "waste_pct": 5.2
+  },
+  "field_runs": [
+    {
+      "run_id": "terlingua-courtyard-tower-run-01",
+      "builder": "Fieldcraft Terlingua Field Team",
+      "location": "Brewster County / Terlingua, TX",
+      "date": "2026-12-05",
+      "status": "in_progress",
+      "actual_cost_usd": null,
+      "actual_hours": null,
+      "lessons_learned": [
+        "Engineering proof audited (10/11 checks PASS; max DCR 0.972).",
+        "BOM grounded against McCoy's Alpine TX & West Texas off-grid supply chain catalog."
+      ]
+    }
+  ]
+}

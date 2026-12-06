@@ -1,0 +1,97 @@
+{
+  "project_slug": "ocotillo-24-hyperboloid",
+  "project_name": "Ocotillo-24 Hyperboloid Pavilion",
+  "engine_version": "4.0.0",
+  "overall_status": "PASS",
+  "summary": {
+    "total": 10,
+    "total_checks": 10,
+    "passed": 10,
+    "warned": 0,
+    "warnings": 0,
+    "failed": 0,
+    "max_dcr": 0.96
+  },
+  "checks": [
+    {
+      "check_id": "NDS-1",
+      "category": "NDS 2024 \u00a73.7",
+      "status": "PASS",
+      "dcr": 0.695,
+      "message": "Strut Slenderness (Le/d <= 50): demand 34.8 vs capacity 50.0",
+      "code_ref": "NDS 2024 \u00a73.7"
+    },
+    {
+      "check_id": "NDS-2",
+      "category": "NDS 2024 \u00a73.7",
+      "status": "PASS",
+      "dcr": 0.161,
+      "message": "2x8 DF#1 Axial Buckling (ASD): demand 708 lb vs capacity 4406 lb",
+      "code_ref": "NDS 2024 \u00a73.7"
+    },
+    {
+      "check_id": "NDS-3",
+      "category": "NDS 2024 \u00a73.9",
+      "status": "PASS",
+      "dcr": 0.081,
+      "message": "Combined Axial + Wind Bending: demand 0.081 vs capacity 1.000",
+      "code_ref": "NDS 2024 \u00a73.9"
+    },
+    {
+      "check_id": "NDS-4",
+      "category": "NDS 2024 T12A",
+      "status": "PASS",
+      "dcr": 0.198,
+      "message": "1/2\" Node Bolt Bearing Shear: demand 149 lb vs capacity 752 lb",
+      "code_ref": "NDS 2024 T12A"
+    },
+    {
+      "check_id": "AISC-1",
+      "category": "AISC 360 Ch.D",
+      "status": "PASS",
+      "dcr": 0.035,
+      "message": "HSS 3x3x3/16 Tension/Hoop Ring: demand 1993 lb vs capacity 56700 lb",
+      "code_ref": "AISC 360 Ch.D"
+    },
+    {
+      "check_id": "ASCE-1",
+      "category": "ASCE 7-22 Ch.29",
+      "status": "PASS",
+      "dcr": 0.046,
+      "message": "115 mph Exp-C Pier Uplift: demand 110 lb vs capacity 2400 lb",
+      "code_ref": "ASCE 7-22 Ch.29"
+    },
+    {
+      "check_id": "IRC-1",
+      "category": "2021 IRC R401",
+      "status": "PASS",
+      "dcr": 0.311,
+      "message": "Caliche Soil Bearing (16 Piers): demand 777 psf vs capacity 2500 psf",
+      "code_ref": "2021 IRC R401"
+    },
+    {
+      "check_id": "IRC-2",
+      "category": "2021 IRC R502",
+      "status": "PASS",
+      "dcr": 0.298,
+      "message": "Roof Deck Joist Deflection (L/360): demand 0.087 in vs capacity 0.292 in",
+      "code_ref": "2021 IRC R502"
+    },
+    {
+      "check_id": "IECC-1",
+      "category": "2021 IECC Z3B",
+      "status": "PASS",
+      "dcr": 0.96,
+      "message": "Desert Envelope (R-30 Roof / SHGC 0.25): demand SHGC 0.24 / R-30 vs capacity SHGC<=0.25 / R-30",
+      "code_ref": "2021 IECC Z3B"
+    },
+    {
+      "check_id": "SOLO-1",
+      "category": "Fieldcraft SBR",
+      "status": "PASS",
+      "dcr": 0.914,
+      "message": "Solo-Builder Max Piece Weight (<=65 lb): demand 59.4 lb vs capacity 65.0 lb",
+      "code_ref": "Fieldcraft SBR"
+    }
+  ]
+}

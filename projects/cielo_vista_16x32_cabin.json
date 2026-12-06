@@ -1,0 +1,95 @@
+{
+  "slug": "cielo-vista-16x32-cabin",
+  "name": "Cielo Vista 16x32 Off-Grid Desert Cabin",
+  "version": "1.0",
+  "status": "in_progress",
+  "category": "off_grid_cabin",
+  "dimensions": {
+    "footprint_sqft": 512,
+    "width_ft": 16.0,
+    "length_ft": 32.0,
+    "peak_height_ft": 13.5,
+    "roof_pitch_deg": 18.4,
+    "roof_area_sqft": 576
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "terlingua",
+    "elevation_ft": 2894,
+    "wind_v_ult_mph": 115,
+    "exposure": "C",
+    "ground_snow_psf": 10,
+    "soil_class": "sedimentary_rock_caliche"
+  },
+  "layers": [
+    "foundation_piers",
+    "framing_floor",
+    "framing_walls",
+    "framing_roof",
+    "sheathing_osb",
+    "siding_panels",
+    "roofing_metal",
+    "plumbing_dwv",
+    "electrical_solar",
+    "interior_finish"
+  ],
+  "structural_members": [
+    {
+      "id": "floor_joists_16ft_center_girder",
+      "role": "floor_joist",
+      "size": "2x8",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 7.75,
+      "spacing_in": 16,
+      "live_load_psf": 40,
+      "dead_load_psf": 10
+    },
+    {
+      "id": "roof_rafters_gable",
+      "role": "rafter",
+      "size": "2x8",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 8.0,
+      "spacing_in": 16,
+      "ceiling_attached": true
+    },
+    {
+      "id": "window_header_6ft",
+      "role": "header",
+      "wall_type": "exterior",
+      "supporting": "roof_and_ceiling",
+      "size": "2-2x8",
+      "species": "SYP",
+      "grade": "#2",
+      "building_width_ft": 16,
+      "span_ft": 6.0,
+      "spacing_in": 0
+    }
+  ],
+  "foundation": {
+    "pier_diameter_in": 12,
+    "pier_depth_in": 24,
+    "pier_count": 15,
+    "total_gravity_load_lb": 28000,
+    "roof_dead_load_psf": 10,
+    "connection_tributary_sqft": 16
+  },
+  "envelope": {
+    "wall_area_sqft": 768,
+    "window_area_sqft": 72,
+    "wall_r": 14.5,
+    "roof_r": 26.0,
+    "floor_r": 19.0,
+    "window_u": 0.28,
+    "window_shgc": 0.25
+  },
+  "offgrid": {
+    "daily_kwh": 18.0,
+    "autonomy_days": 2.0,
+    "bedrooms": 1,
+    "exterior_cct_kelvin": 2700,
+    "exterior_fully_shielded": true
+  }
+}

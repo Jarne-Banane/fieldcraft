@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240" style="font-family:Inter,sans-serif;background:#faf8f5;border:1px solid #d6d3d1;border-radius:6px;">
+  <text x="14" y="22" font-size="11.5" font-weight="700" fill="#1c1917">Desert Vented Metal Roof &amp; Radiant Barrier Assembly</text>
+  <text x="14" y="34" font-size="9" fill="#57534e">2021 IECC 3B &amp; IRC R806.2</text>
+  
+          <polygon points="40,145 200,55 360,145 360,165 200,75 40,165" fill="#71717a" stroke="#27272a" stroke-width="1.5"/>
+          <polygon points="40,165 200,75 360,165 360,180 200,90 40,180" fill="#fbbf24" fill-opacity="0.45" stroke="#b45309" stroke-width="1.5"/>
+          <polygon points="40,180 200,90 360,180 360,220 200,130 40,220" fill="#fde68a" stroke="#78350f" stroke-width="1.5"/>
+          <rect x="175" y="42" width="50" height="16" rx="3" fill="#c4552d"/>
+          <text x="180" y="54" font-size="9" fill="#ffffff" font-weight="600">Ridge Vent</text>
+          <text x="255" y="75" font-size="10" fill="#1c1917" font-weight="600">26ga Galvalume R-Panel</text>
+          <text x="255" y="102" font-size="10" fill="#b45309" font-weight="600">7/16" Radiant Barrier OSB</text>
+          <text x="145" y="195" font-size="10" fill="#1c1917">R-26 / R-30 Vented Cavity (1" Air Gap)</text>
+        
+</svg>

@@ -1,0 +1,113 @@
+{
+  "slug": "chihuahuan-12x24-outpost",
+  "name": "Chihuahuan 12x24 Desert Outpost (+7' Shaded Porch)",
+  "version": "1.0",
+  "status": "gc_audited_ready",
+  "category": "offgrid_outpost_full_bath",
+  "dimensions": {
+    "footprint_sqft": 288,
+    "porch_sqft": 168,
+    "total_livable_sqft": 456,
+    "width_ft": 12.0,
+    "length_ft": 24.0,
+    "porch_depth_ft": 7.0,
+    "front_wall_height_ft": 9.5,
+    "back_wall_height_ft": 8.0,
+    "porch_beam_height_ft": 10.33,
+    "roof_pitch_deg": 7.13,
+    "roof_area_sqft": 540
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "terlingua",
+    "elevation_ft": 2894,
+    "wind_v_ult_mph": 115,
+    "exposure": "C",
+    "ground_snow_psf": 10,
+    "soil_class": "sand_silty_sand"
+  },
+  "layers": [
+    "foundation_piers",
+    "framing_floor_and_porch",
+    "framing_walls_and_bath",
+    "framing_roof_20ft",
+    "sheathing_osb",
+    "siding_metal",
+    "roofing_26ga_pbr",
+    "openings_french_windows",
+    "plumbing_bath_kitchen",
+    "electrical_ac_solar",
+    "interior_drywall_tile"
+  ],
+  "structural_members": [
+    {
+      "id": "floor_joists_12ft",
+      "role": "floor_joist",
+      "size": "2x8",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 11.5,
+      "spacing_in": 16,
+      "live_load_psf": 40,
+      "dead_load_psf": 10
+    },
+    {
+      "id": "continuous_rafters_20ft",
+      "role": "rafter",
+      "size": "2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 11.75,
+      "spacing_in": 24,
+      "ceiling_attached": true
+    },
+    {
+      "id": "french_door_header_6ft",
+      "role": "header",
+      "wall_type": "exterior",
+      "supporting": "roof_and_ceiling",
+      "size": "2-2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "building_width_ft": 20,
+      "span_ft": 6.25,
+      "spacing_in": 0
+    },
+    {
+      "id": "window_header_5030",
+      "role": "header",
+      "wall_type": "exterior",
+      "supporting": "roof_and_ceiling",
+      "size": "2-2x8",
+      "species": "SYP",
+      "grade": "#2",
+      "building_width_ft": 20,
+      "span_ft": 5.0,
+      "spacing_in": 0
+    }
+  ],
+  "foundation": {
+    "pier_diameter_in": 12,
+    "pier_depth_in": 24,
+    "pier_count": 14,
+    "total_gravity_load_lb": 16800,
+    "roof_dead_load_psf": 8,
+    "connection_tributary_sqft": 24
+  },
+  "envelope": {
+    "wall_area_sqft": 570,
+    "window_area_sqft": 64,
+    "wall_r": 13.5,
+    "roof_r": 29.0,
+    "floor_r": 26.5,
+    "window_u": 0.28,
+    "window_shgc": 0.23
+  },
+  "offgrid": {
+    "daily_kwh": 6.5,
+    "autonomy_days": 1.5,
+    "bedrooms": 1,
+    "exterior_cct_kelvin": 2700,
+    "exterior_fully_shielded": true
+  }
+}

@@ -1,0 +1,6 @@
+Part_ID,Family,Qty,Stock_Lumber,Cut_Length_ft,Pin_to_Pin_ft,Hole_0_Base_in,Hole_1_in,Hole_2_in,Hole_3_in,Hole_4_in,Hole_5_in,Hole_6_Crown_in,Notes
+STRUT-CW,Outer Clockwise,16,2x8x20' DF #1,20.00,19.50,3.0,55.15,96.16,131.7,165.18,199.31,237.0,"1/2"" thru-bolts; zero notching"
+STRUT-CCW,Inner Counter-CW,16,2x8x20' DF #1,20.00,19.50,3.0,55.15,96.16,131.7,165.18,199.31,237.0,"1/2"" thru-bolts; 1.5"" radial offset inside CW"
+RING-BASE,Steel Base Ring,8,HSS 3x3x3/16,8.64,8.64,0,,,,,,,"8 bolted 45-deg arc segments, 22ft dia"
+RING-WAIST,Steel Waist Ring,8,HSS 2x2x3/16,6.40,6.40,0,,,,,,,8 bolted 45-deg arc segments at z=10.50ft
+RING-CROWN,Steel Crown Ring,8,HSS 3x3x3/16,7.07,7.07,0,,,,,,,"8 bolted 45-deg arc segments, 18ft dia"

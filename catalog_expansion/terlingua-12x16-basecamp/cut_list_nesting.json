@@ -1,0 +1,536 @@
+{
+  "lumber_2x10": {
+    "strategy": "All 16 ft",
+    "nominal_size": "2x10",
+    "species": "SYP",
+    "kerf_in": 0.125,
+    "total_pieces": 15,
+    "boards_required": 15,
+    "shopping_list": [
+      {
+        "length_ft": 16,
+        "qty": 15,
+        "unit_price_usd": 16.79,
+        "subtotal_usd": 251.85,
+        "sku": "010412"
+      }
+    ],
+    "total_cost_usd": 251.85,
+    "total_linear_ft": 240.0,
+    "total_board_ft": 400.01,
+    "estimated_weight_lb": 913.0,
+    "waste_pct": 9.17,
+    "board_layouts": [
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Girder Ply 16ft",
+            "length_in": 192.0
+          }
+        ],
+        "remaining": 0.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Girder Ply 16ft",
+            "length_in": 192.0
+          }
+        ],
+        "remaining": 0.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Girder Ply 16ft",
+            "length_in": 192.0
+          }
+        ],
+        "remaining": 0.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Girder Ply 16ft",
+            "length_in": 192.0
+          }
+        ],
+        "remaining": 0.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Shed Rafter 14ft",
+            "length_in": 168.0
+          }
+        ],
+        "remaining": 24.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Shed Rafter 14ft",
+            "length_in": 168.0
+          }
+        ],
+        "remaining": 24.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Shed Rafter 14ft",
+            "length_in": 168.0
+          }
+        ],
+        "remaining": 24.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Shed Rafter 14ft",
+            "length_in": 168.0
+          }
+        ],
+        "remaining": 24.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Shed Rafter 14ft",
+            "length_in": 168.0
+          }
+        ],
+        "remaining": 24.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Shed Rafter 14ft",
+            "length_in": 168.0
+          }
+        ],
+        "remaining": 24.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Shed Rafter 14ft",
+            "length_in": 168.0
+          }
+        ],
+        "remaining": 24.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Shed Rafter 14ft",
+            "length_in": 168.0
+          }
+        ],
+        "remaining": 24.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Shed Rafter 14ft",
+            "length_in": 168.0
+          }
+        ],
+        "remaining": 24.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Shed Rafter 14ft",
+            "length_in": 168.0
+          }
+        ],
+        "remaining": 24.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Shed Rafter 14ft",
+            "length_in": 168.0
+          }
+        ],
+        "remaining": 24.0,
+        "length_ft": 16,
+        "price_usd": 16.79,
+        "sku": "010412"
+      }
+    ]
+  },
+  "lumber_2x8": {
+    "strategy": "Optimized Mixed Lengths",
+    "nominal_size": "2x8",
+    "species": "SYP",
+    "kerf_in": 0.125,
+    "total_pieces": 15,
+    "boards_required": 15,
+    "shopping_list": [
+      {
+        "length_ft": 12,
+        "qty": 13,
+        "unit_price_usd": 9.09,
+        "subtotal_usd": 118.17,
+        "sku": "010306"
+      },
+      {
+        "length_ft": 16,
+        "qty": 2,
+        "unit_price_usd": 13.79,
+        "subtotal_usd": 27.58,
+        "sku": "010312"
+      }
+    ],
+    "total_cost_usd": 145.75,
+    "total_linear_ft": 188.0,
+    "total_board_ft": 250.66,
+    "estimated_weight_lb": 560.6,
+    "waste_pct": 1.73,
+    "board_layouts": [
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Rim Joist",
+            "length_in": 192.0
+          }
+        ],
+        "remaining": 0.0,
+        "length_ft": 16,
+        "price_usd": 13.79,
+        "sku": "010312"
+      },
+      {
+        "stock_in": 192.0,
+        "cuts": [
+          {
+            "label": "Rim Joist",
+            "length_in": 192.0
+          }
+        ],
+        "remaining": 0.0,
+        "length_ft": 16,
+        "price_usd": 13.79,
+        "sku": "010312"
+      },
+      {
+        "stock_in": 144.0,
+        "cuts": [
+          {
+            "label": "Floor Joist",
+            "length_in": 141.0
+          }
+        ],
+        "remaining": 3.0,
+        "length_ft": 12,
+        "price_usd": 9.09,
+        "sku": "010306"
+      },
+      {
+        "stock_in": 144.0,
+        "cuts": [
+          {
+            "label": "Floor Joist",
+            "length_in": 141.0
+          }
+        ],
+        "remaining": 3.0,
+        "length_ft": 12,
+        "price_usd": 9.09,
+        "sku": "010306"
+      },
+      {
+        "stock_in": 144.0,
+        "cuts": [
+          {
+            "label": "Floor Joist",
+            "length_in": 141.0
+          }
+        ],
+        "remaining": 3.0,
+        "length_ft": 12,
+        "price_usd": 9.09,
+        "sku": "010306"
+      },
+      {
+        "stock_in": 144.0,
+        "cuts": [
+          {
+            "label": "Floor Joist",
+            "length_in": 141.0
+          }
+        ],
+        "remaining": 3.0,
+        "length_ft": 12,
+        "price_usd": 9.09,
+        "sku": "010306"
+      },
+      {
+        "stock_in": 144.0,
+        "cuts": [
+          {
+            "label": "Floor Joist",
+            "length_in": 141.0
+          }
+        ],
+        "remaining": 3.0,
+        "length_ft": 12,
+        "price_usd": 9.09,
+        "sku": "010306"
+      },
+      {
+        "stock_in": 144.0,
+        "cuts": [
+          {
+            "label": "Floor Joist",
+            "length_in": 141.0
+          }
+        ],
+        "remaining": 3.0,
+        "length_ft": 12,
+        "price_usd": 9.09,
+        "sku": "010306"
+      },
+      {
+        "stock_in": 144.0,
+        "cuts": [
+          {
+            "label": "Floor Joist",
+            "length_in": 141.0
+          }
+        ],
+        "remaining": 3.0,
+        "length_ft": 12,
+        "price_usd": 9.09,
+        "sku": "010306"
+      },
+      {
+        "stock_in": 144.0,
+        "cuts": [
+          {
+            "label": "Floor Joist",
+            "length_in": 141.0
+          }
+        ],
+        "remaining": 3.0,
+        "length_ft": 12,
+        "price_usd": 9.09,
+        "sku": "010306"
+      },
+      {
+        "stock_in": 144.0,
+        "cuts": [
+          {
+            "label": "Floor Joist",
+            "length_in": 141.0
+          }
+        ],
+        "remaining": 3.0,
+        "length_ft": 12,
+        "price_usd": 9.09,
+        "sku": "010306"
+      },
+      {
+        "stock_in": 144.0,
+        "cuts": [
+          {
+            "label": "Floor Joist",
+            "length_in": 141.0
+          }
+        ],
+        "remaining": 3.0,
+        "length_ft": 12,
+        "price_usd": 9.09,
+        "sku": "010306"
+      },
+      {
+        "stock_in": 144.0,
+        "cuts": [
+          {
+            "label": "Floor Joist",
+            "length_in": 141.0
+          }
+        ],
+        "remaining": 3.0,
+        "length_ft": 12,
+        "price_usd": 9.09,
+        "sku": "010306"
+      },
+      {
+        "stock_in": 144.0,
+        "cuts": [
+          {
+            "label": "Floor Joist",
+            "length_in": 141.0
+          }
+        ],
+        "remaining": 3.0,
+        "length_ft": 12,
+        "price_usd": 9.09,
+        "sku": "010306"
+      },
+      {
+        "stock_in": 144.0,
+        "cuts": [
+          {
+            "label": "Floor Joist",
+            "length_in": 141.0
+          }
+        ],
+        "remaining": 3.0,
+        "length_ft": 12,
+        "price_usd": 9.09,
+        "sku": "010306"
+      }
+    ]
+  },
+  "subfloor_osb": {
+    "sheet_size_in": [
+      48.0,
+      96.0
+    ],
+    "sheets_required": 6,
+    "total_panels": 6,
+    "waste_pct": 0.0,
+    "layouts": [
+      {
+        "sheet_index": 1,
+        "placements": [
+          {
+            "label": "Floor T&G Subfloor",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 48.0,
+            "h": 96.0,
+            "rotated": false
+          }
+        ]
+      },
+      {
+        "sheet_index": 2,
+        "placements": [
+          {
+            "label": "Floor T&G Subfloor",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 48.0,
+            "h": 96.0,
+            "rotated": false
+          }
+        ]
+      },
+      {
+        "sheet_index": 3,
+        "placements": [
+          {
+            "label": "Floor T&G Subfloor",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 48.0,
+            "h": 96.0,
+            "rotated": false
+          }
+        ]
+      },
+      {
+        "sheet_index": 4,
+        "placements": [
+          {
+            "label": "Floor T&G Subfloor",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 48.0,
+            "h": 96.0,
+            "rotated": false
+          }
+        ]
+      },
+      {
+        "sheet_index": 5,
+        "placements": [
+          {
+            "label": "Floor T&G Subfloor",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 48.0,
+            "h": 96.0,
+            "rotated": false
+          }
+        ]
+      },
+      {
+        "sheet_index": 6,
+        "placements": [
+          {
+            "label": "Floor T&G Subfloor",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 48.0,
+            "h": 96.0,
+            "rotated": false
+          }
+        ]
+      }
+    ]
+  }
+}

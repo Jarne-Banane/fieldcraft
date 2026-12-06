@@ -1,0 +1,137 @@
+{
+  "project_slug": "fibonacci-spiral-dome",
+  "project_name": "The Fibonacci Spiral Dome (24-ft Reciprocal Timber Cathedral \u2014 v2.0 Hardened)",
+  "engine_version": "1.0",
+  "overall_status": "PASS",
+  "summary": {
+    "total": 15,
+    "total_checks": 15,
+    "passed": 15,
+    "warned": 0,
+    "warnings": 0,
+    "failed": 0,
+    "max_dcr": 0.859
+  },
+  "checks": [
+    {
+      "check_id": "CHK-01",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.859,
+      "message": "Rafter Combined Bending + Axial (NDS 3.9.2): demand fb=797 psi, fc=22 psi vs capacity Fb'=938, Fc'=1238",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    },
+    {
+      "check_id": "CHK-02",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.434,
+      "message": "Rafter Body Horizontal Shear (NDS 3.4.2): demand 95.0 psi (V=3207 lb) vs capacity 218.8 psi",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    },
+    {
+      "check_id": "CHK-03",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.59,
+      "message": "Reciprocal Notch Shear (NDS 3.4.3.2, 1.0\" notch): demand R_rec=3293 lb vs capacity Vr'=5584 lb",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    },
+    {
+      "check_id": "CHK-04",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.091,
+      "message": "Reciprocal Bearing Perp-to-Grain (NDS 3.10): demand 51.3 psi vs capacity 565 psi",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    },
+    {
+      "check_id": "CHK-05",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.277,
+      "message": "Rafter Live-Load Deflection (IRC L/240): demand 0.20 in vs capacity 0.74 in",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    },
+    {
+      "check_id": "CHK-06",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.601,
+      "message": "Ring-Beam Hoop Tension (2x Simpson LSTA24/vertex): demand 1484 lb vs capacity 2470 lb",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    },
+    {
+      "check_id": "CHK-07",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.513,
+      "message": "Rafter-to-Ring Outward Thrust (2x H10A F1 Lateral): demand 579 lb vs capacity 1,130 lb (2x H10A)",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    },
+    {
+      "check_id": "CHK-08",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.122,
+      "message": "Wind Uplift at Ring Beam (ASCE 7-22, 2x H10A): demand 271 lb vs capacity 2,210 lb (2x H10A)",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    },
+    {
+      "check_id": "CHK-09",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.07,
+      "message": "Reciprocal Node Lock (1/2\"x24\" HDG Rod + BP Plate): demand 271 lb uplift vs capacity 3,887 lb ASD",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    },
+    {
+      "check_id": "CHK-10",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.452,
+      "message": "3-Ply Lamination Shear (SDWS22400DB 4\" Screws): demand 1098 lb/ply vs capacity 2,430 lb (6 screws)",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    },
+    {
+      "check_id": "CHK-11",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.619,
+      "message": "Stepped 2x4 Roof Purlins @ 24\" OC (5.17' eave span): demand 851 psi vs capacity 1,375 psi",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    },
+    {
+      "check_id": "CHK-12",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.24,
+      "message": "Floor Joists 2x8 SYP #2 @ 16\" OC (6.0' max span): demand 6.00 ft vs capacity 12.25 ft",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    },
+    {
+      "check_id": "CHK-13",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.144,
+      "message": "Perimeter Floor Girder (2-ply 2x10 PT, 4.68' span): demand 115 psi vs capacity 800 psi",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    },
+    {
+      "check_id": "CHK-14",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.616,
+      "message": "Perimeter Pier Soil Bearing (16\"x16\" footing): demand 1232 psf vs capacity 2,000 psf",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    },
+    {
+      "check_id": "CHK-15",
+      "category": "structural",
+      "status": "PASS",
+      "dcr": 0.58,
+      "message": "Lateral Wind Shearwall (IRC R602.10 19/32\" T1-11): demand 5836 lb ASD vs capacity 10070 lb",
+      "code_ref": "2021 IRC, AWC NDS 2024 (SYP #2), ASCE 7-22 (115 mph Exposure C, Brewster County TX)"
+    }
+  ]
+}

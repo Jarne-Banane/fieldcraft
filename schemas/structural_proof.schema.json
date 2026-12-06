@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fieldcraft-shelters.netlify.app/schemas/structural_proof.schema.json",
+  "title": "Fieldcraft Lean-for-Buildings Verification Certificate",
+  "type": "object",
+  "required": [
+    "project_slug",
+    "engine_version",
+    "overall_status",
+    "checks",
+    "summary"
+  ],
+  "properties": {
+    "project_slug": {
+      "type": "string"
+    },
+    "engine_version": {
+      "type": "string"
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "WARN",
+        "FAIL"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "check_id",
+          "category",
+          "status",
+          "dcr",
+          "message",
+          "code_ref"
+        ],
+        "properties": {
+          "check_id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "WARN",
+              "FAIL"
+            ]
+          },
+          "dcr": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "code_ref": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object"
+    }
+  }
+}

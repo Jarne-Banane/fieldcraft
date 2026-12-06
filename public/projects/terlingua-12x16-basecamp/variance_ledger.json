@@ -1,0 +1,23 @@
+{
+  "project_slug": "terlingua-12x16-basecamp",
+  "predicted": {
+    "cost_usd": 4597.19,
+    "build_hours": 61.4,
+    "waste_pct": 5.2
+  },
+  "field_runs": [
+    {
+      "run_id": "terlingua-12x16-basecamp-run-01",
+      "builder": "Fieldcraft Terlingua Field Team",
+      "location": "Brewster County / Terlingua, TX",
+      "date": "2026-12-05",
+      "status": "in_progress",
+      "actual_cost_usd": null,
+      "actual_hours": null,
+      "lessons_learned": [
+        "Engineering proof audited (8/9 checks PASS; max DCR 0.972).",
+        "BOM grounded against McCoy's Alpine TX & West Texas off-grid supply chain catalog."
+      ]
+    }
+  ]
+}

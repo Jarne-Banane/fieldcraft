@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 421" width="720" height="421">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <text x="40" y="38" font-family="sans-serif" font-size="20" font-weight="700" fill="#111">Terlingua 12x16 Basecamp (v3.0) — Dimensioned Floor Plan &amp; Pier Grid</text>
+  <text x="40" y="60" font-family="monospace" font-size="12" fill="#444">8 Piers @ 5'-4" OC | 2x8 Joists @ 16" OC | 2x10 Sloped Rafters @ 24" OC | Square-Check Diagonal: 20.00 ft (20'-0")</text>
+  <rect x="80.0" y="95.0" width="288.0" height="216.0" fill="#F7F8F9" stroke="#222" stroke-width="1.5"/><text x="224.0" y="207.0" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#111">Living / Bed / Desk (192 sf)</text>
+  <line x1="80" y1="95" x2="368.0" y2="311.0" stroke="#888" stroke-width="1" stroke-dasharray="5,4"/>
+  <circle cx="94.4" cy="113.0" r="6" fill="#C2491F" stroke="#111" stroke-width="1.2"/><circle cx="180.8" cy="113.0" r="6" fill="#C2491F" stroke="#111" stroke-width="1.2"/><circle cx="267.2" cy="113.0" r="6" fill="#C2491F" stroke="#111" stroke-width="1.2"/><circle cx="353.6" cy="113.0" r="6" fill="#C2491F" stroke="#111" stroke-width="1.2"/><circle cx="94.4" cy="293.0" r="6" fill="#C2491F" stroke="#111" stroke-width="1.2"/><circle cx="180.8" cy="293.0" r="6" fill="#C2491F" stroke="#111" stroke-width="1.2"/><circle cx="267.2" cy="293.0" r="6" fill="#C2491F" stroke="#111" stroke-width="1.2"/><circle cx="353.6" cy="293.0" r="6" fill="#C2491F" stroke="#111" stroke-width="1.2"/>
+  <text x="224.0" y="81" text-anchor="middle" font-family="monospace" font-size="13" fill="#111">LENGTH = 16'-0"</text>
+  <text x="64" y="203.0" text-anchor="middle" transform="rotate(-90 64 203.0)" font-family="monospace" font-size="13" fill="#111">WIDTH = 12'-0"</text>
+  <text x="40" y="397" font-family="monospace" font-size="11.5" fill="#555">Red circles = 12" dia x 24" deep concrete piers (8 total). Verify both diagonals equal 20.00 ft before pouring.</text>
+</svg>

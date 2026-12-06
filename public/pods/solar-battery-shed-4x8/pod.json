@@ -1,0 +1,163 @@
+{
+  "pod_id": "solar-battery-shed-4x8",
+  "version": "1.0.0",
+  "name": "Solar & Battery Utility Shed (4x8)",
+  "category": "electrical",
+  "glb_file": "solar-battery-shed-4x8.glb",
+  "bom_file": "bom_mccoys_west_tx.csv",
+  "footprint_ft": {
+    "width_x": 4.0,
+    "length_z": 8.0
+  },
+  "height_ft": 8.6,
+  "dry_weight_lb": 1480,
+  "operating_weight_lb": 2260,
+  "capacity_spec": {
+    "inverter_kw": 16.0,
+    "inverter_model": "SunGoldPower Freedom Pro 16K-48 (UL 1741)",
+    "battery_kwh_base": 30.72,
+    "battery_kwh_max": 40.96,
+    "battery_model": "6x-8x Eco-Worthy Cubix100 51.2V 100Ah LiFePO4",
+    "pv_input_supported_kw": 20.31
+  },
+  "compatible_shelters": [
+    "terlingua-12x16-basecamp",
+    "cielo-vista-16x32-cabin"
+  ],
+  "snap_anchors": {
+    "terlingua-12x16-basecamp": [
+      {
+        "slot_id": "west-wall-offset",
+        "label": "West Wall (6 ft Fire/Clearance Setback)",
+        "world_xyz_ft": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "rot_y_deg": 0
+      },
+      {
+        "slot_id": "north-wall-offset",
+        "label": "North Wall (6 ft Setback)",
+        "world_xyz_ft": [
+          0.0,
+          0.0,
+          -14.0
+        ],
+        "rot_y_deg": 90
+      },
+      {
+        "slot_id": "east-wall-offset",
+        "label": "East Wall (6 ft Setback)",
+        "world_xyz_ft": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "rot_y_deg": 180
+      }
+    ],
+    "cielo-vista-16x32-cabin": [
+      {
+        "slot_id": "west-wall-offset",
+        "label": "West Wall (8 ft Detached Utility Setback)",
+        "world_xyz_ft": [
+          -16.0,
+          0.0,
+          -6.0
+        ],
+        "rot_y_deg": 0
+      },
+      {
+        "slot_id": "north-wall-offset",
+        "label": "North Wall (8 ft Setback)",
+        "world_xyz_ft": [
+          -2.0,
+          0.0,
+          -24.0
+        ],
+        "rot_y_deg": 90
+      },
+      {
+        "slot_id": "east-wall-offset",
+        "label": "East Wall (8 ft Setback)",
+        "world_xyz_ft": [
+          16.0,
+          0.0,
+          -6.0
+        ],
+        "rot_y_deg": 180
+      }
+    ]
+  },
+  "utility_ports": [
+    {
+      "port_id": "ac_feeder_out_240v",
+      "discipline": "electrical",
+      "direction": "out",
+      "local_xyz_ft": [
+        2.0,
+        1.6,
+        -2.95
+      ],
+      "spec": "240V Split-Phase 100A Feeder (#2 Al USE-2 in 1-1/4 in Sch 40 PVC)"
+    },
+    {
+      "port_id": "cistern_branch_120v",
+      "discipline": "electrical",
+      "direction": "out",
+      "local_xyz_ft": [
+        2.0,
+        1.6,
+        2.5
+      ],
+      "spec": "120V 20A GFCI Branch (12/2 UF-B to Cistern Pump/UV/Heat-Tape Skid)"
+    },
+    {
+      "port_id": "pv_array_homerun_dc",
+      "discipline": "electrical",
+      "direction": "in",
+      "local_xyz_ft": [
+        0.0,
+        6.2,
+        -4.0
+      ],
+      "spec": "4x MPPT Strings up to 500V DC (10 AWG PV Wire in 1 in EMT)"
+    },
+    {
+      "port_id": "ground_electrode_bus",
+      "discipline": "electrical",
+      "direction": "bidirectional",
+      "local_xyz_ft": [
+        2.0,
+        0.4,
+        -3.5
+      ],
+      "spec": "#6 Bare Copper to 2x 8-ft Driven Copper Ground Rods"
+    }
+  ],
+  "solo_builder_hours": {
+    "site_piers_and_floor": 4.5,
+    "framing_sheathing_roof": 10.0,
+    "insulation_door_venting": 5.5,
+    "inverter_rack_and_bos": 8.0,
+    "trench_and_commissioning": 4.0,
+    "total_hours": 32.0
+  },
+  "bom_summary": {
+    "total_usd": 8869.43,
+    "currency": "USD",
+    "pricing_region": "Alpine / Brewster County, West Texas (Dec 2026)"
+  },
+  "code_compliance": [
+    "UL 1741 / IEEE 1547 Certified Hybrid Inverter (PowMr FU12-248P explicitly excluded)",
+    "NEC 690 PV Rapid Shutdown & Disconnects",
+    "NEC 706 Energy Storage Systems (Class-T Overcurrent Protection)",
+    "ASCE 7-22 115 mph Exposure C Wind Tie-Downs"
+  ],
+  "field_lessons_applied": [
+    "Switched away from dual PowMr FU12-248P (no verified UL 1741, no automatic slave-sleep for 1-8 kW loads).",
+    "Insulated 2x4 R-13 walls + thermostatic exhaust fan keep LiFePO4 cells inside 32-113 F window in Chihuahuan Desert swings.",
+    "3/4 in AdvanTech subfloor on 2x6 joists @ 16 in OC handles >750 lb concentrated server-rack point load."
+  ]
+}

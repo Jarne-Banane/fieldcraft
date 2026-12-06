@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240" style="font-family:Inter,sans-serif;background:#faf8f5;border:1px solid #d6d3d1;border-radius:6px;">
+  <text x="14" y="22" font-size="11.5" font-weight="700" fill="#1c1917">Zero-Wobble 5" Sch 40 over 4" Sch 40 Welded Slip-Collar</text>
+  <text x="14" y="34" font-size="9" fill="#57534e">AISC / AWS D1.1 Fieldcraft Steel Detail</text>
+  
+          <rect x="170" y="30" width="60" height="190" fill="#a1a1aa" stroke="#27272a" stroke-width="2"/>
+          <rect x="152" y="95" width="96" height="90" fill="#52525b" fill-opacity="0.75" stroke="#18181b" stroke-width="2.5"/>
+          <line x1="142" y1="120" x2="258" y2="120" stroke="#c4552d" stroke-width="4"/>
+          <line x1="142" y1="160" x2="258" y2="160" stroke="#c4552d" stroke-width="4"/>
+          <text x="262" y="124" font-size="10" fill="#c4552d" font-weight="600">2× 5/8" Gr.8 Bolts</text>
+          <text x="262" y="164" font-size="10" fill="#1c1917">4× 1/4"×1" Shims (90°)</text>
+          <text x="240" y="60" font-size="10" fill="#1c1917" font-weight="600">4" Sch 40 Mast</text>
+        
+</svg>

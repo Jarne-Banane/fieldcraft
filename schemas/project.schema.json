@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fieldcraft-shelters.netlify.app/schemas/project.schema.json",
+  "title": "Fieldcraft Open Building Atlas Project Specification",
+  "type": "object",
+  "required": [
+    "slug",
+    "name",
+    "version",
+    "category",
+    "dimensions",
+    "site_baseline",
+    "structural_members",
+    "envelope"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "concept",
+        "verified",
+        "in_progress",
+        "built_and_proven"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "dry_cabin",
+        "off_grid_cabin",
+        "tipi_pyramid",
+        "sculpture",
+        "utility_shed"
+      ]
+    },
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "footprint_sqft",
+        "width_ft",
+        "length_ft",
+        "peak_height_ft"
+      ],
+      "properties": {
+        "footprint_sqft": {
+          "type": "number",
+          "minimum": 1
+        },
+        "width_ft": {
+          "type": "number",
+          "minimum": 1
+        },
+        "length_ft": {
+          "type": "number",
+          "minimum": 1
+        },
+        "peak_height_ft": {
+          "type": "number",
+          "minimum": 1
+        },
+        "roof_pitch_deg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 85
+        },
+        "roof_area_sqft": {
+          "type": "number",
+          "minimum": 1
+        }
+      }
+    },
+    "site_baseline": {
+      "type": "object",
+      "required": [
+        "region_id",
+        "wind_v_ult_mph",
+        "exposure",
+        "soil_class"
+      ],
+      "properties": {
+        "region_id": {
+          "type": "string"
+        },
+        "wind_v_ult_mph": {
+          "type": "number"
+        },
+        "exposure": {
+          "type": "string",
+          "enum": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "ground_snow_psf": {
+          "type": "number"
+        },
+        "soil_class": {
+          "type": "string"
+        }
+      }
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ordered 3D model.glb layer prefixes (foundation_*, framing_*, sheathing_*, siding_*, roofing_*, electrical_*, plumbing_*, interior_*)."
+    },
+    "structural_members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "size",
+          "species",
+          "grade",
+          "span_ft",
+          "spacing_in"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "floor_joist",
+              "rafter",
+              "ceiling_joist",
+              "header",
+              "nds_beam",
+              "stud_wall",
+              "nds_beam_column"
+            ]
+          },
+          "size": {
+            "type": "string"
+          },
+          "species": {
+            "type": "string"
+          },
+          "grade": {
+            "type": "string"
+          },
+          "span_ft": {
+            "type": "number"
+          },
+          "spacing_in": {
+            "type": "number"
+          },
+          "live_load_psf": {
+            "type": "number"
+          },
+          "dead_load_psf": {
+            "type": "number"
+          },
+          "deflection_limit": {
+            "type": "integer"
+          },
+          "ply_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pitch_deg": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "foundation": {
+      "type": "object"
+    },
+    "envelope": {
+      "type": "object"
+    },
+    "offgrid": {
+      "type": "object"
+    },
+    "cut_list": {
+      "type": "array"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "slug": "terlingua-20ft-glass-dormer-tipi",
+  "name": "Terlingua 20-ft Insulated Glass-Dormer Timber Tipi",
+  "version": "1.0",
+  "status": "verified",
+  "category": "tipi_pyramid",
+  "dimensions": {
+    "footprint_sqft": 415,
+    "width_ft": 23.0,
+    "length_ft": 23.0,
+    "peak_height_ft": 16.4,
+    "roof_pitch_deg": 55.0,
+    "roof_area_sqft": 724
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "terlingua",
+    "elevation_ft": 2894,
+    "wind_v_ult_mph": 115,
+    "exposure": "C",
+    "ground_snow_psf": 10,
+    "soil_class": "sand_silty_sand"
+  },
+  "layers": [
+    "foundation_anchors",
+    "framing_rafters_2x10",
+    "framing_dormer",
+    "sheathing_osb",
+    "insulation_r30",
+    "glazing_dormer",
+    "roofing_membrane",
+    "interior_finish"
+  ],
+  "structural_members": [
+    {
+      "id": "tipi_rafter_2x10_nds_55deg",
+      "role": "nds_beam",
+      "size": "2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 11.47,
+      "spacing_in": 24,
+      "total_load_plf": 48.0,
+      "live_load_plf": 24.0,
+      "load_duration": "roof_live_construction",
+      "repetitive": true,
+      "deflection_limit": 240,
+      "ply_count": 1
+    },
+    {
+      "id": "dormer_glazing_header",
+      "role": "header",
+      "wall_type": "exterior",
+      "supporting": "roof_and_ceiling",
+      "size": "2-2x8",
+      "species": "SYP",
+      "grade": "#2",
+      "building_width_ft": 12,
+      "span_ft": 6.5,
+      "spacing_in": 0
+    }
+  ],
+  "foundation": {
+    "pier_diameter_in": 10,
+    "pier_depth_in": 24,
+    "pier_count": 16,
+    "total_gravity_load_lb": 14500,
+    "roof_dead_load_psf": 12,
+    "connection_tributary_sqft": 22
+  },
+  "envelope": {
+    "wall_area_sqft": 120,
+    "window_area_sqft": 48,
+    "wall_r": 21.0,
+    "roof_r": 30.0,
+    "floor_r": 19.0,
+    "window_u": 0.25,
+    "window_shgc": 0.25
+  },
+  "offgrid": {
+    "daily_kwh": 3.5,
+    "autonomy_days": 2.0,
+    "bedrooms": 1,
+    "exterior_cct_kelvin": 2700,
+    "exterior_fully_shielded": true
+  }
+}

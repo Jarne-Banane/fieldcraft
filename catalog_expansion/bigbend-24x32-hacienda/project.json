@@ -1,0 +1,111 @@
+{
+  "slug": "bigbend-24x32-hacienda",
+  "name": "Big Bend 24x32 Desert Hacienda (2-Bed / 1-Bath)",
+  "version": "1.0",
+  "status": "gc_audited_ready",
+  "category": "offgrid_2bed_home",
+  "dimensions": {
+    "footprint_sqft": 768,
+    "width_ft": 24.0,
+    "length_ft": 32.0,
+    "eave_height_ft": 8.5,
+    "ridge_height_ft": 10.5,
+    "overhang_eave_ft": 3.5,
+    "overhang_gable_ft": 2.0,
+    "roof_pitch_deg": 9.46,
+    "roof_area_sqft": 1152
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "terlingua",
+    "elevation_ft": 2894,
+    "wind_v_ult_mph": 115,
+    "exposure": "C",
+    "ground_snow_psf": 10,
+    "soil_class": "sand_silty_sand"
+  },
+  "layers": [
+    "foundation_piers",
+    "framing_floor",
+    "framing_walls_2bed",
+    "framing_roof_gable",
+    "sheathing_osb",
+    "siding_metal",
+    "roofing_26ga",
+    "openings",
+    "plumbing_bath_kitchen",
+    "electrical_ac_solar",
+    "interior_drywall"
+  ],
+  "structural_members": [
+    {
+      "id": "floor_joists_dual_12ft",
+      "role": "floor_joist",
+      "size": "2x8",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 11.5,
+      "spacing_in": 16,
+      "live_load_psf": 40,
+      "dead_load_psf": 10
+    },
+    {
+      "id": "gable_rafters_2x10x16",
+      "role": "rafter",
+      "size": "2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 11.75,
+      "spacing_in": 24,
+      "ceiling_attached": true
+    },
+    {
+      "id": "patio_door_header_6ft",
+      "role": "header",
+      "wall_type": "exterior",
+      "supporting": "roof_and_ceiling",
+      "size": "2-2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "building_width_ft": 24,
+      "span_ft": 6.25,
+      "spacing_in": 0
+    },
+    {
+      "id": "bedroom_window_header",
+      "role": "header",
+      "wall_type": "exterior",
+      "supporting": "roof_and_ceiling",
+      "size": "2-2x6",
+      "species": "SYP",
+      "grade": "#2",
+      "building_width_ft": 24,
+      "span_ft": 3.25,
+      "spacing_in": 0
+    }
+  ],
+  "foundation": {
+    "pier_diameter_in": 16,
+    "pier_depth_in": 24,
+    "pier_count": 21,
+    "total_gravity_load_lb": 38400,
+    "roof_dead_load_psf": 8,
+    "connection_tributary_sqft": 24
+  },
+  "envelope": {
+    "wall_area_sqft": 920,
+    "window_area_sqft": 98,
+    "wall_r": 13.5,
+    "roof_r": 29.0,
+    "floor_r": 26.5,
+    "window_u": 0.28,
+    "window_shgc": 0.23
+  },
+  "offgrid": {
+    "daily_kwh": 9.0,
+    "autonomy_days": 1.8,
+    "bedrooms": 2,
+    "exterior_cct_kelvin": 2700,
+    "exterior_fully_shielded": true
+  }
+}

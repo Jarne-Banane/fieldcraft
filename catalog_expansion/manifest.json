@@ -1,0 +1,99 @@
+{
+  "description": "8 flagship and Terlingua architectural builds ready to normalize and promote into public/projects/ and public/projects/catalog_index.json",
+  "builds": [
+    {
+      "slug": "bigbend-24x32-hacienda",
+      "files": [
+        "bom.csv",
+        "build_guide.md",
+        "model.glb",
+        "model_v1_backup.glb",
+        "project.json",
+        "shop_drawing.svg",
+        "structural_proof.json"
+      ]
+    },
+    {
+      "slug": "bigbend-24x32-pueblo-hacienda",
+      "files": [
+        "bom.csv",
+        "build_guide.md",
+        "model.glb",
+        "model_v1_backup.glb",
+        "project.json",
+        "shop_drawing.svg",
+        "structural_proof.json"
+      ]
+    },
+    {
+      "slug": "chihuahuan-12x24-outpost",
+      "files": [
+        "bom.csv",
+        "build_guide.md",
+        "model.glb",
+        "model_v1_backup.glb",
+        "project.json",
+        "shop_drawing.svg",
+        "structural_proof.json"
+      ]
+    },
+    {
+      "slug": "fibonacci-spiral-dome",
+      "files": [
+        "bom.csv",
+        "build_guide.md",
+        "cut_list.csv",
+        "model.glb",
+        "project.json",
+        "proof.json",
+        "shop_drawing.svg"
+      ]
+    },
+    {
+      "slug": "ocotillo-24-hyperboloid",
+      "files": [
+        "cut_list.csv",
+        "design.json",
+        "engineering_proof.json",
+        "model.glb"
+      ]
+    },
+    {
+      "slug": "rimshot-cantilever-observatory",
+      "files": [
+        "bom.csv",
+        "build_guide.md",
+        "model.glb",
+        "model_v1_backup.glb",
+        "project.json",
+        "shop_drawing.svg",
+        "structural_proof.json"
+      ]
+    },
+    {
+      "slug": "terlingua-12x16-basecamp",
+      "files": [
+        "bom.csv",
+        "build_guide.md",
+        "cut_list_nesting.json",
+        "model.glb",
+        "model_v1_backup.glb",
+        "project.json",
+        "shop_drawing.svg",
+        "structural_proof.json"
+      ]
+    },
+    {
+      "slug": "terlingua-courtyard-tower",
+      "files": [
+        "bom.csv",
+        "build_guide.md",
+        "model.glb",
+        "model_v1_backup.glb",
+        "project.json",
+        "shop_drawing.svg",
+        "structural_proof.json"
+      ]
+    }
+  ]
+}

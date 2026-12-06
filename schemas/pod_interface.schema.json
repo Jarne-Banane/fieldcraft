@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fieldcraft-shelters.netlify.app/schemas/pod_interface.schema.json",
+  "title": "Fieldcraft Utility Pod Interface Specification",
+  "type": "object",
+  "required": [
+    "pod_id",
+    "version",
+    "name",
+    "category",
+    "footprint_ft",
+    "height_ft",
+    "dry_weight_lb",
+    "operating_weight_lb",
+    "compatible_shelters",
+    "snap_anchors",
+    "utility_ports",
+    "solo_builder_hours",
+    "bom_summary",
+    "code_compliance"
+  ],
+  "properties": {
+    "pod_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "electrical",
+        "plumbing",
+        "water"
+      ]
+    },
+    "footprint_ft": {
+      "type": "object",
+      "required": [
+        "width_x",
+        "length_z"
+      ],
+      "properties": {
+        "width_x": {
+          "type": "number"
+        },
+        "length_z": {
+          "type": "number"
+        }
+      }
+    },
+    "height_ft": {
+      "type": "number"
+    },
+    "dry_weight_lb": {
+      "type": "number"
+    },
+    "operating_weight_lb": {
+      "type": "number"
+    },
+    "compatible_shelters": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "snap_anchors": {
+      "type": "object"
+    },
+    "utility_ports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "port_id",
+          "discipline",
+          "direction",
+          "local_xyz_ft",
+          "spec"
+        ],
+        "properties": {
+          "port_id": {
+            "type": "string"
+          },
+          "discipline": {
+            "type": "string",
+            "enum": [
+              "electrical",
+              "potable_water",
+              "dwv",
+              "graywater",
+              "rainwater",
+              "vent"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "in",
+              "out",
+              "bidirectional"
+            ]
+          },
+          "local_xyz_ft": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "spec": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "solo_builder_hours": {
+      "type": "object"
+    },
+    "bom_summary": {
+      "type": "object"
+    },
+    "code_compliance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "standard": "ASCE 7-22 / 2021 IRC",
+    "sources": [
+      {
+        "label": "ASCE AMPLIFY \u2014 ASCE 7-22 Table 26.10-1",
+        "url": "https://amplify.asce.org/popup-data?apath=/asceworks/standard/9780784415788/part/provisions/standard-chapter/s26/standard-sec-ver/s26.10.1.ver.atom"
+      },
+      {
+        "label": "Wind Load Solutions \u2014 Table 26.6-1 Kd",
+        "url": "https://windload.solutions/wind-directionality-factor-guide"
+      },
+      {
+        "label": "MetalBuild USA \u2014 Alpine TX Design Loads",
+        "url": "https://metalbuildusa.com/texas-metal-buildings/alpine-tx/"
+      },
+      {
+        "label": "2021 IRC Section R301.6 Roof Live Load",
+        "url": "https://codes.iccsafe.org/s/IRC2021P3/chapter-3-building-planning/IRC2021P3-Pt03-Ch03-SecR301.6"
+      },
+      {
+        "label": "2021 IRC Section R401.4.1 Soil Bearing",
+        "url": "https://codes.iccsafe.org/s/IRC2021P2/chapter-4-foundations/IRC2021P2-Pt03-Ch04-SecR401.4.1"
+      },
+      {
+        "label": "ASCE 7 Hazard Tool (Parcel Verification)",
+        "url": "https://ascehazardtool.org/"
+      }
+    ]
+  },
+  "wind_constants": {
+    "Kd_buildings": 0.85,
+    "formula_asce_7_22": "qz = 0.00256 * Kz * Kzt * Ke * V^2 (apply Kd=0.85 once in pressure eq.)",
+    "formula_asce_7_16": "qz = 0.00256 * Kz * Kzt * Kd * Ke * V^2",
+    "asd_wind_factor": 0.6,
+    "Kz_table_26_10_1": {
+      "15": {
+        "B": 0.57,
+        "B_ch28": 0.7,
+        "C": 0.85,
+        "D": 1.03
+      },
+      "20": {
+        "B": 0.62,
+        "B_ch28": 0.7,
+        "C": 0.9,
+        "D": 1.08
+      },
+      "25": {
+        "B": 0.66,
+        "B_ch28": 0.7,
+        "C": 0.94,
+        "D": 1.12
+      },
+      "30": {
+        "B": 0.7,
+        "B_ch28": 0.7,
+        "C": 0.98,
+        "D": 1.16
+      }
+    },
+    "ground_elevation_factor_Ke_formula": "Ke = exp(-0.0000362 * elevation_ft)"
+  },
+  "regional_baselines": {
+    "brewster_county_alpine_tx": {
+      "name": "Brewster County / Alpine, TX (79830)",
+      "elevation_ft": 4481,
+      "wind_v_ult_risk_cat_II_mph": 115,
+      "wind_v_ult_risk_cat_I_min_mph": 100,
+      "default_exposure": "C",
+      "ground_snow_pg_psf": 10,
+      "roof_live_load_Lr_psf": 20,
+      "seismic_design_category": "A/B (verify site-specific via ASCE 7 Hazard Tool)",
+      "frost_depth_in": 12,
+      "water_line_trench_depth_in": 24,
+      "iecc_climate_zone": "3B"
+    },
+    "brewster_county_terlingua_tx": {
+      "name": "Brewster County / Terlingua, TX (79852)",
+      "elevation_ft": 2894,
+      "wind_v_ult_risk_cat_II_mph": 115,
+      "wind_v_ult_risk_cat_I_min_mph": 100,
+      "default_exposure": "C",
+      "ground_snow_pg_psf": 10,
+      "roof_live_load_Lr_psf": 20,
+      "seismic_design_category": "A/B (verify site-specific via ASCE 7 Hazard Tool)",
+      "frost_depth_in": 12,
+      "water_line_trench_depth_in": 18,
+      "iecc_climate_zone": "3B"
+    }
+  },
+  "roof_live_load_R301_6": {
+    "flat_or_under_4_12_0_to_200_sf": 20,
+    "slope_4_12_to_12_12_or_201_to_600_sf": 16,
+    "slope_ge_12_12_or_over_600_sf": 12
+  },
+  "soil_bearing_R401_4_1": {
+    "crystalline_bedrock": {
+      "label": "Crystalline bedrock",
+      "bearing_psf": 12000
+    },
+    "sedimentary_rock_caliche": {
+      "label": "Sedimentary and foliated rock (incl. dense West TX caliche/limestone)",
+      "bearing_psf": 4000
+    },
+    "sandy_gravel": {
+      "label": "Sandy gravel and/or gravel (GW, GP)",
+      "bearing_psf": 3000
+    },
+    "sand_silty_sand": {
+      "label": "Sand, silty sand, clayey sand, silty/clayey gravel (SW, SP, SM, SC, GM, GC)",
+      "bearing_psf": 2000
+    },
+    "clay_silt": {
+      "label": "Clay, sandy/silty clay, silt (CL, ML, MH, CH)",
+      "bearing_psf": 1500
+    }
+  },
+  "concrete_mix_constants": {
+    "unit_weight_pcf": 145,
+    "bag_80lb_yield_cuft": 0.6,
+    "bag_60lb_yield_cuft": 0.45,
+    "cuft_per_cubic_yard": 27.0
+  }
+}

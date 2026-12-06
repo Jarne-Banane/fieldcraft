@@ -1,0 +1,1599 @@
+{
+  "nodes_in": [
+    [
+      161.66,
+      0.0,
+      0.0
+    ],
+    [
+      149.35,
+      0.0,
+      61.86
+    ],
+    [
+      114.31,
+      0.0,
+      114.31
+    ],
+    [
+      61.86,
+      0.0,
+      149.35
+    ],
+    [
+      0.0,
+      0.0,
+      161.66
+    ],
+    [
+      -61.86,
+      0.0,
+      149.35
+    ],
+    [
+      -114.31,
+      0.0,
+      114.31
+    ],
+    [
+      -149.35,
+      0.0,
+      61.86
+    ],
+    [
+      -161.66,
+      0.0,
+      0.0
+    ],
+    [
+      -149.35,
+      0.0,
+      -61.86
+    ],
+    [
+      -114.31,
+      0.0,
+      -114.31
+    ],
+    [
+      -61.86,
+      0.0,
+      -149.35
+    ],
+    [
+      -0.0,
+      0.0,
+      -161.66
+    ],
+    [
+      61.86,
+      0.0,
+      -149.35
+    ],
+    [
+      114.31,
+      0.0,
+      -114.31
+    ],
+    [
+      149.35,
+      0.0,
+      -61.86
+    ],
+    [
+      92.83,
+      98.3,
+      0.0
+    ],
+    [
+      85.76,
+      98.3,
+      35.52
+    ],
+    [
+      65.64,
+      98.3,
+      65.64
+    ],
+    [
+      35.52,
+      98.3,
+      85.76
+    ],
+    [
+      0.0,
+      98.3,
+      92.83
+    ],
+    [
+      -35.52,
+      98.3,
+      85.76
+    ],
+    [
+      -65.64,
+      98.3,
+      65.64
+    ],
+    [
+      -85.76,
+      98.3,
+      35.52
+    ],
+    [
+      -92.83,
+      98.3,
+      0.0
+    ],
+    [
+      -85.76,
+      98.3,
+      -35.52
+    ],
+    [
+      -65.64,
+      98.3,
+      -65.64
+    ],
+    [
+      -35.52,
+      98.3,
+      -85.76
+    ],
+    [
+      -0.0,
+      98.3,
+      -92.83
+    ],
+    [
+      35.52,
+      98.3,
+      -85.76
+    ],
+    [
+      65.64,
+      98.3,
+      -65.64
+    ],
+    [
+      85.76,
+      98.3,
+      -35.52
+    ],
+    [
+      24.0,
+      196.6,
+      0.0
+    ],
+    [
+      22.17,
+      196.6,
+      9.18
+    ],
+    [
+      16.97,
+      196.6,
+      16.97
+    ],
+    [
+      9.18,
+      196.6,
+      22.17
+    ],
+    [
+      0.0,
+      196.6,
+      24.0
+    ],
+    [
+      -9.18,
+      196.6,
+      22.17
+    ],
+    [
+      -16.97,
+      196.6,
+      16.97
+    ],
+    [
+      -22.17,
+      196.6,
+      9.18
+    ],
+    [
+      -24.0,
+      196.6,
+      0.0
+    ],
+    [
+      -22.17,
+      196.6,
+      -9.18
+    ],
+    [
+      -16.97,
+      196.6,
+      -16.97
+    ],
+    [
+      -9.18,
+      196.6,
+      -22.17
+    ],
+    [
+      -0.0,
+      196.6,
+      -24.0
+    ],
+    [
+      9.18,
+      196.6,
+      -22.17
+    ],
+    [
+      16.97,
+      196.6,
+      -16.97
+    ],
+    [
+      22.17,
+      196.6,
+      -9.18
+    ],
+    [
+      0.0,
+      208.6,
+      0.0
+    ]
+  ],
+  "displacements_in": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0499,
+      0.0322,
+      0.0011
+    ],
+    [
+      0.0509,
+      0.0339,
+      0.003
+    ],
+    [
+      0.0508,
+      0.031,
+      0.005
+    ],
+    [
+      0.0503,
+      0.0242,
+      0.007
+    ],
+    [
+      0.0592,
+      0.0495,
+      0.0584
+    ],
+    [
+      0.0735,
+      -0.0204,
+      -0.0174
+    ],
+    [
+      0.0607,
+      -0.0198,
+      0.002
+    ],
+    [
+      0.0616,
+      -0.0319,
+      0.0023
+    ],
+    [
+      0.0626,
+      -0.0394,
+      0.0034
+    ],
+    [
+      0.0626,
+      -0.041,
+      0.0051
+    ],
+    [
+      0.0613,
+      -0.0362,
+      0.0062
+    ],
+    [
+      0.0592,
+      -0.0255,
+      0.0058
+    ],
+    [
+      0.0597,
+      -0.0172,
+      0.0132
+    ],
+    [
+      0.0685,
+      0.0318,
+      -0.0335
+    ],
+    [
+      0.0471,
+      0.0171,
+      -0.0005
+    ],
+    [
+      0.0481,
+      0.0261,
+      0.0
+    ],
+    [
+      0.0871,
+      0.0574,
+      -0.0085
+    ],
+    [
+      0.0871,
+      0.0561,
+      -0.0083
+    ],
+    [
+      0.0871,
+      0.0468,
+      -0.008
+    ],
+    [
+      0.0871,
+      0.0308,
+      -0.0077
+    ],
+    [
+      0.0871,
+      0.011,
+      -0.0071
+    ],
+    [
+      0.0872,
+      -0.0116,
+      -0.0075
+    ],
+    [
+      0.0871,
+      -0.0317,
+      -0.0074
+    ],
+    [
+      0.0872,
+      -0.0473,
+      -0.0074
+    ],
+    [
+      0.0872,
+      -0.0553,
+      -0.0073
+    ],
+    [
+      0.087,
+      -0.0547,
+      -0.0072
+    ],
+    [
+      0.0868,
+      -0.0457,
+      -0.0072
+    ],
+    [
+      0.0866,
+      -0.0298,
+      -0.0072
+    ],
+    [
+      0.0865,
+      -0.0091,
+      -0.0075
+    ],
+    [
+      0.0867,
+      0.0145,
+      -0.0085
+    ],
+    [
+      0.0869,
+      0.0351,
+      -0.0087
+    ],
+    [
+      0.0871,
+      0.0502,
+      -0.0087
+    ],
+    [
+      0.059,
+      0.0008,
+      -0.0124
+    ]
+  ],
+  "max_displacement_in": 0.1046,
+  "max_anchor_uplift_lb": 659.9,
+  "max_pier_compression_lb": 433.1,
+  "max_member_dcr": 0.414,
+  "equilibrium_residual_lb": 0.0,
+  "status": "PASS",
+  "reactions": {
+    "0": {
+      "rx_lb": -313.38,
+      "ry_lb": 433.07,
+      "rz_lb": 50.97
+    },
+    "1": {
+      "rx_lb": -326.36,
+      "ry_lb": 377.93,
+      "rz_lb": 21.27
+    },
+    "2": {
+      "rx_lb": -300.61,
+      "ry_lb": 237.59,
+      "rz_lb": 4.63
+    },
+    "3": {
+      "rx_lb": -261.25,
+      "ry_lb": 28.0,
+      "rz_lb": 32.36
+    },
+    "4": {
+      "rx_lb": -398.94,
+      "ry_lb": 163.32,
+      "rz_lb": -193.71
+    },
+    "5": {
+      "rx_lb": -337.48,
+      "ry_lb": -363.28,
+      "rz_lb": 74.55
+    },
+    "6": {
+      "rx_lb": -348.68,
+      "ry_lb": -488.03,
+      "rz_lb": 81.42
+    },
+    "7": {
+      "rx_lb": -409.14,
+      "ry_lb": -611.95,
+      "rz_lb": 97.3
+    },
+    "8": {
+      "rx_lb": -475.14,
+      "ry_lb": -659.93,
+      "rz_lb": 65.64
+    },
+    "9": {
+      "rx_lb": -503.93,
+      "ry_lb": -614.4,
+      "rz_lb": -5.3
+    },
+    "10": {
+      "rx_lb": -476.89,
+      "ry_lb": -480.85,
+      "rz_lb": -78.51
+    },
+    "11": {
+      "rx_lb": -408.24,
+      "ry_lb": -281.68,
+      "rz_lb": -116.03
+    },
+    "12": {
+      "rx_lb": -365.87,
+      "ry_lb": -148.26,
+      "rz_lb": -176.58
+    },
+    "13": {
+      "rx_lb": -261.96,
+      "ry_lb": 282.72,
+      "rz_lb": 58.47
+    },
+    "14": {
+      "rx_lb": -232.61,
+      "ry_lb": 303.66,
+      "rz_lb": 27.23
+    },
+    "15": {
+      "rx_lb": -268.35,
+      "ry_lb": 399.23,
+      "rz_lb": 56.29
+    }
+  },
+  "members": [
+    {
+      "id": "rafter_low_01",
+      "i": 0,
+      "j": 16,
+      "length_in": 120.0,
+      "axial_lb": -356.5,
+      "state": "COMPRESSION",
+      "dcr": 0.038
+    },
+    {
+      "id": "rafter_up_01",
+      "i": 16,
+      "j": 32,
+      "length_in": 120.0,
+      "axial_lb": -125.4,
+      "state": "COMPRESSION",
+      "dcr": 0.013
+    },
+    {
+      "id": "mid_ring_01",
+      "i": 16,
+      "j": 17,
+      "length_in": 36.22,
+      "axial_lb": 694.8,
+      "state": "TENSION",
+      "dcr": 0.126
+    },
+    {
+      "id": "top_ring_01",
+      "i": 32,
+      "j": 33,
+      "length_in": 9.36,
+      "axial_lb": 452.6,
+      "state": "TENSION",
+      "dcr": 0.07
+    },
+    {
+      "id": "diag_low_01",
+      "i": 0,
+      "j": 17,
+      "length_in": 129.17,
+      "axial_lb": -185.3,
+      "state": "COMPRESSION",
+      "dcr": 0.053
+    },
+    {
+      "id": "diag_up_01",
+      "i": 16,
+      "j": 33,
+      "length_in": 121.41,
+      "axial_lb": -184.1,
+      "state": "COMPRESSION",
+      "dcr": 0.053
+    },
+    {
+      "id": "cap_spoke_01",
+      "i": 32,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": -47.6,
+      "state": "COMPRESSION",
+      "dcr": 0.012
+    },
+    {
+      "id": "rafter_low_02",
+      "i": 1,
+      "j": 17,
+      "length_in": 120.0,
+      "axial_lb": 26.9,
+      "state": "TENSION",
+      "dcr": 0.004
+    },
+    {
+      "id": "rafter_up_02",
+      "i": 17,
+      "j": 33,
+      "length_in": 120.0,
+      "axial_lb": 237.1,
+      "state": "TENSION",
+      "dcr": 0.036
+    },
+    {
+      "id": "mid_ring_02",
+      "i": 17,
+      "j": 18,
+      "length_in": 36.22,
+      "axial_lb": 720.0,
+      "state": "TENSION",
+      "dcr": 0.131
+    },
+    {
+      "id": "top_ring_02",
+      "i": 33,
+      "j": 34,
+      "length_in": 9.36,
+      "axial_lb": 438.8,
+      "state": "TENSION",
+      "dcr": 0.068
+    },
+    {
+      "id": "diag_low_02",
+      "i": 1,
+      "j": 18,
+      "length_in": 129.17,
+      "axial_lb": -525.6,
+      "state": "COMPRESSION",
+      "dcr": 0.15
+    },
+    {
+      "id": "diag_up_02",
+      "i": 17,
+      "j": 34,
+      "length_in": 121.41,
+      "axial_lb": -510.3,
+      "state": "COMPRESSION",
+      "dcr": 0.146
+    },
+    {
+      "id": "cap_spoke_02",
+      "i": 33,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": -38.3,
+      "state": "COMPRESSION",
+      "dcr": 0.01
+    },
+    {
+      "id": "rafter_low_03",
+      "i": 2,
+      "j": 18,
+      "length_in": 120.0,
+      "axial_lb": 439.0,
+      "state": "TENSION",
+      "dcr": 0.068
+    },
+    {
+      "id": "rafter_up_03",
+      "i": 18,
+      "j": 34,
+      "length_in": 120.0,
+      "axial_lb": 572.5,
+      "state": "TENSION",
+      "dcr": 0.088
+    },
+    {
+      "id": "mid_ring_03",
+      "i": 18,
+      "j": 19,
+      "length_in": 36.22,
+      "axial_lb": 662.4,
+      "state": "TENSION",
+      "dcr": 0.12
+    },
+    {
+      "id": "top_ring_03",
+      "i": 34,
+      "j": 35,
+      "length_in": 9.36,
+      "axial_lb": 362.5,
+      "state": "TENSION",
+      "dcr": 0.056
+    },
+    {
+      "id": "diag_low_03",
+      "i": 2,
+      "j": 19,
+      "length_in": 129.17,
+      "axial_lb": -784.8,
+      "state": "COMPRESSION",
+      "dcr": 0.224
+    },
+    {
+      "id": "diag_up_03",
+      "i": 18,
+      "j": 35,
+      "length_in": 121.41,
+      "axial_lb": -752.5,
+      "state": "COMPRESSION",
+      "dcr": 0.215
+    },
+    {
+      "id": "cap_spoke_03",
+      "i": 34,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": -14.7,
+      "state": "COMPRESSION",
+      "dcr": 0.004
+    },
+    {
+      "id": "rafter_low_04",
+      "i": 3,
+      "j": 19,
+      "length_in": 120.0,
+      "axial_lb": 823.0,
+      "state": "TENSION",
+      "dcr": 0.127
+    },
+    {
+      "id": "rafter_up_04",
+      "i": 19,
+      "j": 35,
+      "length_in": 120.0,
+      "axial_lb": 829.9,
+      "state": "TENSION",
+      "dcr": 0.128
+    },
+    {
+      "id": "mid_ring_04",
+      "i": 19,
+      "j": 20,
+      "length_in": 36.22,
+      "axial_lb": 530.3,
+      "state": "TENSION",
+      "dcr": 0.096
+    },
+    {
+      "id": "top_ring_04",
+      "i": 35,
+      "j": 36,
+      "length_in": 9.36,
+      "axial_lb": 237.2,
+      "state": "TENSION",
+      "dcr": 0.036
+    },
+    {
+      "id": "diag_low_04",
+      "i": 3,
+      "j": 20,
+      "length_in": 129.17,
+      "axial_lb": -922.7,
+      "state": "COMPRESSION",
+      "dcr": 0.264
+    },
+    {
+      "id": "diag_up_04",
+      "i": 19,
+      "j": 36,
+      "length_in": 121.41,
+      "axial_lb": -868.1,
+      "state": "COMPRESSION",
+      "dcr": 0.248
+    },
+    {
+      "id": "cap_spoke_04",
+      "i": 35,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": 18.5,
+      "state": "TENSION",
+      "dcr": 0.005
+    },
+    {
+      "id": "rafter_low_05",
+      "i": 4,
+      "j": 20,
+      "length_in": 120.0,
+      "axial_lb": 1148.2,
+      "state": "TENSION",
+      "dcr": 0.177
+    },
+    {
+      "id": "rafter_up_05",
+      "i": 20,
+      "j": 36,
+      "length_in": 120.0,
+      "axial_lb": 963.4,
+      "state": "TENSION",
+      "dcr": 0.148
+    },
+    {
+      "id": "mid_ring_05",
+      "i": 20,
+      "j": 21,
+      "length_in": 36.22,
+      "axial_lb": 341.1,
+      "state": "TENSION",
+      "dcr": 0.062
+    },
+    {
+      "id": "top_ring_05",
+      "i": 36,
+      "j": 37,
+      "length_in": 9.36,
+      "axial_lb": 85.5,
+      "state": "TENSION",
+      "dcr": 0.013
+    },
+    {
+      "id": "diag_low_05",
+      "i": 4,
+      "j": 21,
+      "length_in": 129.17,
+      "axial_lb": -1450.6,
+      "state": "COMPRESSION",
+      "dcr": 0.414
+    },
+    {
+      "id": "diag_up_05",
+      "i": 20,
+      "j": 37,
+      "length_in": 121.41,
+      "axial_lb": -803.8,
+      "state": "COMPRESSION",
+      "dcr": 0.23
+    },
+    {
+      "id": "cap_spoke_05",
+      "i": 36,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": 53.7,
+      "state": "TENSION",
+      "dcr": 0.013
+    },
+    {
+      "id": "rafter_low_06",
+      "i": 5,
+      "j": 21,
+      "length_in": 120.0,
+      "axial_lb": 1400.3,
+      "state": "TENSION",
+      "dcr": 0.215
+    },
+    {
+      "id": "rafter_up_06",
+      "i": 21,
+      "j": 37,
+      "length_in": 120.0,
+      "axial_lb": 801.7,
+      "state": "TENSION",
+      "dcr": 0.123
+    },
+    {
+      "id": "mid_ring_06",
+      "i": 21,
+      "j": 22,
+      "length_in": 36.22,
+      "axial_lb": -56.5,
+      "state": "COMPRESSION",
+      "dcr": 0.008
+    },
+    {
+      "id": "top_ring_06",
+      "i": 37,
+      "j": 38,
+      "length_in": 9.36,
+      "axial_lb": -19.0,
+      "state": "COMPRESSION",
+      "dcr": 0.002
+    },
+    {
+      "id": "diag_low_06",
+      "i": 5,
+      "j": 22,
+      "length_in": 129.17,
+      "axial_lb": -1030.0,
+      "state": "COMPRESSION",
+      "dcr": 0.294
+    },
+    {
+      "id": "diag_up_06",
+      "i": 21,
+      "j": 38,
+      "length_in": 121.41,
+      "axial_lb": -771.5,
+      "state": "COMPRESSION",
+      "dcr": 0.22
+    },
+    {
+      "id": "cap_spoke_06",
+      "i": 37,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": -19.0,
+      "state": "COMPRESSION",
+      "dcr": 0.005
+    },
+    {
+      "id": "rafter_low_07",
+      "i": 6,
+      "j": 22,
+      "length_in": 120.0,
+      "axial_lb": 1234.1,
+      "state": "TENSION",
+      "dcr": 0.19
+    },
+    {
+      "id": "rafter_up_07",
+      "i": 22,
+      "j": 38,
+      "length_in": 120.0,
+      "axial_lb": 766.7,
+      "state": "TENSION",
+      "dcr": 0.118
+    },
+    {
+      "id": "mid_ring_07",
+      "i": 22,
+      "j": 23,
+      "length_in": 36.22,
+      "axial_lb": -328.0,
+      "state": "COMPRESSION",
+      "dcr": 0.044
+    },
+    {
+      "id": "top_ring_07",
+      "i": 38,
+      "j": 39,
+      "length_in": 9.36,
+      "axial_lb": -145.7,
+      "state": "COMPRESSION",
+      "dcr": 0.012
+    },
+    {
+      "id": "diag_low_07",
+      "i": 6,
+      "j": 23,
+      "length_in": 129.17,
+      "axial_lb": -687.2,
+      "state": "COMPRESSION",
+      "dcr": 0.196
+    },
+    {
+      "id": "diag_up_07",
+      "i": 22,
+      "j": 39,
+      "length_in": 121.41,
+      "axial_lb": -508.8,
+      "state": "COMPRESSION",
+      "dcr": 0.145
+    },
+    {
+      "id": "cap_spoke_07",
+      "i": 38,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": -24.8,
+      "state": "COMPRESSION",
+      "dcr": 0.006
+    },
+    {
+      "id": "rafter_low_08",
+      "i": 7,
+      "j": 23,
+      "length_in": 120.0,
+      "axial_lb": 972.3,
+      "state": "TENSION",
+      "dcr": 0.15
+    },
+    {
+      "id": "rafter_up_08",
+      "i": 23,
+      "j": 39,
+      "length_in": 120.0,
+      "axial_lb": 504.2,
+      "state": "TENSION",
+      "dcr": 0.078
+    },
+    {
+      "id": "mid_ring_08",
+      "i": 23,
+      "j": 24,
+      "length_in": 36.22,
+      "axial_lb": -545.1,
+      "state": "COMPRESSION",
+      "dcr": 0.073
+    },
+    {
+      "id": "top_ring_08",
+      "i": 39,
+      "j": 40,
+      "length_in": 9.36,
+      "axial_lb": -241.4,
+      "state": "COMPRESSION",
+      "dcr": 0.02
+    },
+    {
+      "id": "diag_low_08",
+      "i": 7,
+      "j": 24,
+      "length_in": 129.17,
+      "axial_lb": -242.5,
+      "state": "COMPRESSION",
+      "dcr": 0.069
+    },
+    {
+      "id": "diag_up_08",
+      "i": 23,
+      "j": 40,
+      "length_in": 121.41,
+      "axial_lb": -186.0,
+      "state": "COMPRESSION",
+      "dcr": 0.053
+    },
+    {
+      "id": "cap_spoke_08",
+      "i": 39,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": -30.0,
+      "state": "COMPRESSION",
+      "dcr": 0.007
+    },
+    {
+      "id": "rafter_low_09",
+      "i": 8,
+      "j": 24,
+      "length_in": 120.0,
+      "axial_lb": 583.9,
+      "state": "TENSION",
+      "dcr": 0.09
+    },
+    {
+      "id": "rafter_up_09",
+      "i": 24,
+      "j": 40,
+      "length_in": 120.0,
+      "axial_lb": 184.9,
+      "state": "TENSION",
+      "dcr": 0.028
+    },
+    {
+      "id": "mid_ring_09",
+      "i": 24,
+      "j": 25,
+      "length_in": 36.22,
+      "axial_lb": -676.0,
+      "state": "COMPRESSION",
+      "dcr": 0.09
+    },
+    {
+      "id": "top_ring_09",
+      "i": 40,
+      "j": 41,
+      "length_in": 9.36,
+      "axial_lb": -296.9,
+      "state": "COMPRESSION",
+      "dcr": 0.025
+    },
+    {
+      "id": "diag_low_09",
+      "i": 8,
+      "j": 25,
+      "length_in": 129.17,
+      "axial_lb": 238.7,
+      "state": "TENSION",
+      "dcr": 0.068
+    },
+    {
+      "id": "diag_up_09",
+      "i": 24,
+      "j": 41,
+      "length_in": 121.41,
+      "axial_lb": 162.0,
+      "state": "TENSION",
+      "dcr": 0.046
+    },
+    {
+      "id": "cap_spoke_09",
+      "i": 40,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": -30.3,
+      "state": "COMPRESSION",
+      "dcr": 0.008
+    },
+    {
+      "id": "rafter_low_10",
+      "i": 9,
+      "j": 25,
+      "length_in": 120.0,
+      "axial_lb": 115.1,
+      "state": "TENSION",
+      "dcr": 0.018
+    },
+    {
+      "id": "rafter_up_10",
+      "i": 25,
+      "j": 41,
+      "length_in": 120.0,
+      "axial_lb": -156.2,
+      "state": "COMPRESSION",
+      "dcr": 0.016
+    },
+    {
+      "id": "mid_ring_10",
+      "i": 25,
+      "j": 26,
+      "length_in": 36.22,
+      "axial_lb": -700.9,
+      "state": "COMPRESSION",
+      "dcr": 0.093
+    },
+    {
+      "id": "top_ring_10",
+      "i": 41,
+      "j": 42,
+      "length_in": 9.36,
+      "axial_lb": -304.6,
+      "state": "COMPRESSION",
+      "dcr": 0.025
+    },
+    {
+      "id": "diag_low_10",
+      "i": 9,
+      "j": 26,
+      "length_in": 129.17,
+      "axial_lb": 683.4,
+      "state": "TENSION",
+      "dcr": 0.195
+    },
+    {
+      "id": "diag_up_10",
+      "i": 25,
+      "j": 42,
+      "length_in": 121.41,
+      "axial_lb": 485.2,
+      "state": "TENSION",
+      "dcr": 0.139
+    },
+    {
+      "id": "cap_spoke_10",
+      "i": 41,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": -25.2,
+      "state": "COMPRESSION",
+      "dcr": 0.006
+    },
+    {
+      "id": "rafter_low_11",
+      "i": 10,
+      "j": 26,
+      "length_in": 120.0,
+      "axial_lb": -364.6,
+      "state": "COMPRESSION",
+      "dcr": 0.038
+    },
+    {
+      "id": "rafter_up_11",
+      "i": 26,
+      "j": 42,
+      "length_in": 120.0,
+      "axial_lb": -470.2,
+      "state": "COMPRESSION",
+      "dcr": 0.049
+    },
+    {
+      "id": "mid_ring_11",
+      "i": 26,
+      "j": 27,
+      "length_in": 36.22,
+      "axial_lb": -616.2,
+      "state": "COMPRESSION",
+      "dcr": 0.082
+    },
+    {
+      "id": "top_ring_11",
+      "i": 42,
+      "j": 43,
+      "length_in": 9.36,
+      "axial_lb": -263.4,
+      "state": "COMPRESSION",
+      "dcr": 0.022
+    },
+    {
+      "id": "diag_low_11",
+      "i": 10,
+      "j": 27,
+      "length_in": 129.17,
+      "axial_lb": 1024.3,
+      "state": "TENSION",
+      "dcr": 0.293
+    },
+    {
+      "id": "diag_up_11",
+      "i": 26,
+      "j": 43,
+      "length_in": 121.41,
+      "axial_lb": 735.5,
+      "state": "TENSION",
+      "dcr": 0.21
+    },
+    {
+      "id": "cap_spoke_11",
+      "i": 42,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": -15.2,
+      "state": "COMPRESSION",
+      "dcr": 0.004
+    },
+    {
+      "id": "rafter_low_12",
+      "i": 11,
+      "j": 27,
+      "length_in": 120.0,
+      "axial_lb": -780.2,
+      "state": "COMPRESSION",
+      "dcr": 0.082
+    },
+    {
+      "id": "rafter_up_12",
+      "i": 27,
+      "j": 43,
+      "length_in": 120.0,
+      "axial_lb": -710.6,
+      "state": "COMPRESSION",
+      "dcr": 0.075
+    },
+    {
+      "id": "mid_ring_12",
+      "i": 27,
+      "j": 28,
+      "length_in": 36.22,
+      "axial_lb": -435.0,
+      "state": "COMPRESSION",
+      "dcr": 0.058
+    },
+    {
+      "id": "top_ring_12",
+      "i": 43,
+      "j": 44,
+      "length_in": 9.36,
+      "axial_lb": -179.2,
+      "state": "COMPRESSION",
+      "dcr": 0.015
+    },
+    {
+      "id": "diag_low_12",
+      "i": 11,
+      "j": 28,
+      "length_in": 129.17,
+      "axial_lb": 1210.0,
+      "state": "TENSION",
+      "dcr": 0.346
+    },
+    {
+      "id": "diag_up_12",
+      "i": 27,
+      "j": 44,
+      "length_in": 121.41,
+      "axial_lb": 878.6,
+      "state": "TENSION",
+      "dcr": 0.251
+    },
+    {
+      "id": "cap_spoke_12",
+      "i": 43,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": -2.2,
+      "state": "COMPRESSION",
+      "dcr": 0.001
+    },
+    {
+      "id": "rafter_low_13",
+      "i": 12,
+      "j": 28,
+      "length_in": 120.0,
+      "axial_lb": -1054.9,
+      "state": "COMPRESSION",
+      "dcr": 0.111
+    },
+    {
+      "id": "rafter_up_13",
+      "i": 28,
+      "j": 44,
+      "length_in": 120.0,
+      "axial_lb": -844.8,
+      "state": "COMPRESSION",
+      "dcr": 0.089
+    },
+    {
+      "id": "mid_ring_13",
+      "i": 28,
+      "j": 29,
+      "length_in": 36.22,
+      "axial_lb": -186.3,
+      "state": "COMPRESSION",
+      "dcr": 0.025
+    },
+    {
+      "id": "top_ring_13",
+      "i": 44,
+      "j": 45,
+      "length_in": 9.36,
+      "axial_lb": -63.5,
+      "state": "COMPRESSION",
+      "dcr": 0.005
+    },
+    {
+      "id": "diag_low_13",
+      "i": 12,
+      "j": 29,
+      "length_in": 129.17,
+      "axial_lb": 1330.3,
+      "state": "TENSION",
+      "dcr": 0.38
+    },
+    {
+      "id": "diag_up_13",
+      "i": 28,
+      "j": 45,
+      "length_in": 121.41,
+      "axial_lb": 911.0,
+      "state": "TENSION",
+      "dcr": 0.26
+    },
+    {
+      "id": "cap_spoke_13",
+      "i": 44,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": 10.9,
+      "state": "TENSION",
+      "dcr": 0.003
+    },
+    {
+      "id": "rafter_low_14",
+      "i": 13,
+      "j": 29,
+      "length_in": 120.0,
+      "axial_lb": -1087.1,
+      "state": "COMPRESSION",
+      "dcr": 0.114
+    },
+    {
+      "id": "rafter_up_14",
+      "i": 29,
+      "j": 45,
+      "length_in": 120.0,
+      "axial_lb": -803.7,
+      "state": "COMPRESSION",
+      "dcr": 0.085
+    },
+    {
+      "id": "mid_ring_14",
+      "i": 29,
+      "j": 30,
+      "length_in": 36.22,
+      "axial_lb": 214.3,
+      "state": "TENSION",
+      "dcr": 0.039
+    },
+    {
+      "id": "top_ring_14",
+      "i": 45,
+      "j": 46,
+      "length_in": 9.36,
+      "axial_lb": 109.1,
+      "state": "TENSION",
+      "dcr": 0.017
+    },
+    {
+      "id": "diag_low_14",
+      "i": 13,
+      "j": 30,
+      "length_in": 129.17,
+      "axial_lb": 798.6,
+      "state": "TENSION",
+      "dcr": 0.228
+    },
+    {
+      "id": "diag_up_14",
+      "i": 29,
+      "j": 46,
+      "length_in": 121.41,
+      "axial_lb": 840.1,
+      "state": "TENSION",
+      "dcr": 0.24
+    },
+    {
+      "id": "cap_spoke_14",
+      "i": 45,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": 37.9,
+      "state": "TENSION",
+      "dcr": 0.009
+    },
+    {
+      "id": "rafter_low_15",
+      "i": 14,
+      "j": 30,
+      "length_in": 120.0,
+      "axial_lb": -861.3,
+      "state": "COMPRESSION",
+      "dcr": 0.091
+    },
+    {
+      "id": "rafter_up_15",
+      "i": 30,
+      "j": 46,
+      "length_in": 120.0,
+      "axial_lb": -761.4,
+      "state": "COMPRESSION",
+      "dcr": 0.08
+    },
+    {
+      "id": "mid_ring_15",
+      "i": 30,
+      "j": 31,
+      "length_in": 36.22,
+      "axial_lb": 422.8,
+      "state": "TENSION",
+      "dcr": 0.077
+    },
+    {
+      "id": "top_ring_15",
+      "i": 46,
+      "j": 47,
+      "length_in": 9.36,
+      "axial_lb": 283.8,
+      "state": "TENSION",
+      "dcr": 0.044
+    },
+    {
+      "id": "diag_low_15",
+      "i": 14,
+      "j": 31,
+      "length_in": 129.17,
+      "axial_lb": 528.1,
+      "state": "TENSION",
+      "dcr": 0.151
+    },
+    {
+      "id": "diag_up_15",
+      "i": 30,
+      "j": 47,
+      "length_in": 121.41,
+      "axial_lb": 526.1,
+      "state": "TENSION",
+      "dcr": 0.15
+    },
+    {
+      "id": "cap_spoke_15",
+      "i": 46,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": -12.8,
+      "state": "COMPRESSION",
+      "dcr": 0.003
+    },
+    {
+      "id": "rafter_low_16",
+      "i": 15,
+      "j": 31,
+      "length_in": 120.0,
+      "axial_lb": -658.6,
+      "state": "COMPRESSION",
+      "dcr": 0.069
+    },
+    {
+      "id": "rafter_up_16",
+      "i": 31,
+      "j": 47,
+      "length_in": 120.0,
+      "axial_lb": -465.6,
+      "state": "COMPRESSION",
+      "dcr": 0.049
+    },
+    {
+      "id": "mid_ring_16",
+      "i": 31,
+      "j": 16,
+      "length_in": 36.22,
+      "axial_lb": 590.6,
+      "state": "TENSION",
+      "dcr": 0.107
+    },
+    {
+      "id": "top_ring_16",
+      "i": 47,
+      "j": 32,
+      "length_in": 9.36,
+      "axial_lb": 399.7,
+      "state": "TENSION",
+      "dcr": 0.061
+    },
+    {
+      "id": "diag_low_16",
+      "i": 15,
+      "j": 16,
+      "length_in": 129.17,
+      "axial_lb": 184.3,
+      "state": "TENSION",
+      "dcr": 0.053
+    },
+    {
+      "id": "diag_up_16",
+      "i": 31,
+      "j": 32,
+      "length_in": 121.41,
+      "axial_lb": 177.5,
+      "state": "TENSION",
+      "dcr": 0.051
+    },
+    {
+      "id": "cap_spoke_16",
+      "i": 47,
+      "j": 48,
+      "length_in": 26.83,
+      "axial_lb": -39.7,
+      "state": "COMPRESSION",
+      "dcr": 0.01
+    }
+  ],
+  "meta": {
+    "structure": "20-ft Rafter (23-ft \u00d8) 16-Rafter Timber Tipi",
+    "wind_v_ult_mph": 115.0,
+    "qh_psf": 26.81
+  }
+}

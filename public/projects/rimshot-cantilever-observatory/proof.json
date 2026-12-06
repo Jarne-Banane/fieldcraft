@@ -1,0 +1,97 @@
+{
+  "project_slug": "rimshot-cantilever-observatory",
+  "project_name": "Rim-Shot 14\u00d744 Cantilever Observatory",
+  "engine_version": "4.0.0-aisc",
+  "overall_status": "PASS",
+  "summary": {
+    "total": 10,
+    "total_checks": 10,
+    "passed": 10,
+    "warned": 0,
+    "warnings": 0,
+    "failed": 0,
+    "max_dcr": 0.862
+  },
+  "checks": [
+    {
+      "check_id": "spine_w18x50_flexure",
+      "category": "aisc_360_22",
+      "status": "PASS",
+      "dcr": 0.368,
+      "message": "Twin W18x50 A992 spine: Mu=139.6 kip-ft vs phiMn=378.8 kip-ft (28' back-span + 14' cantilever)",
+      "code_ref": "AISC 360-22 Chapter F"
+    },
+    {
+      "check_id": "spine_w18x50_shear",
+      "category": "aisc_360_22",
+      "status": "PASS",
+      "dcr": 0.129,
+      "message": "Fulcrum shear Vu=24.8 kips vs phiVn=191.7 kips",
+      "code_ref": "AISC 360-22 Chapter G"
+    },
+    {
+      "check_id": "cantilever_tip_deflection",
+      "category": "ibc_1604_3",
+      "status": "PASS",
+      "dcr": 0.787,
+      "message": "Patterned live-load tip deflection 0.734 in vs IBC 2L/360 glazing limit 0.933 in",
+      "code_ref": "2021 IBC Table 1604.3 Footnote h"
+    },
+    {
+      "check_id": "prow_moment_frame_drift",
+      "category": "asce_7_22",
+      "status": "PASS",
+      "dcr": 0.668,
+      "message": "HSS 4x4x1/4 welded portal frame 115 mph Exp C (Kzt=1.15) drift 0.200 in vs H/400 (0.300 in)",
+      "code_ref": "ASCE 7-22 Ch. 26 / AISC 360-22"
+    },
+    {
+      "check_id": "fulcrum_caliche_bearing",
+      "category": "geotechnical",
+      "status": "PASS",
+      "dcr": 0.779,
+      "message": "3.5'x3.5' fulcrum spread footings: 3117 psf vs 4,000 psf Terlingua caliche/limestone",
+      "code_ref": "2021 IRC Table R401.4.1"
+    },
+    {
+      "check_id": "anchor_bent_uplift",
+      "category": "overturning",
+      "status": "PASS",
+      "dcr": 0.327,
+      "message": "Anchor Bent A rock-epoxied #5 dowels + F1554 Gr 55 bolts: 8.5 kips vs 26.0 kips capacity",
+      "code_ref": "ASCE 7-22 Load Combos / ACI 318"
+    },
+    {
+      "check_id": "floor_joists_2x10_syp",
+      "category": "nds_irc",
+      "status": "PASS",
+      "dcr": 0.862,
+      "message": "2x10 SYP #2 @ 16\" OC (13.5' clear span vs 15'-8\" IRC max at 40 psf live)",
+      "code_ref": "2021 IRC Table R502.3.1(2)"
+    },
+    {
+      "check_id": "rooftop_deck_joists_2x10",
+      "category": "nds_irc",
+      "status": "PASS",
+      "dcr": 0.862,
+      "message": "2x10 SYP #2 @ 16\" OC rated for 40 psf rooftop stargazing deck occupancy",
+      "code_ref": "2021 IRC Table R502.3.1(2) / R301.5"
+    },
+    {
+      "check_id": "tall_wall_studs_2x6x10",
+      "category": "nds_irc",
+      "status": "PASS",
+      "dcr": 0.833,
+      "message": "2x6x10 SYP #2 @ 16\" OC (10' wall height vs 12' IRC max for 115 mph Exp C)",
+      "code_ref": "2021 IRC Table R602.3(5)"
+    },
+    {
+      "check_id": "iecc_zone3b_glazing_thermal",
+      "category": "iecc_2021",
+      "status": "PASS",
+      "dcr": 0.75,
+      "message": "Cardinal LoE\u00b3-366 SHGC 0.27 / U-0.24 + R-26 vented roof & floor + R-19 walls (Zone 3B desert compliant)",
+      "code_ref": "2021 IECC Climate Zone 3B"
+    }
+  ]
+}

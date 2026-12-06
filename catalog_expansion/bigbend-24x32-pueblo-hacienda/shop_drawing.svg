@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" width="760" height="540">
+  <rect width="100%" height="100%" fill="#FAF6F0"/>
+  <text x="36" y="38" font-family="sans-serif" font-size="19" font-weight="700" fill="#1C1612">Big Bend 24x32 Modern Pueblo Hacienda — Floor Plan &amp; 25-Pier Grid</text>
+  <text x="36" y="58" font-family="monospace" font-size="12" fill="#5A4C41">768 sf Conditioned (2-Bed/1-Bath) + 144 sf Cedar Portal | 24x32 Diagonal: 40.00 ft (40'-0" Exact 3-4-5!)</text>
+  <rect x="80" y="90" width="170" height="168" fill="#EFE4D6" stroke="#3A2D24" stroke-width="1.5"/>
+  <text x="165" y="178" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1C1612">Bedroom 1 (12x10)</text>
+  <rect x="250" y="90" width="204" height="112" fill="#E2EBE6" stroke="#3A2D24" stroke-width="1.5"/>
+  <text x="352" y="150" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1C1612">Full Bath + Solar Closet</text>
+  <rect x="454" y="90" width="170" height="168" fill="#EFE4D6" stroke="#3A2D24" stroke-width="1.5"/>
+  <text x="539" y="178" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1C1612">Bedroom 2 (12x10)</text>
+  <rect x="80" y="258" width="544" height="168" fill="#FAF6F0" stroke="#3A2D24" stroke-width="1.5"/>
+  <text x="352" y="346" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#1C1612">Great Room + 10' Galley Kitchen · Pine T&amp;G Ceiling &amp; Cedar Vigas</text>
+  <rect x="148" y="426" width="408" height="80" fill="#E8D8C3" stroke="#8C5319" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="352" y="470" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#5A330E">6' x 24' Shaded Cedar &amp; Latilla Pueblo Portal (144 sf)</text>
+</svg>

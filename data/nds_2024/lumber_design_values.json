@@ -1,0 +1,354 @@
+{
+  "metadata": {
+    "standard": "AWC NDS 2018 / 2024 Supplement (Tables 1B, 2.3.2, 4A, 4B)",
+    "sources": [
+      {
+        "label": "SPIB 2021 Standard Grading Rules Design Value Tables",
+        "url": "https://www.spib.org/uploads/files/2021%20Rule%20Book%20Design%20Value%20Tables%20and%20Footnotes.pdf"
+      },
+      {
+        "label": "AWC 2018 NDS Supplement",
+        "url": "https://www.fp-supply.com/cmss_files/attachmentlibrary/AWC-NDS2018-Supplement-ViewOnly-171027.pdf"
+      },
+      {
+        "label": "CivilAxis NDS Table 4A (DF-L, HF, SPF)",
+        "url": "https://civilaxis.com/timber-catalogue/reference/lumber/dfl-2"
+      },
+      {
+        "label": "CalcTree NDS Adjustment Factors",
+        "url": "https://www.calctree.com/templates/nds-adjustment-factors"
+      }
+    ]
+  },
+  "section_properties_table_1B": {
+    "2x4": {
+      "b_in": 1.5,
+      "d_in": 3.5,
+      "area_in2": 5.25,
+      "Sx_in3": 3.063,
+      "Ix_in4": 5.359,
+      "bf_per_ft": 0.6667
+    },
+    "2x6": {
+      "b_in": 1.5,
+      "d_in": 5.5,
+      "area_in2": 8.25,
+      "Sx_in3": 7.563,
+      "Ix_in4": 20.8,
+      "bf_per_ft": 1.0
+    },
+    "2x8": {
+      "b_in": 1.5,
+      "d_in": 7.25,
+      "area_in2": 10.88,
+      "Sx_in3": 13.14,
+      "Ix_in4": 47.63,
+      "bf_per_ft": 1.3333
+    },
+    "2x10": {
+      "b_in": 1.5,
+      "d_in": 9.25,
+      "area_in2": 13.88,
+      "Sx_in3": 21.39,
+      "Ix_in4": 98.93,
+      "bf_per_ft": 1.6667
+    },
+    "2x12": {
+      "b_in": 1.5,
+      "d_in": 11.25,
+      "area_in2": 16.88,
+      "Sx_in3": 31.64,
+      "Ix_in4": 178.0,
+      "bf_per_ft": 2.0
+    },
+    "4x4": {
+      "b_in": 3.5,
+      "d_in": 3.5,
+      "area_in2": 12.25,
+      "Sx_in3": 7.146,
+      "Ix_in4": 12.51,
+      "bf_per_ft": 1.3333
+    },
+    "4x6": {
+      "b_in": 3.5,
+      "d_in": 5.5,
+      "area_in2": 19.25,
+      "Sx_in3": 17.65,
+      "Ix_in4": 48.53,
+      "bf_per_ft": 2.0
+    },
+    "6x6": {
+      "b_in": 5.5,
+      "d_in": 5.5,
+      "area_in2": 30.25,
+      "Sx_in3": 27.73,
+      "Ix_in4": 76.26,
+      "bf_per_ft": 3.0
+    }
+  },
+  "adjustment_factors": {
+    "load_duration_CD": {
+      "dead": 0.9,
+      "occupancy_live": 1.0,
+      "snow": 1.15,
+      "roof_live_construction": 1.25,
+      "wind_seismic": 1.6,
+      "impact": 2.0
+    },
+    "repetitive_member_Cr": 1.15,
+    "table_4A_size_factors_CF": {
+      "2x4": {
+        "Fb_2_3_thick": 1.5,
+        "Fb_4_thick": 1.5,
+        "Ft": 1.5,
+        "Fc": 1.15
+      },
+      "2x6": {
+        "Fb_2_3_thick": 1.3,
+        "Fb_4_thick": 1.3,
+        "Ft": 1.3,
+        "Fc": 1.1
+      },
+      "2x8": {
+        "Fb_2_3_thick": 1.2,
+        "Fb_4_thick": 1.3,
+        "Ft": 1.2,
+        "Fc": 1.05
+      },
+      "2x10": {
+        "Fb_2_3_thick": 1.1,
+        "Fb_4_thick": 1.2,
+        "Ft": 1.1,
+        "Fc": 1.0
+      },
+      "2x12": {
+        "Fb_2_3_thick": 1.0,
+        "Fb_4_thick": 1.1,
+        "Ft": 1.0,
+        "Fc": 1.0
+      }
+    }
+  },
+  "southern_pine_table_4B": {
+    "specific_gravity_G": 0.55,
+    "size_factor_built_in": true,
+    "by_size_and_grade": {
+      "2x4": {
+        "#1": {
+          "Fb": 1500,
+          "Ft": 1000,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 1650,
+          "E": 1600000,
+          "Emin": 580000
+        },
+        "#2": {
+          "Fb": 1100,
+          "Ft": 675,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 1450,
+          "E": 1400000,
+          "Emin": 510000
+        },
+        "#3": {
+          "Fb": 650,
+          "Ft": 400,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 850,
+          "E": 1300000,
+          "Emin": 470000
+        }
+      },
+      "2x6": {
+        "#1": {
+          "Fb": 1350,
+          "Ft": 875,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 1550,
+          "E": 1600000,
+          "Emin": 580000
+        },
+        "#2": {
+          "Fb": 1000,
+          "Ft": 600,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 1400,
+          "E": 1400000,
+          "Emin": 510000
+        },
+        "#3": {
+          "Fb": 575,
+          "Ft": 350,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 800,
+          "E": 1300000,
+          "Emin": 470000
+        }
+      },
+      "2x8": {
+        "#1": {
+          "Fb": 1250,
+          "Ft": 800,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 1500,
+          "E": 1600000,
+          "Emin": 580000
+        },
+        "#2": {
+          "Fb": 925,
+          "Ft": 550,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 1350,
+          "E": 1400000,
+          "Emin": 510000
+        },
+        "#3": {
+          "Fb": 525,
+          "Ft": 325,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 775,
+          "E": 1300000,
+          "Emin": 470000
+        }
+      },
+      "2x10": {
+        "#1": {
+          "Fb": 1050,
+          "Ft": 700,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 1450,
+          "E": 1600000,
+          "Emin": 580000
+        },
+        "#2": {
+          "Fb": 800,
+          "Ft": 475,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 1300,
+          "E": 1400000,
+          "Emin": 510000
+        },
+        "#3": {
+          "Fb": 475,
+          "Ft": 275,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 750,
+          "E": 1300000,
+          "Emin": 470000
+        }
+      },
+      "2x12": {
+        "#1": {
+          "Fb": 1000,
+          "Ft": 650,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 1400,
+          "E": 1600000,
+          "Emin": 580000
+        },
+        "#2": {
+          "Fb": 750,
+          "Ft": 450,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 1250,
+          "E": 1400000,
+          "Emin": 510000
+        },
+        "#3": {
+          "Fb": 450,
+          "Ft": 250,
+          "Fv": 175,
+          "Fc_perp": 565,
+          "Fc": 725,
+          "E": 1300000,
+          "Emin": 470000
+        }
+      }
+    }
+  },
+  "table_4A_species": {
+    "DF-L": {
+      "specific_gravity_G": 0.5,
+      "grades": {
+        "#1": {
+          "Fb": 1000,
+          "Ft": 675,
+          "Fv": 180,
+          "Fc_perp": 625,
+          "Fc": 1500,
+          "E": 1700000,
+          "Emin": 620000
+        },
+        "#2": {
+          "Fb": 900,
+          "Ft": 575,
+          "Fv": 180,
+          "Fc_perp": 625,
+          "Fc": 1350,
+          "E": 1600000,
+          "Emin": 580000
+        },
+        "#3": {
+          "Fb": 525,
+          "Ft": 325,
+          "Fv": 180,
+          "Fc_perp": 625,
+          "Fc": 775,
+          "E": 1400000,
+          "Emin": 510000
+        }
+      }
+    },
+    "HF": {
+      "specific_gravity_G": 0.43,
+      "grades": {
+        "#2": {
+          "Fb": 850,
+          "Ft": 525,
+          "Fv": 150,
+          "Fc_perp": 405,
+          "Fc": 1300,
+          "E": 1300000,
+          "Emin": 470000
+        }
+      }
+    },
+    "SPF": {
+      "specific_gravity_G": 0.42,
+      "grades": {
+        "#1": {
+          "Fb": 875,
+          "Ft": 450,
+          "Fv": 135,
+          "Fc_perp": 425,
+          "Fc": 1150,
+          "E": 1400000,
+          "Emin": 510000
+        },
+        "#2": {
+          "Fb": 875,
+          "Ft": 450,
+          "Fv": 135,
+          "Fc_perp": 425,
+          "Fc": 1150,
+          "E": 1400000,
+          "Emin": 510000
+        }
+      }
+    }
+  }
+}

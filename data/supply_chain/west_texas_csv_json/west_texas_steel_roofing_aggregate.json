@@ -1,0 +1,469 @@
+{
+  "metadata": {
+    "database": "West Texas Steel, Metal Roofing & Aggregate Price Book",
+    "region": "Alpine / Terlingua / Brewster County, TX",
+    "updated": "2026-12-03"
+  },
+  "steel_yards": [
+    {
+      "Supplier": "McCoy's Building Supply (Alpine)",
+      "City_Address": "Alpine, TX \u2014 2700 E Hwy 90, 79831",
+      "Phone": "(432) 837-7429",
+      "Stock_Focus": "#3-#6 Grade 60 rebar, metal roofing panels/trim, lumber, fencing",
+      "Delivery_Policy_Alpine_Terlingua": "Closest full-service yard; same-day pickup; Store-to-Door delivery (confirm Terlingua flatbed mileage)",
+      "Source_URL": "https://www.mccoys.com/stores/alpine-tx"
+    },
+    {
+      "Supplier": "Shamrock Steel Sales (Triple-S Steel)",
+      "City_Address": "Odessa, TX \u2014 238 S County Rd W, 79763",
+      "Phone": "(432) 337-2317",
+      "Stock_Focus": "Full-line structural steel: HSS tube, angles, flats, beams, pipe, plate, light rebar fab",
+      "Delivery_Policy_Alpine_Terlingua": "20-truck fleet delivers weekly to Fort Stockton & Pecos; call-for-quote; Odessa will-call or freight transfer",
+      "Source_URL": "https://www.shamrocksteelsales.com/"
+    },
+    {
+      "Supplier": "Affinity Steel / Odessa Steel",
+      "City_Address": "Midland, TX \u2014 4507 S County Rd 1232, 79706",
+      "Phone": "(432) 617-4477",
+      "Stock_Focus": "A500 Gr B HSS square/rect tube (20'/40'), angles, beams, purlins, waterjet/saw cutting",
+      "Delivery_Policy_Alpine_Terlingua": "Free delivery within 50 mi of Midland; Alpine/Terlingua require will-call or custom freight quote",
+      "Source_URL": "https://odessasteel.com/products/square-tubing"
+    },
+    {
+      "Supplier": "Union Steel of Texas",
+      "City_Address": "Odessa, TX \u2014 4534 W Hwy 80, 79763",
+      "Phone": "(432) 530-0230",
+      "Stock_Focus": "Beams, square tubing, angles, round stock, rebar, shear/brake/CNC plasma",
+      "Delivery_Policy_Alpine_Terlingua": "Call-for-quote; Odessa will-call or freight quote to Brewster County",
+      "Source_URL": "http://www.unionsteeloftexas.com/"
+    },
+    {
+      "Supplier": "Reinforcing Steel Supply (R.S.S.)",
+      "City_Address": "Odessa, TX \u2014 500 S John Ben Shepperd Pkwy, 79762",
+      "Phone": "(432) 653-0099",
+      "Stock_Focus": "Rebar specialist (3 to 6,000+ tons), cages, concrete tools",
+      "Delivery_Policy_Alpine_Terlingua": "Call-for-quote; serves West Texas residential & commercial concrete pours",
+      "Source_URL": "http://www.rsstexas.com/"
+    },
+    {
+      "Supplier": "J&J Steel Co.",
+      "City_Address": "Odessa, TX \u2014 2300 Andrews Hwy, 79761",
+      "Phone": "(432) 332-4351",
+      "Stock_Focus": "ASTM A36 structural steel plate, A516-70, fabrication",
+      "Delivery_Policy_Alpine_Terlingua": "Call-for-quote; Odessa will-call or commercial truck delivery",
+      "Source_URL": "http://jandjsteel.com/"
+    },
+    {
+      "Supplier": "Mueller, Inc. (Odessa)",
+      "City_Address": "Odessa, TX \u2014 5600 Andrews Hwy, 79762",
+      "Phone": "(432) 550-0163",
+      "Stock_Focus": "C-purlins, Z-purlins, red-iron framing, square/fence posts, metal buildings",
+      "Delivery_Policy_Alpine_Terlingua": "Same-day pickup on select items; regional delivery quoted by ZIP (~145 mi to Alpine)",
+      "Source_URL": "https://www.muellerinc.com/store-locator/Odessa/"
+    },
+    {
+      "Supplier": "Mueller, Inc. (El Paso / Anthony)",
+      "City_Address": "Anthony, TX \u2014 8810 S Desert Blvd, 79821",
+      "Phone": "(915) 886-3383",
+      "Stock_Focus": "Purlins, structural framing, metal roofing & building kits",
+      "Delivery_Policy_Alpine_Terlingua": "Will-call in Anthony/El Paso; regional delivery quoted by ZIP (~230 mi to Alpine)",
+      "Source_URL": "https://www.muellerinc.com/store-locator/"
+    },
+    {
+      "Supplier": "RAM Steel & RAM Steel East",
+      "City_Address": "El Paso, TX \u2014 4137 Rosa Ave / 9119 Billy the Kid St",
+      "Phone": "(915) 544-0726",
+      "Stock_Focus": "Full-line structural steel, sheet/plate, tubing, carport/roofing framing",
+      "Delivery_Policy_Alpine_Terlingua": "Free local El Paso delivery above minimum; will-call or freight quote to West Texas",
+      "Source_URL": "http://www.epramsteel.com/"
+    },
+    {
+      "Supplier": "El Paso Metals & Supply Inc.",
+      "City_Address": "El Paso, TX \u2014 7000 Industrial Ave, 79915",
+      "Phone": "(915) 779-7161",
+      "Stock_Focus": "Carbon steel, stainless, aluminum, copper, fabrication",
+      "Delivery_Policy_Alpine_Terlingua": "$30 minimum order; open 7 days/week; El Paso will-call; call-for-quote",
+      "Source_URL": "http://elpasometals.com/"
+    },
+    {
+      "Supplier": "Area Iron & Steel Works, Inc.",
+      "City_Address": "El Paso, TX \u2014 4605 Osborne Dr, 79922",
+      "Phone": "(915) 833-9494",
+      "Stock_Focus": "Structural beams, columns, frames, rebar, wrought iron",
+      "Delivery_Policy_Alpine_Terlingua": "Distributes & fabricates across West Texas & Southern NM; call-for-quote",
+      "Source_URL": "http://www.areaironandsteel.com/"
+    },
+    {
+      "Supplier": "W. Silver, Inc.",
+      "City_Address": "Vinton (El Paso), TX \u2014 9059 Doniphan Dr, 79821",
+      "Phone": "(888) 737-3102",
+      "Stock_Focus": "Rail-steel re-rolling mill: angle iron, T-posts, U-channel, fence posts",
+      "Delivery_Policy_Alpine_Terlingua": "Mill-direct wholesale / bulk trailer pickup; strict pickup hours; call-for-quote",
+      "Source_URL": "https://wsilverinc.com/about-us/"
+    },
+    {
+      "Supplier": "Vinton Steel LLC (fmr. Border Steel)",
+      "City_Address": "Vinton (El Paso), TX \u2014 8001 Border Steel Rd, 79913",
+      "Phone": "(915) 207-3601",
+      "Stock_Focus": "Steel mini-mill producing rebar & merchant bar",
+      "Delivery_Policy_Alpine_Terlingua": "Industrial mill (wholesale/distributor shipments; not retail walk-in)",
+      "Source_URL": "https://www.odot.org/materials/htm-smap/11067m.pdf"
+    },
+    {
+      "Supplier": "Steel & Pipe Supply Co., Inc.",
+      "City_Address": "Lubbock & Longview, TX",
+      "Phone": "(903) 759-1859",
+      "Stock_Focus": "Wholesale structural steel & pipe distribution",
+      "Delivery_Policy_Alpine_Terlingua": "Commercial wholesale/freight (no El Paso/Odessa retail counter listed)",
+      "Source_URL": "https://costcrunch.ai/suppliers/tx/waterworks"
+    },
+    {
+      "Supplier": "Metals4U / Metals4uOnline",
+      "City_Address": "Dallas & Round Rock, TX",
+      "Phone": "(214) 231-1434",
+      "Stock_Focus": "Carbon steel, aluminum, stainless, cut-to-length small orders",
+      "Delivery_Policy_Alpine_Terlingua": "No West Texas physical yard; ships parcel/LTL nationwide via Metals4uOnline",
+      "Source_URL": "https://www.metals4uonline.com/"
+    }
+  ],
+  "steel_shapes": [
+    {
+      "Category": "Square Tube (HSS)",
+      "Size_Profile": "2\" x 2\" x 11 ga (0.120\")",
+      "ASTM_Spec": "ASTM A500 Gr B / A513",
+      "Stock_Length": "20 ft / 24 ft / 40 ft",
+      "Unit_Weight_lb_ft": 3.05,
+      "Benchmark_Price_Per_Ft": 3.74,
+      "Price_Note": "$3.74/ft (Wheeler) / $4.02/ft ($96.51 per 24' stick, Ironrod)",
+      "Source_URL": "https://wheelermetals.com/store/products/cat/64/bare-square-tubing"
+    },
+    {
+      "Category": "Square Tube (HSS)",
+      "Size_Profile": "2\" x 2\" x 3/16\"",
+      "ASTM_Spec": "ASTM A500 Gr B",
+      "Stock_Length": "20 ft / 24 ft / 40 ft",
+      "Unit_Weight_lb_ft": 4.32,
+      "Benchmark_Price_Per_Ft": 5.75,
+      "Price_Note": "$5.75/ft ($115.00 per 20' equiv., Wheeler)",
+      "Source_URL": "https://wheelermetals.com/store/products/cat/64/bare-square-tubing"
+    },
+    {
+      "Category": "Square Tube (HSS)",
+      "Size_Profile": "3\" x 3\" x 3/16\"",
+      "ASTM_Spec": "ASTM A500 Gr B",
+      "Stock_Length": "20 ft / 24 ft / 40 ft",
+      "Unit_Weight_lb_ft": 6.87,
+      "Benchmark_Price_Per_Ft": 8.92,
+      "Price_Note": "$8.92/ft (Wheeler) / $9.69/ft ($232.61 per 24' stick, Ironrod)",
+      "Source_URL": "https://www.ironrodsteel.com/product-category/structural-steel/square-tubing/"
+    },
+    {
+      "Category": "Square Tube (HSS)",
+      "Size_Profile": "4\" x 4\" x 3/16\"",
+      "ASTM_Spec": "ASTM A500 Gr B",
+      "Stock_Length": "20 ft / 24 ft / 40 ft",
+      "Unit_Weight_lb_ft": 9.44,
+      "Benchmark_Price_Per_Ft": 13.06,
+      "Price_Note": "$13.06/ft ($313.50 per 24' stick, Ironrod)",
+      "Source_URL": "https://www.ironrodsteel.com/product-category/structural-steel/square-tubing/"
+    },
+    {
+      "Category": "Square Tube (HSS)",
+      "Size_Profile": "4\" x 4\" x 1/4\"",
+      "ASTM_Spec": "ASTM A500 Gr B",
+      "Stock_Length": "20 ft / 40 ft",
+      "Unit_Weight_lb_ft": 12.02,
+      "Benchmark_Price_Per_Ft": 18.2,
+      "Price_Note": "$18.20/ft ($364.02 per 20' stick, Ironrod)",
+      "Source_URL": "https://www.ironrodsteel.com/product-category/structural-steel/square-tubing/"
+    },
+    {
+      "Category": "Rectangular Tube (HSS)",
+      "Size_Profile": "2\" x 4\" x 11 ga (0.120\")",
+      "ASTM_Spec": "ASTM A500 Gr B / A513",
+      "Stock_Length": "20 ft / 24 ft / 40 ft",
+      "Unit_Weight_lb_ft": 4.75,
+      "Benchmark_Price_Per_Ft": 5.71,
+      "Price_Note": "$5.71/ft ($114.20 per 20' equiv., Wheeler)",
+      "Source_URL": "https://wheelermetals.com/store/products/cat/19/bare-rectangular-tubing"
+    },
+    {
+      "Category": "Rectangular Tube (HSS)",
+      "Size_Profile": "2\" x 6\" x 3/16\"",
+      "ASTM_Spec": "ASTM A500 Gr B",
+      "Stock_Length": "20 ft / 24 ft / 40 ft",
+      "Unit_Weight_lb_ft": 9.44,
+      "Benchmark_Price_Per_Ft": null,
+      "Price_Note": "Call-for-quote (Ref: Wheeler 2x6x11ga is $7.49/ft; 9.44 lb/ft matches 4x4x3/16)",
+      "Source_URL": "https://wheelermetals.com/store/products/cat/19/bare-rectangular-tubing"
+    },
+    {
+      "Category": "Angle Iron",
+      "Size_Profile": "2\" x 2\" x 3/16\"",
+      "ASTM_Spec": "ASTM A36",
+      "Stock_Length": "20 ft / 40 ft",
+      "Unit_Weight_lb_ft": 2.433,
+      "Benchmark_Price_Per_Ft": 2.81,
+      "Price_Note": "$2.81/ft ($56.12 per 20' stick, Ironrod)",
+      "Source_URL": "https://www.ironrodsteel.com/product-category/structural-steel/"
+    },
+    {
+      "Category": "Angle Iron",
+      "Size_Profile": "3\" x 3\" x 1/4\"",
+      "ASTM_Spec": "ASTM A36",
+      "Stock_Length": "20 ft / 40 ft",
+      "Unit_Weight_lb_ft": 4.9,
+      "Benchmark_Price_Per_Ft": null,
+      "Price_Note": "Call-for-quote (Ref: Ironrod 4x4x1/4x20' is $196.78)",
+      "Source_URL": "https://steelofamerica.com/steel-products/"
+    },
+    {
+      "Category": "C-Purlin",
+      "Size_Profile": "4\" x 2\" (14 ga)",
+      "ASTM_Spec": "Cold-formed Grade 55",
+      "Stock_Length": "20 ft / 25 ft / 30 ft",
+      "Unit_Weight_lb_ft": 2.16,
+      "Benchmark_Price_Per_Ft": 1.7,
+      "Price_Note": "$1.70/ft (Wheeler) / $1.88/ft ($47.00 per 25' stick, Ironrod)",
+      "Source_URL": "https://wheelermetals.com/store/products/cat/49/cee-purlin"
+    },
+    {
+      "Category": "C-Purlin",
+      "Size_Profile": "6\" x 2\"-2.5\" (14 ga / 16 ga)",
+      "ASTM_Spec": "Cold-formed Grade 55",
+      "Stock_Length": "20 ft / 25 ft / 30 ft",
+      "Unit_Weight_lb_ft": 3.06,
+      "Benchmark_Price_Per_Ft": 2.04,
+      "Price_Note": "$2.04/ft (Wheeler 6x2); 16 ga weight is 2.47 lb/ft",
+      "Source_URL": "https://wheelermetals.com/store/products/cat/49/cee-purlin"
+    },
+    {
+      "Category": "C-Purlin",
+      "Size_Profile": "8\" x 2.5\" (14 ga / 16 ga)",
+      "ASTM_Spec": "Cold-formed Grade 55",
+      "Stock_Length": "20 ft / 25 ft / 30 ft",
+      "Unit_Weight_lb_ft": 3.58,
+      "Benchmark_Price_Per_Ft": 2.65,
+      "Price_Note": "$2.65/ft (Wheeler 8x2.5); 16 ga weight is 2.88 lb/ft",
+      "Source_URL": "https://wheelermetals.com/store/products/cat/49/cee-purlin"
+    },
+    {
+      "Category": "Flat Bar",
+      "Size_Profile": "2\" x 1/4\"",
+      "ASTM_Spec": "ASTM A36",
+      "Stock_Length": "20 ft",
+      "Unit_Weight_lb_ft": 1.7,
+      "Benchmark_Price_Per_Ft": 2.19,
+      "Price_Note": "$2.19/ft ($43.85 per 20' stick, Ironrod)",
+      "Source_URL": "https://www.ironrodsteel.com/product-category/structural-steel/flat-bar/"
+    },
+    {
+      "Category": "Flat Bar",
+      "Size_Profile": "4\" x 1/4\"",
+      "ASTM_Spec": "ASTM A36",
+      "Stock_Length": "20 ft",
+      "Unit_Weight_lb_ft": 3.4,
+      "Benchmark_Price_Per_Ft": 3.55,
+      "Price_Note": "$3.55/ft ($71.06 per 20' stick, Ironrod)",
+      "Source_URL": "https://www.ironrodsteel.com/product-category/structural-steel/flat-bar/"
+    },
+    {
+      "Category": "Sch 40 Pipe / Drill Stem",
+      "Size_Profile": "2-3/8\" OD (NPS 2 Sch 40 / Tubing)",
+      "ASTM_Spec": "ASTM A53 Gr B / API 5CT",
+      "Stock_Length": "24 ft / 31.5-32 ft",
+      "Unit_Weight_lb_ft": 3.66,
+      "Benchmark_Price_Per_Ft": 3.69,
+      "Price_Note": "New Sch 40: $3.69/ft (Yagi); Used Drill Stem (4.70 lb/ft): $2.30/ft (Wheeler)",
+      "Source_URL": "https://yagipipeandsteel.com/collections/pipe"
+    },
+    {
+      "Category": "Sch 40 Pipe / Drill Stem",
+      "Size_Profile": "2-7/8\" OD (NPS 2-1/2 Sch 40 / Tubing)",
+      "ASTM_Spec": "ASTM A53 Gr B / API 5CT",
+      "Stock_Length": "24 ft / 30-32 ft",
+      "Unit_Weight_lb_ft": 5.8,
+      "Benchmark_Price_Per_Ft": 3.98,
+      "Price_Note": "New Sch 40: $3.98/ft (Yagi); Drill Stem (6.50 lb/ft): $76.80/joint (Yagi)",
+      "Source_URL": "https://yagipipeandsteel.com/collections/pipe"
+    },
+    {
+      "Category": "Rebar (#3)",
+      "Size_Profile": "3/8\" Dia, Grade 60",
+      "ASTM_Spec": "ASTM A615",
+      "Stock_Length": "20 ft",
+      "Unit_Weight_lb_ft": 0.376,
+      "Benchmark_Price_Per_Ft": 0.28,
+      "Price_Note": "$5.69 per 20' stick locally at McCoy's Alpine",
+      "Source_URL": "https://www.mccoys.com/shop/p/04010802/cmc-4010802-3-rebar-38-in-dia-20-ft-l-grade-60"
+    },
+    {
+      "Category": "Rebar (#4)",
+      "Size_Profile": "1/2\" Dia, Grade 60",
+      "ASTM_Spec": "ASTM A615",
+      "Stock_Length": "20 ft",
+      "Unit_Weight_lb_ft": 0.668,
+      "Benchmark_Price_Per_Ft": 0.5,
+      "Price_Note": "$9.99 per 20' stick locally at McCoy's Alpine",
+      "Source_URL": "https://www.mccoys.com/shop/p/04010902/cmc-4010902-4-rebar-12-in-dia-20-ft-l-grade-60"
+    },
+    {
+      "Category": "Rebar (#5)",
+      "Size_Profile": "5/8\" Dia, Grade 60",
+      "ASTM_Spec": "ASTM A615",
+      "Stock_Length": "20 ft",
+      "Unit_Weight_lb_ft": 1.043,
+      "Benchmark_Price_Per_Ft": 0.81,
+      "Price_Note": "$16.29 per 20' stick locally at McCoy's Alpine",
+      "Source_URL": "https://www.mccoys.com/shop/p/04011202/cmc-4011202-5-rebar-58-in-dia-20-ft-l-grade-60"
+    }
+  ],
+  "metal_roofing_products": [
+    {
+      "Product": "R-Panel / PBR-Panel (Galvalume)",
+      "Gauge": "26 ga",
+      "Coverage_Dims": "36\" net coverage, 1-1/4\" rib",
+      "Finish_Warranty": "Acrylic-Coated Galvalume Plus (40-yr substrate, Mueller)",
+      "Price_Benchmark": "$3.38-$3.55/lf ($1.13-$1.18/sf); McCoy's 20' = $71.00",
+      "Source_URL": "https://www.mccoys.com/shop/p/07020154/metal-sales-2505141-20-roof-panel-20-ft-l-36-in-w-r-profile-26-ga-thick-material-steel-acrylic-coated-galvalume"
+    },
+    {
+      "Product": "R-Panel / PBR-Panel (Painted)",
+      "Gauge": "26 ga",
+      "Coverage_Dims": "36\" net coverage, 1-1/4\" rib",
+      "Finish_Warranty": "SMP (45-yr film/30-yr fade) or PVDF (45-yr film/35-yr fade)",
+      "Price_Benchmark": "$4.15-$4.39/lf ($1.38-$1.46/sf) Ironrod; TX market $1.50-$2.00/sf",
+      "Source_URL": "https://www.ironrodsteel.com/product/r-panel-light-stone/"
+    },
+    {
+      "Product": "R-Panel / Low-Rib / Strongpanel",
+      "Gauge": "29 ga",
+      "Coverage_Dims": "36\" net coverage, 3/4\" rib (min 3:12)",
+      "Finish_Warranty": "Galvalume or 40-yr SMP paint",
+      "Price_Benchmark": "Galvalume $2.64/lf (Wheeler) to $4.00/lf (McCoy's); Painted $3.40/lf",
+      "Source_URL": "https://wheelermetals.com/store/products/cat/172/29-ga-low-rib"
+    },
+    {
+      "Product": "Standing Seam Snap-Lock (Mueller CF)",
+      "Gauge": "26 ga",
+      "Coverage_Dims": "12\"-16\" coverage, 1\" rib, min 3:12",
+      "Finish_Warranty": "SMP Signature 200 or PVDF Signature 300",
+      "Price_Benchmark": "Complete TX material pkg ~$8.00/sf; panel-only $1.50-$5.00/sf",
+      "Source_URL": "https://www.muellerinc.com/cf-panel/"
+    },
+    {
+      "Product": "Standing Seam Mechanical (BattenLok HS)",
+      "Gauge": "24 ga",
+      "Coverage_Dims": "12\"-18\" coverage, 2\" field-seamed rib",
+      "Finish_Warranty": "Galvalume Plus (40-yr) or Kynar 500 PVDF (45-yr film)",
+      "Price_Benchmark": "Complete TX material pkg ~$9.00/sf; panel-only $3.00-$7.00/sf",
+      "Source_URL": "https://www.muellerinc.com/battenlok-hs2/"
+    },
+    {
+      "Product": "Universal Ridge Cap",
+      "Gauge": "26 ga",
+      "Coverage_Dims": "14\" W x 12'6\" L",
+      "Finish_Warranty": "Galvalume or matching painted steel",
+      "Price_Benchmark": "$39.99/pc ($3.20/lf) at McCoy's",
+      "Source_URL": "https://www.mccoys.com/shop/p/07020180/metal-sales-4854841-universal-ridge-14-in-w-12-ft-6-in-l-26-ga-galvalume-silver"
+    },
+    {
+      "Product": "Rake / Gable Trim (R-Panel)",
+      "Gauge": "26 ga",
+      "Coverage_Dims": "10'2\" L",
+      "Finish_Warranty": "Galvalume or matching painted steel",
+      "Price_Benchmark": "$40.99/pc ($4.03/lf) at McCoy's",
+      "Source_URL": "https://www.mccoys.com/shop/c/103120103106000000/roof-siding-panel-trims"
+    },
+    {
+      "Product": "Eave Drip / Eave Trim",
+      "Gauge": "26 ga",
+      "Coverage_Dims": "4-7/8\" W x 10'2\" L",
+      "Finish_Warranty": "Galvalume or matching painted steel",
+      "Price_Benchmark": "$24.99/pc ($2.46/lf) at McCoy's",
+      "Source_URL": "https://www.mccoys.com/shop/c/103120103106000000/roof-siding-panel-trims"
+    },
+    {
+      "Product": "Inside / Outside Foam Closure Strips",
+      "Gauge": "Polyethylene Foam",
+      "Coverage_Dims": "36\" L x 1\" W (fits 36\" R-Panel / Classic Rib)",
+      "Finish_Warranty": "Closed-cell UV/weather-resistant foam",
+      "Price_Benchmark": "$2.19/3-ft strip (McCoy's Classic Rib); R-Panel sold in 100-pc boxes (300 ft)",
+      "Source_URL": "https://www.mccoys.com/shop/p/07017126/metal-sales-6451799-classic-rib-inside-closure-strip-36-in-l-1-in-w-1-12-in-h-polyethylene-foam-dark-gray"
+    }
+  ],
+  "concrete_and_aggregate": [
+    {
+      "Supplier_or_Material": "Big Bend Concrete Company (Supplier)",
+      "Type": "Ready-Mix & On-Site Concrete",
+      "Location_Phone": "Alpine, TX \u2014 1406 W Hwy 90 | (432) 294-7321 / (432) 803-5070",
+      "Unit_Weight_Spec": "Barrel trucks + volumetric on-site mix (pay for what you use)",
+      "Delivery_Pricing_Note": "Serves Alpine, Terlingua, Marfa, Fort Stockton, Presidio; short-load delivery available to Terlingua; call-for-quote",
+      "Source_URL": "https://www.bigbendconcretecompany.com/terlingua-tx"
+    },
+    {
+      "Supplier_or_Material": "Big Bend Materials LLC (Supplier)",
+      "Type": "Ready-Mix Concrete (TxDOT Approved)",
+      "Location_Phone": "Alpine (2801 US-90) & Presidio, TX | (888) 806-4015",
+      "Unit_Weight_Spec": "TxDOT-approved residential & commercial ready-mix",
+      "Delivery_Pricing_Note": "Tri-county concrete plant; call-for-quote and confirm active dispatch status before scheduling",
+      "Source_URL": "https://bigbendmaterials.com/"
+    },
+    {
+      "Supplier_or_Material": "Gravel Monkey (Aggregate Delivery)",
+      "Type": "Bulk Gravel, Sand, Base, Topsoil",
+      "Location_Phone": "Brewster County / Big Bend / Terlingua (Online Dispatch)",
+      "Unit_Weight_Spec": "Dump-truck bulk loads (tons / cubic yards)",
+      "Delivery_Pricing_Note": "Advertises free dump-truck delivery to Terlingua, Study Butte, Marathon & Big Bend; instant online delivered pricing by ZIP",
+      "Source_URL": "https://mygravelmonkey.com/locations/texas/big-bend-national-park/"
+    },
+    {
+      "Supplier_or_Material": "Gravelshop (Aggregate Delivery)",
+      "Type": "Base Material, Limestone, Pea Gravel, Sand",
+      "Location_Phone": "Brewster County (79830, 79852) | (844) 331-9393",
+      "Unit_Weight_Spec": "Bulk dump-truck loads & bulk bags",
+      "Delivery_Pricing_Note": "Online delivered quotes for Alpine (79830) and Terlingua/Lajitas (79852)",
+      "Source_URL": "https://www.gravelshop.com/texas-34/brewster-county-2810/"
+    },
+    {
+      "Supplier_or_Material": "Tellus Services (Regional Aggregate Hauler)",
+      "Type": "Caliche Chip Base, Road Base, #57 Stone, Riprap",
+      "Location_Phone": "West Texas & New Mexico (Commercial Hauling)",
+      "Unit_Weight_Spec": "Heavy commercial aggregate trucking",
+      "Delivery_Pricing_Note": "Multi-load road base & caliche hauling across West Texas; call-for-quote",
+      "Source_URL": "https://www.tellusservices.com/aggregate-materials"
+    },
+    {
+      "Supplier_or_Material": "Ready-Mix Concrete (3,000-4,000 PSI)",
+      "Type": "Material Weight Spec",
+      "Location_Phone": "Standard Reference (EPA/NTEA)",
+      "Unit_Weight_Spec": "3,730-4,050 lbs/cu yd (~1.87-2.03 tons/cy)",
+      "Delivery_Pricing_Note": "Remote Terlingua pours incur mileage/short-load surcharges from Alpine; volumetric trucks avoid waste",
+      "Source_URL": "https://www.trorc.org/wp-content/uploads/2022/01/Cubic_Yardage_Chart-D.pdf"
+    },
+    {
+      "Supplier_or_Material": "Caliche / Crusher Run Road Base",
+      "Type": "Material Weight Spec",
+      "Location_Phone": "Texas Contractor Benchmark",
+      "Unit_Weight_Spec": "2,700-3,000 lbs/cu yd (1.35-1.50 tons/cy)",
+      "Delivery_Pricing_Note": "Includes stone + fines for compaction on Terlingua caliche pads & driveways",
+      "Source_URL": "https://selectsg.com/how-much-does-a-yard-of-crushed-stone-weigh/"
+    },
+    {
+      "Supplier_or_Material": "3/4\" Crushed Limestone / Gravel",
+      "Type": "Material Weight Spec",
+      "Location_Phone": "Standard Reference (EPA/NTEA)",
+      "Unit_Weight_Spec": "2,565-2,800 lbs/cu yd dry (1.28-1.40 tons/cy); 3,375 lbs wet",
+      "Delivery_Pricing_Note": "Clean washed stone for drainage, septic leach rock, and slab sub-base",
+      "Source_URL": "https://www.trorc.org/wp-content/uploads/2022/01/Cubic_Yardage_Chart-D.pdf"
+    },
+    {
+      "Supplier_or_Material": "Washed Concrete Sand & Pea Gravel (3/8\")",
+      "Type": "Material Weight Spec",
+      "Location_Phone": "Standard Reference (EPA/NTEA)",
+      "Unit_Weight_Spec": "Sand: 2,750 lbs/cy dry (3,300 wet); Pea Gravel: 2,700 lbs/cy (1.35 tons/cy)",
+      "Delivery_Pricing_Note": "Used for bedding water/septic trenches and concrete batching",
+      "Source_URL": "https://www.trorc.org/wp-content/uploads/2022/01/Cubic_Yardage_Chart-D.pdf"
+    }
+  ]
+}

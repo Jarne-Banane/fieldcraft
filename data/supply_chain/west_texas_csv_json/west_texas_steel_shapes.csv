@@ -1,0 +1,20 @@
+Category,Size_Profile,ASTM_Spec,Stock_Length,Unit_Weight_lb_ft,Benchmark_Price_Per_Ft,Price_Note,Source_URL
+Square Tube (HSS),"2"" x 2"" x 11 ga (0.120"")",ASTM A500 Gr B / A513,20 ft / 24 ft / 40 ft,3.05,3.74,"$3.74/ft (Wheeler) / $4.02/ft ($96.51 per 24' stick, Ironrod)",https://wheelermetals.com/store/products/cat/64/bare-square-tubing
+Square Tube (HSS),"2"" x 2"" x 3/16""",ASTM A500 Gr B,20 ft / 24 ft / 40 ft,4.32,5.75,"$5.75/ft ($115.00 per 20' equiv., Wheeler)",https://wheelermetals.com/store/products/cat/64/bare-square-tubing
+Square Tube (HSS),"3"" x 3"" x 3/16""",ASTM A500 Gr B,20 ft / 24 ft / 40 ft,6.87,8.92,"$8.92/ft (Wheeler) / $9.69/ft ($232.61 per 24' stick, Ironrod)",https://www.ironrodsteel.com/product-category/structural-steel/square-tubing/
+Square Tube (HSS),"4"" x 4"" x 3/16""",ASTM A500 Gr B,20 ft / 24 ft / 40 ft,9.44,13.06,"$13.06/ft ($313.50 per 24' stick, Ironrod)",https://www.ironrodsteel.com/product-category/structural-steel/square-tubing/
+Square Tube (HSS),"4"" x 4"" x 1/4""",ASTM A500 Gr B,20 ft / 40 ft,12.02,18.2,"$18.20/ft ($364.02 per 20' stick, Ironrod)",https://www.ironrodsteel.com/product-category/structural-steel/square-tubing/
+Rectangular Tube (HSS),"2"" x 4"" x 11 ga (0.120"")",ASTM A500 Gr B / A513,20 ft / 24 ft / 40 ft,4.75,5.71,"$5.71/ft ($114.20 per 20' equiv., Wheeler)",https://wheelermetals.com/store/products/cat/19/bare-rectangular-tubing
+Rectangular Tube (HSS),"2"" x 6"" x 3/16""",ASTM A500 Gr B,20 ft / 24 ft / 40 ft,9.44,,Call-for-quote (Ref: Wheeler 2x6x11ga is $7.49/ft; 9.44 lb/ft matches 4x4x3/16),https://wheelermetals.com/store/products/cat/19/bare-rectangular-tubing
+Angle Iron,"2"" x 2"" x 3/16""",ASTM A36,20 ft / 40 ft,2.433,2.81,"$2.81/ft ($56.12 per 20' stick, Ironrod)",https://www.ironrodsteel.com/product-category/structural-steel/
+Angle Iron,"3"" x 3"" x 1/4""",ASTM A36,20 ft / 40 ft,4.9,,Call-for-quote (Ref: Ironrod 4x4x1/4x20' is $196.78),https://steelofamerica.com/steel-products/
+C-Purlin,"4"" x 2"" (14 ga)",Cold-formed Grade 55,20 ft / 25 ft / 30 ft,2.16,1.7,"$1.70/ft (Wheeler) / $1.88/ft ($47.00 per 25' stick, Ironrod)",https://wheelermetals.com/store/products/cat/49/cee-purlin
+C-Purlin,"6"" x 2""-2.5"" (14 ga / 16 ga)",Cold-formed Grade 55,20 ft / 25 ft / 30 ft,3.06,2.04,$2.04/ft (Wheeler 6x2); 16 ga weight is 2.47 lb/ft,https://wheelermetals.com/store/products/cat/49/cee-purlin
+C-Purlin,"8"" x 2.5"" (14 ga / 16 ga)",Cold-formed Grade 55,20 ft / 25 ft / 30 ft,3.58,2.65,$2.65/ft (Wheeler 8x2.5); 16 ga weight is 2.88 lb/ft,https://wheelermetals.com/store/products/cat/49/cee-purlin
+Flat Bar,"2"" x 1/4""",ASTM A36,20 ft,1.7,2.19,"$2.19/ft ($43.85 per 20' stick, Ironrod)",https://www.ironrodsteel.com/product-category/structural-steel/flat-bar/
+Flat Bar,"4"" x 1/4""",ASTM A36,20 ft,3.4,3.55,"$3.55/ft ($71.06 per 20' stick, Ironrod)",https://www.ironrodsteel.com/product-category/structural-steel/flat-bar/
+Sch 40 Pipe / Drill Stem,"2-3/8"" OD (NPS 2 Sch 40 / Tubing)",ASTM A53 Gr B / API 5CT,24 ft / 31.5-32 ft,3.66,3.69,New Sch 40: $3.69/ft (Yagi); Used Drill Stem (4.70 lb/ft): $2.30/ft (Wheeler),https://yagipipeandsteel.com/collections/pipe
+Sch 40 Pipe / Drill Stem,"2-7/8"" OD (NPS 2-1/2 Sch 40 / Tubing)",ASTM A53 Gr B / API 5CT,24 ft / 30-32 ft,5.8,3.98,New Sch 40: $3.98/ft (Yagi); Drill Stem (6.50 lb/ft): $76.80/joint (Yagi),https://yagipipeandsteel.com/collections/pipe
+Rebar (#3),"3/8"" Dia, Grade 60",ASTM A615,20 ft,0.376,0.28,$5.69 per 20' stick locally at McCoy's Alpine,https://www.mccoys.com/shop/p/04010802/cmc-4010802-3-rebar-38-in-dia-20-ft-l-grade-60
+Rebar (#4),"1/2"" Dia, Grade 60",ASTM A615,20 ft,0.668,0.5,$9.99 per 20' stick locally at McCoy's Alpine,https://www.mccoys.com/shop/p/04010902/cmc-4010902-4-rebar-12-in-dia-20-ft-l-grade-60
+Rebar (#5),"5/8"" Dia, Grade 60",ASTM A615,20 ft,1.043,0.81,$16.29 per 20' stick locally at McCoy's Alpine,https://www.mccoys.com/shop/p/04011202/cmc-4011202-5-rebar-58-in-dia-20-ft-l-grade-60

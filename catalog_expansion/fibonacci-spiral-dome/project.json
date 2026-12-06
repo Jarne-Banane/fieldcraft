@@ -1,0 +1,20 @@
+{
+  "slug": "fibonacci-spiral-dome",
+  "version": "2.0",
+  "title": "The Fibonacci Spiral Dome (24-ft Reciprocal Timber Cathedral \u2014 v2.0 Hardened)",
+  "catalog_number": 5,
+  "floor_area_sqft": 440.9,
+  "ceiling_peak_ft": 17.0,
+  "cost_summary": {
+    "tier1_dry_shell_usd": 13388.67,
+    "tier1_per_sqft": 30.37,
+    "tier2_finished_interior_usd": 16229.68,
+    "tier2_per_sqft": 36.81,
+    "tier3_glass_oculus_total_usd": 17679.68
+  },
+  "solo_builder_realism": {
+    "heaviest_single_lift_lb": 66,
+    "longest_stock_board_ft": 20,
+    "tool_tier": "Circular Saw + Miter Saw + Impact + 16' Center Prop"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fieldcraft-shelters.netlify.app/schemas/bom.schema.json",
+  "title": "Fieldcraft Bill of Materials (BOM) & Cut List Schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "line_id",
+      "layer",
+      "name",
+      "qty",
+      "unit"
+    ],
+    "properties": {
+      "line_id": {
+        "type": "string"
+      },
+      "layer": {
+        "type": "string"
+      },
+      "sku": {
+        "type": "string"
+      },
+      "supplier": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "nominal_size": {
+        "type": "string"
+      },
+      "species_grade": {
+        "type": "string"
+      },
+      "cut_length_in": {
+        "type": "number"
+      },
+      "miter_left_deg": {
+        "type": "number"
+      },
+      "miter_right_deg": {
+        "type": "number"
+      },
+      "qty": {
+        "type": "number",
+        "minimum": 0
+      },
+      "unit": {
+        "type": "string"
+      },
+      "unit_weight_lb": {
+        "type": "number"
+      },
+      "unit_cost_usd": {
+        "type": "number"
+      },
+      "field_note": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+line_id,layer,sku,supplier,price_source,name,qty,unit,unit_cost_usd,total_cost_usd,weight_lb,field_note
+LUM-2x10-12FT,framing,010405-SYP,McCoy's Alpine TX,verified_mccoys_alpine,2x10x12' SYP #2 Dimensional Lumber,1,ea,12.99,12.99,74.6,Nested 48 cuts (2.04% waste)
+LUM-2x10-20FT,framing,010418-SYP,McCoy's Alpine TX,verified_mccoys_alpine,2x10x20' SYP #2 Dimensional Lumber,19,ea,21.5,408.5,1416.7,Nested 48 cuts (2.04% waste)
+LUM-2x8-10FT,framing,010303,McCoy's Alpine TX,verified_mccoys_alpine,2x8x10' SYP #2 Dimensional Lumber,14,ea,6.03,84.42,417.5,Nested 14 cuts (10.0% waste)
+LUM-2x6-12FT,framing,010205-SYP,McCoy's Alpine TX,verified_mccoys_alpine,2x6x12' SYP #2 Dimensional Lumber,1,ea,8.29,8.29,36.2,Nested 8 cuts (8.33% waste)
+LUM-2x6-18FT,framing,010215,McCoy's Alpine TX,verified_mccoys_alpine,2x6x18' SYP #2 Dimensional Lumber,2,ea,9.77,19.54,72.3,Nested 8 cuts (8.33% waste)
+FND-CONC,foundation,06010080,McCoy's Alpine TX / Regional,regional_estimate,80 lb Concrete Mix Bag,75,bag,6.29,471.75,6000.0,16 piers
+FND-TUBE,foundation,06020012,McCoy's Alpine TX / Regional,regional_estimate,"12"" x 4' Concrete Form Tube",8,tube,14.99,119.92,40.0,Concrete pier form tubes
+FND-BASE,foundation,SIM-ABU44,McCoy's Alpine TX / Regional,regional_estimate,Simpson Strong-Tie ABU44Z Post Base,16,ea,19.99,319.84,38.4,Pier-to-frame uplift anchors
+SH-SUBFLOOR,interior,021072-TG,McCoy's Alpine TX / Regional,verified_mccoys_alpine,"23/32"" 4x8 T&G OSB Subfloor",3,sheet,26.99,80.97,216.0,8x8 central cube loft deck
+SH-ROOF-WALL,sheathing,02103901,McCoy's Alpine TX / Regional,verified_mccoys_alpine,"Eclipse 7/16"" 4x8 Radiant Barrier OSB",35,sheet,11.24,393.4,1680.0,Conical roof sheathing (+15% angle waste)
+RF-UNDER,roofing,RF-SYN1000,McCoy's Alpine TX / Regional,regional_estimate,"Synthetic Roof Underlayment (10 sq / 1,000 sf roll)",2,roll,89.0,178.0,56.0,High-temp waterproof membrane
+RF-PANEL,roofing,07020154,McCoy's Alpine TX / Regional,verified_mccoys_alpine,"26ga Galvalume R-Panel 20'x36""",19,panel,63.99,1215.81,1102.0,Waterproof metal/wrap exterior
+INS-ROOF,interior,05010110,McCoy's Alpine TX / Regional,regional_estimate,R-30 Fiberglass Batt (64 sf),17,bag,42.0,714.0,510.0,R-30 rafter cavity insulation
+HW-SDWS,framing,SIM-SDWS300,McCoy's Alpine TX / Regional,regional_estimate,"Simpson SDWS22300DB 3"" Structural Screws (50 pk)",3,box,36.0,108.0,10.5,3in Simpson SDWS22300DB compression ring & brace screws
+WR-TAPE,roofing,WR-BUTYL75,McCoy's Alpine TX / Regional,regional_estimate,"4""x75' High-Temp Butyl Window/Seam Flashing Tape",3,roll,24.5,73.5,7.5,Dormer valley & apex flashing tape
+GLZ-PC,glazing,GLZ-PC16,McCoy's Alpine TX / Regional,regional_estimate,16mm X-Wall Clear Polycarbonate 4x8,3,sheet,118.0,354.0,54.0,Glazed entrance dormer panels
+FST-ALL,framing,FST-KIT,McCoy's Alpine TX / Regional,regional_estimate,16d/8d Framing & Sheathing Nails + EPDM Roof Screws + Subfloor Glue,1,lot,145.0,145.0,35.0,"Sheathing nails, roof screws & sealants"

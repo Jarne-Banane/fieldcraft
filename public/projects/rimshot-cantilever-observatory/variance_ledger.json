@@ -1,0 +1,23 @@
+{
+  "project_slug": "rimshot-cantilever-observatory",
+  "predicted": {
+    "cost_usd": 49534.14,
+    "build_hours": 197.1,
+    "waste_pct": 5.2
+  },
+  "field_runs": [
+    {
+      "run_id": "rimshot-cantilever-observatory-run-01",
+      "builder": "Fieldcraft Terlingua Field Team",
+      "location": "Brewster County / Terlingua, TX",
+      "date": "2026-12-05",
+      "status": "in_progress",
+      "actual_cost_usd": null,
+      "actual_hours": null,
+      "lessons_learned": [
+        "Engineering proof audited (10/10 checks PASS; max DCR 0.862).",
+        "BOM grounded against McCoy's Alpine TX & West Texas off-grid supply chain catalog."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "solar-battery-shed-4x8",
+    "name": "4x8 Insulated Off-Grid Solar & 20 kWh Battery Utility Pod",
+    "category": "utility_pod",
+    "footprint_sqft": 32,
+    "width_ft": 4,
+    "length_ft": 8,
+    "peak_height_ft": 9.2,
+    "specs": {
+      "inverter_bay": "UL 1741 Split-Phase 12-16 kW (e.g., SunGoldPower 16K / EG4 FlexBOSS21)",
+      "battery_bay": "4x 51.2V 100Ah LiFePO4 server rack (20.48 kWh)",
+      "wiring": "4/0 AWG Cu 75C (230A, 0.41% VD @ 10 ft)",
+      "ventilation": "Thermostatic intake/exhaust louver for desert summer"
+    },
+    "estimated_shell_cost_usd": 1185.0,
+    "glb_nodes": 25
+  },
+  {
+    "slug": "wet-vent-plumbing-wall-5x7",
+    "name": "5x7 IPC Horizontal Wet-Vent Bathroom & Graywater Core",
+    "category": "utility_pod",
+    "footprint_sqft": 35,
+    "width_ft": 5,
+    "length_ft": 7,
+    "peak_height_ft": 9.5,
+    "specs": {
+      "code": "2021 IPC Section 912 Horizontal Wet Vent + Texas TCEQ Ch. 285 OSSF",
+      "main_drain": "3\" Sch 40 PVC @ 1/4\"/ft slope",
+      "wet_vent": "2\" Vanity branch -> 3x3x2 Wye -> single 3\" roof boot",
+      "graywater_ready": "18\" straight 2\" tub/shower stub for future 3-way diverter to mulch basin"
+    },
+    "estimated_shell_cost_usd": 640.0,
+    "glb_nodes": 10
+  },
+  {
+    "slug": "rainwater-cistern-pad-2500gal",
+    "name": "2,500-Gal Rainwater Cistern Pad, First-Flush & Pump Box",
+    "category": "utility_pod",
+    "footprint_sqft": 100,
+    "width_ft": 10,
+    "length_ft": 10,
+    "peak_height_ft": 7.5,
+    "specs": {
+      "tank": "2,500-gal HDPE (e.g., Enduraplas TLV02500), ~21,500 lb full weight",
+      "bearing_pressure": "~430 psf over 50 sq ft tank base (PASS vs. 1,500-2,000 psf IRC R401.4.1)",
+      "catchment": "0.623 gal/sf/in \u00d7 0.85 metal roof coeff -> ~3,690 gal/yr on 576 sf in Terlingua"
+    },
+    "estimated_shell_cost_usd": 2850.0,
+    "glb_nodes": 4
+  }
+]

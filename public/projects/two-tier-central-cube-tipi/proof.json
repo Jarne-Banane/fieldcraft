@@ -1,0 +1,187 @@
+{
+  "project_slug": "two-tier-central-cube-tipi",
+  "project_name": "Flagship 2-Tier Central-Cube Pyramid Tipi",
+  "engine_version": "2.1.0",
+  "overall_status": "WARN",
+  "summary": {
+    "total": 6,
+    "total_checks": 6,
+    "passed": 5,
+    "warned": 1,
+    "warnings": 1,
+    "failed": 0,
+    "max_dcr": 0.81
+  },
+  "checks": [
+    {
+      "check_id": "lower_tipi_beam_column",
+      "category": "nds_beam_column",
+      "status": "PASS",
+      "dcr": 0.81,
+      "message": "1x 2x10 SYP #2 @ 55.0\u00b0 (20.0 ft sloped): NDS 3.9 combined DCR=0.81 (Cp=0.346)",
+      "code_ref": "AWC NDS Section 3.9 (Combined Bending + Axial Compression, Eq. 3.9-3)",
+      "details": {
+        "status": "PASS",
+        "member": "1x 2x10 SYP #2 @ 55.0\u00b0",
+        "dcr": 0.81,
+        "fb_psi": 836.6,
+        "Fb_prime_psi": 1150.0,
+        "fc_psi": 56.2,
+        "Fc_prime_psi": 563.0,
+        "FcE_psi": 622.7,
+        "Cp": 0.346,
+        "code_ref": "AWC NDS Section 3.9 (Combined Bending + Axial Compression, Eq. 3.9-3)",
+        "source_url": "https://www.spib.org/uploads/files/2021%20Rule%20Book%20Design%20Value%20Tables%20and%20Footnotes.pdf"
+      }
+    },
+    {
+      "check_id": "central_cube_loft_joist",
+      "category": "framing_span",
+      "status": "PASS",
+      "dcr": 0.604,
+      "message": "2x8 SYP #2 @ 16\" o.c.: 8.0 ft vs max 13-3",
+      "code_ref": "2021 IRC Table R502.3.1(1) (Floor Joists \u2014 Sleeping Areas (30 psf Live, 10 psf Dead, L/360))",
+      "details": {
+        "status": "PASS",
+        "member": "2x8 SYP #2 @ 16\" o.c.",
+        "actual_span_ft": 8.0,
+        "max_span_ft": 13.25,
+        "max_span_display": "13-3",
+        "dcr": 0.604,
+        "code_ref": "2021 IRC Table R502.3.1(1) (Floor Joists \u2014 Sleeping Areas (30 psf Live, 10 psf Dead, L/360))",
+        "source_url": "https://codes.iccsafe.org/s/IRC2021P3/part-iii-building-planning-and-construction/IRC2021P3-Pt03-Ch05-SecR502.3.1"
+      }
+    },
+    {
+      "check_id": "wind_uplift_asce",
+      "category": "wind_load",
+      "status": "PASS",
+      "dcr": null,
+      "message": "qh=27.65 psf | Z1/Z2/Z3=9.23/14.87/19.1 psf | Z2 tie=237.9 lb (Simpson H2.5A hurricane tie (~600 lb uplift rated)) | Lateral shear=6889.1 lb",
+      "code_ref": "ASCE 7-22 Eq. 26.10-1 (Zones 1/2/3 + Lateral) & IRC R602.10",
+      "details": {
+        "v_ult_mph": 115,
+        "exposure": "C",
+        "Kz": 0.907,
+        "Ke": 0.901,
+        "Kd": 0.85,
+        "qh_psf": 27.65,
+        "zone1_field_asd_psf": 9.23,
+        "zone2_edge_asd_psf": 14.87,
+        "zone3_corner_asd_psf": 19.1,
+        "overhang_asd_psf": 19.39,
+        "net_uplift_asd_psf": 14.87,
+        "uplift_per_connection_lb": 237.9,
+        "lateral_base_shear_lb": 6889.1,
+        "min_braced_wall_length_ft": 27.56,
+        "tie_recommendation": "Simpson H2.5A hurricane tie (~600 lb uplift rated)",
+        "code_ref": "ASCE 7-22 Eq. 26.10-1 (Zones 1/2/3 + Lateral) & IRC R602.10"
+      }
+    },
+    {
+      "check_id": "foundation_bearing",
+      "category": "foundation",
+      "status": "PASS",
+      "dcr": 0.701,
+      "message": "16x 16\" piers: 1402.8 psf vs 2000 psf (75 bags 80lb)",
+      "code_ref": "2021 IRC Table R401.4.1",
+      "details": {
+        "pier_diameter_in": 16,
+        "pier_depth_in": 24,
+        "pier_count": 16,
+        "pier_dead_weight_each_lb": 404.9,
+        "total_pier_ballast_lb": 6478.7,
+        "concrete_80lb_bags_total": 75,
+        "soil_class": "Sand, silty sand, clayey sand, silty/clayey gravel (SW, SP, SM, SC, GM, GC)",
+        "allowable_bearing_psf": 2000,
+        "actual_bearing_psf": 1402.8,
+        "bearing_dcr": 0.701,
+        "bearing_status": "PASS",
+        "code_ref": "2021 IRC Table R401.4.1"
+      }
+    },
+    {
+      "check_id": "thermal_iecc_3b",
+      "category": "thermal_envelope",
+      "status": "WARN",
+      "dcr": null,
+      "message": "Peak cooling ~4176 BTU/hr (rec. mini-split 5011 BTU/hr); IECC 3B=BELOW_PRESCRIPTIVE_R",
+      "code_ref": "2021 IECC Table R402.1.2 / R402.1.3 (Climate Zone 3B)",
+      "details": {
+        "location": "terlingua",
+        "design_temps_F": {
+          "cooling_1pct_F": 102,
+          "heating_99pct_F": 25,
+          "elevation_ft": 2894
+        },
+        "ua_total_btu_hr_F": 67.48,
+        "peak_cooling_btuh": 4176.0,
+        "recommended_minisplit_btuh": 5011.0,
+        "peak_heating_btuh": 4126.0,
+        "iecc_3B_checks": {
+          "wall_u_actual": 0.048,
+          "wall_u_max": 0.06,
+          "wall_pass": true,
+          "roof_u_actual": 0.033,
+          "roof_u_max": 0.026,
+          "roof_pass": false,
+          "floor_u_actual": 0.053,
+          "floor_u_max": 0.047,
+          "floor_pass": false,
+          "window_u_pass": true,
+          "window_shgc_pass": true
+        },
+        "code_ref": "2021 IECC Table R402.1.2 / R402.1.3 (Climate Zone 3B)"
+      }
+    },
+    {
+      "check_id": "brewster_dark_sky",
+      "category": "ordinance",
+      "status": "PASS",
+      "dcr": null,
+      "message": "Exterior lighting 2700K, shielded=True",
+      "code_ref": "Brewster County Outdoor Lighting Ordinance (2021)",
+      "details": {
+        "solar": {
+          "daily_kwh": 4.0,
+          "pv_kw_annual_avg": 0.96,
+          "pv_kw_winter_safe": 1.67,
+          "panels_400w_winter_safe": 5,
+          "lifepo4_battery_kwh": 9.41,
+          "server_rack_5kwh_units": 2
+        },
+        "rainwater": {
+          "location": "terlingua",
+          "annual_precip_in": 12.13,
+          "annual_harvest_gal": 2903.0,
+          "monthly_harvest_gal": {
+            "Jan": 102.9,
+            "Feb": 95.7,
+            "Mar": 79.0,
+            "Apr": 129.3,
+            "May": 198.7,
+            "Jun": 416.5,
+            "Jul": 505.0,
+            "Aug": 430.8,
+            "Sep": 406.9,
+            "Oct": 325.5,
+            "Nov": 100.5,
+            "Dec": 112.5
+          }
+        },
+        "septic_tceq": {
+          "design_flow_gpd": 180,
+          "min_tank_gal": 750,
+          "code_ref": "Texas TCEQ 30 TAC \u00a7285.91(3) Table III"
+        },
+        "dark_sky": {
+          "status": "PASS",
+          "cct_kelvin": 2700,
+          "max_cct_kelvin": 2700,
+          "fully_shielded": true,
+          "code_ref": "Brewster County Outdoor Lighting Ordinance (2021)"
+        }
+      }
+    }
+  ]
+}

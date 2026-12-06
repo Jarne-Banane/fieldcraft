@@ -1,0 +1,75 @@
+{
+  "slug": "fibonacci-spiral-dome",
+  "name": "The Fibonacci Spiral Dome (24-ft Reciprocal Timber Cathedral \u2014 v2.0 Hardened)",
+  "version": "2.0",
+  "status": "verified",
+  "category": "sculpture",
+  "architecture": "reciprocal_dome",
+  "tagline": "24-ft reciprocal timber cathedral dome with zero steel hub and glass oculus.",
+  "conditioned": true,
+  "dark_sky_compliant": true,
+  "irc_permit_exempt": false,
+  "catalog_tier": "flagship_expansion",
+  "dimensions": {
+    "footprint_sqft": 440.9,
+    "width_ft": 24.0,
+    "length_ft": 24.0,
+    "peak_height_ft": 17.0,
+    "roof_pitch_deg": 42.0,
+    "roof_area_sqft": 640.0
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "Terlingua",
+    "wind_v_ult_mph": 115,
+    "exposure": "C",
+    "ground_snow_psf": 10,
+    "soil_class": "sedimentary_rock_caliche"
+  },
+  "structural_members": [],
+  "foundation": {
+    "type": "concrete_pier"
+  },
+  "envelope": {
+    "climate_zone": "3B"
+  },
+  "offgrid": {
+    "exterior_cct_kelvin": 2700,
+    "exterior_fully_shielded": true
+  },
+  "cost_summary": {
+    "tier1_dry_shell_usd": 13388.67,
+    "tier1_per_sqft": 30.37,
+    "tier2_finished_interior_usd": 16229.68,
+    "tier2_per_sqft": 36.81,
+    "tier3_glass_oculus_total_usd": 17679.68
+  },
+  "metrics": {
+    "total_material_cost_usd": 13388.67,
+    "cost_per_sqft_usd": 30.37,
+    "total_weight_lb": 12345.2,
+    "trailer_trips_7k_gvwr": 4,
+    "lumber_waste_pct": 5.2,
+    "estimated_build_hours": 141.1,
+    "glb_nodes": 13,
+    "glb_bytes": 293580,
+    "bom_line_count": 40,
+    "shell_cost_usd": 13388.67,
+    "shell_per_sqft_usd": 30.37,
+    "turnkey_cost_usd": 17679.68,
+    "turnkey_per_sqft_usd": 40.1
+  },
+  "realism": {
+    "solo_feasible": true,
+    "heaviest_single_lift_lb": 66.0,
+    "longest_member_ft": 20.0,
+    "vehicle_class": "16' Utility Trailer (20-ft stock)",
+    "tool_tier": "Circular Saw + Miter Saw + Impact + 16' Center Prop",
+    "permit_threshold": "Unincorporated / Permit Required (>200 sq ft)"
+  },
+  "has_shop_drawing": true,
+  "is_flagship": true,
+  "building_class": "conditioned_dwelling",
+  "governing_check_id": "CHK-01",
+  "governing_check_label": "Rafter Combined Bending + Axial (NDS 3.9.2)"
+}

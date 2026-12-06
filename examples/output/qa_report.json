@@ -1,0 +1,132 @@
+{
+  "overall_pass": true,
+  "checks": {
+    "watertight_manifold": {
+      "pass": true,
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "detail": "0 open/non-manifold edges"
+    },
+    "non_overlapping_geometry": {
+      "pass": true,
+      "degenerate_triangles": 0,
+      "coincident_zfight_faces": 0,
+      "detail": "0 degenerate or z-fighting faces"
+    },
+    "triangle_budget": {
+      "pass": true,
+      "triangles": 1760,
+      "vertices": 3760,
+      "min_allowed": 200,
+      "max_allowed": 150000,
+      "detail": "1,760 tris (budget 200..150,000)"
+    },
+    "real_world_meter_scale": {
+      "pass": true,
+      "width_x_m": 4.766,
+      "height_y_m": 4.483,
+      "depth_z_m": 7.736,
+      "detail": "4.77m \u00d7 4.48m \u00d7 7.74m"
+    },
+    "floor_y0_alignment": {
+      "pass": true,
+      "min_y_m": 0.0,
+      "tolerance_m": 0.005,
+      "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+    }
+  },
+  "bounds_min": [
+    -0.553,
+    0.0,
+    -0.5358
+  ],
+  "bounds_max": [
+    4.213,
+    4.483,
+    7.2
+  ],
+  "nodes": {
+    "deck_porch": {
+      "triangles": 132,
+      "open_edges": 0,
+      "materials": [
+        "corten_steel",
+        "weathered_cedar"
+      ]
+    },
+    "exterior_walls": {
+      "triangles": 144,
+      "open_edges": 0,
+      "materials": [
+        "lime_stucco",
+        "shou_sugi_ban",
+        "weathered_cedar"
+      ]
+    },
+    "foundation": {
+      "triangles": 72,
+      "open_edges": 0,
+      "materials": [
+        "board_formed_concrete",
+        "concrete_floor"
+      ]
+    },
+    "glazing": {
+      "triangles": 60,
+      "open_edges": 0,
+      "materials": [
+        "architectural_glass"
+      ]
+    },
+    "interior_glow": {
+      "triangles": 60,
+      "open_edges": 0,
+      "materials": [
+        "interior_warm_glow"
+      ]
+    },
+    "interior_partitions": {
+      "triangles": 76,
+      "open_edges": 0,
+      "materials": [
+        "douglas_fir_timber",
+        "interior_birch_ply"
+      ]
+    },
+    "openings_frames": {
+      "triangles": 452,
+      "open_edges": 0,
+      "materials": [
+        "dark_bronze_frame",
+        "douglas_fir_timber",
+        "structural_steel_black",
+        "weathered_cedar"
+      ]
+    },
+    "roof_assembly": {
+      "triangles": 216,
+      "open_edges": 0,
+      "materials": [
+        "dark_bronze_frame",
+        "douglas_fir_timber",
+        "standing_seam_charcoal"
+      ]
+    },
+    "structure_steel": {
+      "triangles": 416,
+      "open_edges": 0,
+      "materials": [
+        "structural_steel_black"
+      ]
+    },
+    "structure_timber": {
+      "triangles": 132,
+      "open_edges": 0,
+      "materials": [
+        "douglas_fir_timber"
+      ]
+    }
+  },
+  "model_file": "reference_micro_cabin.glb",
+  "file_size_kb": 889.7
+}

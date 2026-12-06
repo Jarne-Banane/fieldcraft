@@ -1,0 +1,93 @@
+{
+  "slug": "rimshot-cantilever-observatory",
+  "name": "Rim-Shot 14\u00d744 Cantilever Observatory",
+  "version": "1.0",
+  "status": "verified",
+  "category": "off_grid_cabin",
+  "architecture": "flagship_cantilever_steel_glass",
+  "tagline": "616 sq ft Terlingua / Big Bend engineered off grid cabin (115 mph Exposure C).",
+  "conditioned": true,
+  "dark_sky_compliant": true,
+  "irc_permit_exempt": false,
+  "catalog_tier": "flagship_expansion",
+  "dimensions": {
+    "width_ft": 14.0,
+    "length_ft": 44.0,
+    "back_span_ft": 28.0,
+    "cantilever_ft": 14.0,
+    "clear_height_ft": 10.0,
+    "conditioned_sqft": 616,
+    "rooftop_deck_sqft": 392,
+    "undercroft_sqft": 252,
+    "total_livable_sqft": 1008,
+    "footprint_sqft": 616.0,
+    "peak_height_ft": 10.0
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "Terlingua",
+    "elevation_ft": 2894,
+    "wind_v_ult_mph": 115.0,
+    "exposure": "C",
+    "ground_snow_psf": 10.0,
+    "soil_class": "sedimentary_rock_caliche",
+    "escarpment_kzt": 1.15,
+    "soil_bearing_psf": 4000
+  },
+  "structural_members": [],
+  "foundation": {
+    "type": "concrete_pier"
+  },
+  "envelope": {
+    "climate_zone": "3B"
+  },
+  "offgrid": {
+    "exterior_cct_kelvin": 2700,
+    "exterior_fully_shielded": true
+  },
+  "cost_summary": {
+    "tier_a_shell_glass_steel": 33476.66,
+    "tier_ab_with_bath_hvac_elec": 38626.14,
+    "tier_abc_turnkey_offgrid": 49534.14,
+    "shell_per_conditioned_sqft": 54.35,
+    "turnkey_per_conditioned_sqft": 80.41,
+    "turnkey_per_livable_sqft": 49.14
+  },
+  "metrics": {
+    "total_material_cost_usd": 33476.66,
+    "cost_per_sqft_usd": 54.35,
+    "total_weight_lb": 17248.0,
+    "trailer_trips_7k_gvwr": 5,
+    "lumber_waste_pct": 5.2,
+    "estimated_build_hours": 197.1,
+    "glb_nodes": 1,
+    "glb_bytes": 339340,
+    "bom_line_count": 39,
+    "shell_cost_usd": 33476.66,
+    "shell_per_sqft_usd": 54.35,
+    "turnkey_cost_usd": 49534.14,
+    "turnkey_per_sqft_usd": 80.41
+  },
+  "realism": {
+    "solo_feasible": false,
+    "heaviest_single_lift_lb": 220,
+    "longest_member_ft": 44,
+    "vehicle_class": "Flatbed + Telehandler (W18x50 Steel Spine)",
+    "tool_tier": "MIG Welder + Crane/Telehandler + Impact",
+    "permit_threshold": "Unincorporated / Permit Required (>200 sq ft)"
+  },
+  "has_shop_drawing": true,
+  "layers": [
+    "01_foundation",
+    "02_steel_chassis",
+    "03_framing",
+    "04_glass_prow",
+    "05_envelope",
+    "06_plumbing_hvac",
+    "07_solar_water"
+  ],
+  "is_flagship": true,
+  "building_class": "conditioned_dwelling",
+  "governing_check_id": "floor_joists_2x10_syp",
+  "governing_check_label": "2x10 SYP #2 @ 16\" OC (13.5' clear span vs 15'-8\" IRC max at 40 psf live)"
+}

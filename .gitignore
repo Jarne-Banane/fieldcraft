@@ -1,0 +1,16 @@
+# Dependencies & Build Outputs
+node_modules/
+.next/
+out/
+
+# Python & Local Environments
+.venv/
+__pycache__/
+*.pyc
+
+# Deployment & Local Scratch
+.netlify/
+inbox/
+
+# OS Metadata
+.DS_Store

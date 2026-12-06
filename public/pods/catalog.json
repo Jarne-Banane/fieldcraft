@@ -1,0 +1,63 @@
+{
+  "catalog_name": "Fieldcraft Utility Pods",
+  "version": "1.0.0",
+  "generated_at": "2026-12-05",
+  "coordinate_system": "Right-handed Y-up (glTF 2.0 meters in .glb; decimal feet in pod.json)",
+  "license": "Dual MIT (software/specs) / CERN-OHL-S v2 (hardware/drawings)",
+  "compatible_shelters": [
+    {
+      "shelter_id": "terlingua-12x16-basecamp",
+      "name": "12x16 Terlingua Basecamp",
+      "area_sqft": 192,
+      "dimensions_ft": [
+        12,
+        16
+      ]
+    },
+    {
+      "shelter_id": "cielo-vista-16x32-cabin",
+      "name": "16x32 Cielo Vista Cabin",
+      "area_sqft": 512,
+      "dimensions_ft": [
+        16,
+        32
+      ]
+    }
+  ],
+  "totals": {
+    "all_three_pods_usd": 15132.04,
+    "all_three_pods_solo_hours": 79.0
+  },
+  "pods": [
+    {
+      "pod_id": "solar-battery-shed-4x8",
+      "name": "Solar & Battery Utility Shed (4x8)",
+      "category": "electrical",
+      "path": "pods/solar-battery-shed-4x8/pod.json",
+      "glb": "pods/solar-battery-shed-4x8/solar-battery-shed-4x8.glb",
+      "bom": "pods/solar-battery-shed-4x8/bom_mccoys_west_tx.csv",
+      "bom_total_usd": 8869.43,
+      "solo_builder_hours": 32.0
+    },
+    {
+      "pod_id": "wet-vent-plumbing-wall-5x7",
+      "name": "IPC Horizontal Wet-Vent Plumbing Wall (5x7)",
+      "category": "plumbing",
+      "path": "pods/wet-vent-plumbing-wall-5x7/pod.json",
+      "glb": "pods/wet-vent-plumbing-wall-5x7/wet-vent-plumbing-wall-5x7.glb",
+      "bom": "pods/wet-vent-plumbing-wall-5x7/bom_mccoys_west_tx.csv",
+      "bom_total_usd": 1552.61,
+      "solo_builder_hours": 24.0
+    },
+    {
+      "pod_id": "rainwater-cistern-pad-2500gal",
+      "name": "Rainwater Cistern Pad & Freeze-Protected Skid (2,500 Gal)",
+      "category": "water",
+      "path": "pods/rainwater-cistern-pad-2500gal/pod.json",
+      "glb": "pods/rainwater-cistern-pad-2500gal/rainwater-cistern-pad-2500gal.glb",
+      "bom": "pods/rainwater-cistern-pad-2500gal/bom_mccoys_west_tx.csv",
+      "bom_total_usd": 4710.0,
+      "solo_builder_hours": 23.0
+    }
+  ]
+}

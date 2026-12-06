@@ -1,0 +1,7 @@
+line_id,layer,sku,supplier,price_source,name,qty,unit,unit_cost_usd,total_cost_usd,weight_lb,field_note
+FND-CONC,foundation,06010080,McCoy's Alpine TX / Regional,regional_estimate,80 lb Concrete Mix Bag,28,bag,6.29,176.12,2240.0,6 piers
+FND-TUBE,foundation,06020012,McCoy's Alpine TX / Regional,regional_estimate,"12"" x 4' Concrete Form Tube",3,tube,14.99,44.97,15.0,Concrete pier form tubes
+FND-BASE,foundation,SIM-ABU44,McCoy's Alpine TX / Regional,regional_estimate,Simpson Strong-Tie ABU44Z Post Base,6,ea,19.99,119.94,14.4,Pier-to-frame uplift anchors
+STL-HSS,steel,STL-HSS44,McCoy's Alpine TX / Regional,regional_estimate,"4""x4""x3/16"" Square Steel Tube (20 ft)",6,stick,168.0,1008.0,1116.0,4x4x3/16 HSS welded posts
+STL-PURL,steel,STL-C614,McCoy's Alpine TX / Regional,regional_estimate,"6"" 14ga Red-Iron C-Purlin (20 ft)",10,stick,52.0,520.0,640.0,6in 14ga C-purlin rafters & girts
+PV-ARR,solar,PV-400W,McCoy's Alpine TX / Regional,regional_estimate,400W Monocrystalline Solar Panel,20,ea,145.0,2900.0,920.0,8.0 kW solar canopy array

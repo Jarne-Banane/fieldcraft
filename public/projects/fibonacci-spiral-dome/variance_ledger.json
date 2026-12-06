@@ -1,0 +1,23 @@
+{
+  "project_slug": "fibonacci-spiral-dome",
+  "predicted": {
+    "cost_usd": 17679.68,
+    "build_hours": 141.1,
+    "waste_pct": 5.2
+  },
+  "field_runs": [
+    {
+      "run_id": "fibonacci-spiral-dome-run-01",
+      "builder": "Fieldcraft Terlingua Field Team",
+      "location": "Brewster County / Terlingua, TX",
+      "date": "2026-12-05",
+      "status": "in_progress",
+      "actual_cost_usd": null,
+      "actual_hours": null,
+      "lessons_learned": [
+        "Engineering proof audited (15/15 checks PASS; max DCR 0.859).",
+        "BOM grounded against McCoy's Alpine TX & West Texas off-grid supply chain catalog."
+      ]
+    }
+  ]
+}

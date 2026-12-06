@@ -1,0 +1,114 @@
+{
+  "slug": "two-story-micro-cabin-12x16",
+  "name": "2-Story Desert Micro Dry Cabin (12x16 \u00b7 384 sq ft)",
+  "version": "2.1",
+  "status": "verified",
+  "category": "dry_cabin",
+  "architecture": "gable",
+  "conditioned": false,
+  "dimensions": {
+    "footprint_sqft": 384,
+    "width_ft": 12,
+    "length_ft": 16,
+    "peak_height_ft": 22.11,
+    "roof_pitch_deg": 26.5,
+    "roof_area_sqft": 288.8,
+    "pier_grid": [
+      3,
+      4
+    ],
+    "stud_spacing_in": 16
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "terlingua",
+    "elevation_ft": 2894,
+    "wind_v_ult_mph": 115,
+    "exposure": "C",
+    "ground_snow_psf": 10,
+    "soil_class": "sand_silty_sand"
+  },
+  "structural_members": [
+    {
+      "id": "floor_joists_12ft",
+      "role": "floor_joist",
+      "size": "2x10",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 11.75,
+      "spacing_in": 16,
+      "live_load_psf": 40,
+      "dead_load_psf": 10
+    },
+    {
+      "id": "gable_rafters_6ft",
+      "role": "rafter",
+      "size": "2x6",
+      "species": "SYP",
+      "grade": "#2",
+      "span_ft": 6.0,
+      "spacing_in": 16,
+      "ceiling_attached": true
+    },
+    {
+      "id": "two_story_header",
+      "role": "header",
+      "wall_type": "exterior",
+      "supporting": "roof_ceiling_and_1_floor",
+      "size": "2-2x8",
+      "species": "SYP",
+      "grade": "#2",
+      "building_width_ft": 12,
+      "span_ft": 4.5,
+      "spacing_in": 0
+    }
+  ],
+  "foundation": {
+    "pier_diameter_in": 16,
+    "pier_depth_in": 24,
+    "pier_count": 12,
+    "total_gravity_load_lb": 21120,
+    "roof_dead_load_psf": 10,
+    "connection_tributary_sqft": 16
+  },
+  "envelope": {
+    "wall_area_sqft": 896.0,
+    "window_area_sqft": 24,
+    "wall_r": 14.5,
+    "roof_r": 26.0,
+    "floor_r": 19.0,
+    "window_u": 0.28,
+    "window_shgc": 0.25
+  },
+  "offgrid": {
+    "daily_kwh": 4.0,
+    "autonomy_days": 2.0,
+    "bedrooms": 1,
+    "exterior_cct_kelvin": 2700,
+    "exterior_fully_shielded": true
+  },
+  "details_referenced": [
+    "pier-uplift-abu44",
+    "desert-vented-roof-ridge",
+    "desert-window-buck-flashing"
+  ],
+  "metrics": {
+    "total_material_cost_usd": 7318.71,
+    "cost_per_sqft_usd": 19.06,
+    "total_weight_lb": 16649.5,
+    "trailer_trips_7k_gvwr": 4,
+    "lumber_waste_pct": 4.53,
+    "estimated_build_hours": 125.5,
+    "glb_nodes": 199,
+    "glb_bytes": 42944,
+    "bom_line_count": 24
+  },
+  "realism": {
+    "solo_feasible": false,
+    "heaviest_single_lift_lb": 95,
+    "longest_member_ft": 16,
+    "vehicle_class": "16' Tandem Utility Trailer (7k GVWR)",
+    "tool_tier": "Circular Saw + Framing Nailer + 2-Person Wall Raise",
+    "permit_threshold": "Unincorporated / Permit Required (>200 sq ft)"
+  }
+}

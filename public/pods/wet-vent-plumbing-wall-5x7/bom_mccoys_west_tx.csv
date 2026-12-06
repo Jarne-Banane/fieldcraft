@@ -1,0 +1,13 @@
+sku,item,category,qty,unit,unit_price_usd,ext_price_usd,normalized_unit_cost,vendor,notes
+010200,2x6x8 SYP No.2 Framing Lumber (5x7 Wet Chase Wall),Framing,11,ea,6.59,72.49,$0.82/bf,McCoy's Alpine TX,5-1/2 in cavity clears 3 in stack + PEX
+71171120-0,Sterling Ensemble 60x30 in Right-Drain Vikrell Alcove Bathtub,Fixture,1,ea,547.20,547.20,$43.78/sf,Home Depot / Plumbing Supply,Delivered Nov 2026 at Cielo Vista
+90530,Moen Chrome Lift-N-Drain Tub Waste & Overflow Assembly,Fixture,1,ea,67.09,67.09,N/A,Moen / Plumbing Supply,Delivered Nov 2026; fits Sterling 71171120-0
+82910,Moen Banbury Chrome Posi-Temp Tub/Shower Valve + Trim,Fixture,1,ea,243.63,243.63,N/A,Moen / Plumbing Supply,Delivered Nov 2026; pressure-balancing
+PVC-3IN-SCH40,3 in x 10 ft Sch 40 PVC DWV Pipe (Main Trunk & Roof Stack),DWV,3,stick,26.50,79.50,$2.65/lf,McCoy's Alpine TX,3 in septic main + shared 3 in roof vent
+PVC-2IN-SCH40,"2 in x 10 ft Sch 40 PVC DWV Pipe (Wet Vent, Tub, Kitchen)",DWV,4,stick,14.80,59.20,$1.48/lf,McCoy's Alpine TX,2 in vanity wet vent + tub + kitchen branch
+PVC-FIT-WETVENT,"DWV Fittings Lot: 3x3x2 Wye, 2x2x2 San Tee, 2-to-1.5 Bushing, 45s, P-Traps",DWV,1,lot,138.00,138.00,N/A,McCoy's Alpine TX,IPC 2021 horizontal wet-vent topology
+GW-PREP-2IN,"Graywater Prep: 2 in Unions, Cleanout & 14-18 in Straight Stub (Future 3-Way)",Graywater,1,kit,64.00,64.00,N/A,McCoy's / Plumbing,Shower-only diverter prep for west mulch basin
+ROOF-BOOT-3IN,3 in EPDM High-Temp Metal Roof Pipe Flashing Boot + Sealant,Vent,1,ea,28.50,28.50,N/A,McCoy's Alpine TX,Single shared 3 in roof penetration
+PEX-MANIFOLD,1/2 in & 3/4 in PEX-A/B Tubing (100 ft Red/Blue) + Brass Tees/Valves,Supply,1,lot,195.00,195.00,N/A,McCoy's Alpine TX,Cold/hot stub-outs dodging stud blocking
+DWV-HANG-GLUE,"J-Hooks, Clevis Hangers, Primer/Cement, Stud Nail Plates",Hardware,1,lot,58.00,58.00,N/A,McCoy's Alpine TX,1/4 in/ft slope support across crawlspace
+TOTAL,wet-vent-plumbing-wall-5x7 Landed Material Subtotal,,,,,1552.61,,West Texas / Online,Excludes TX sales tax & local haul-in

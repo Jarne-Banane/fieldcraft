@@ -1,0 +1,45 @@
+{
+  "slug": "rimshot-cantilever-observatory",
+  "name": "Rim-Shot 14\u00d744 Cantilever Observatory",
+  "version": "1.0",
+  "status": "aisc_audited_flagship",
+  "category": "flagship_cantilever_steel_glass",
+  "dimensions": {
+    "width_ft": 14.0,
+    "length_ft": 44.0,
+    "back_span_ft": 28.0,
+    "cantilever_ft": 14.0,
+    "clear_height_ft": 10.0,
+    "conditioned_sqft": 616,
+    "rooftop_deck_sqft": 392,
+    "undercroft_sqft": 252,
+    "total_livable_sqft": 1008
+  },
+  "site_baseline": {
+    "region_id": "brewster_county_terlingua_tx",
+    "city": "Terlingua",
+    "elevation_ft": 2894,
+    "wind_v_ult_mph": 115,
+    "exposure": "C",
+    "escarpment_kzt": 1.15,
+    "ground_snow_psf": 10,
+    "soil_bearing_psf": 4000
+  },
+  "cost_summary_usd": {
+    "tier_a_shell_glass_steel": 33476.66,
+    "tier_ab_with_bath_hvac_elec": 38626.14,
+    "tier_abc_turnkey_offgrid": 49534.14,
+    "shell_per_conditioned_sqft": 54.35,
+    "turnkey_per_conditioned_sqft": 80.41,
+    "turnkey_per_livable_sqft": 49.14
+  },
+  "layers": [
+    "01_foundation",
+    "02_steel_chassis",
+    "03_framing",
+    "04_glass_prow",
+    "05_envelope",
+    "06_plumbing_hvac",
+    "07_solar_water"
+  ]
+}

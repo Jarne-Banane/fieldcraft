@@ -1,0 +1,305 @@
+{
+  "project_slug": "terlingua-courtyard-tower",
+  "project_name": "Terlingua Courtyard Residence + 2-Story Tower & Roof Terrace",
+  "engine_version": "1.0.0",
+  "overall_status": "WARN",
+  "summary": {
+    "total_checks": 11,
+    "passed": 10,
+    "warnings": 1,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "check_id": "tower_wind_22ft_asce",
+      "category": "nds_and_wind",
+      "status": "PASS",
+      "dcr": 0.323,
+      "message": "22-ft Tower Exposure C (Kz=0.916, qh=27.93 psf): 356.5 lb/rafter -> Simpson H10A (1,105 lb) + ABU66Z (1,900 lb) PASS",
+      "code_ref": "2024 NDS / ASCE 7-22 (22 ft Tower)",
+      "details": {
+        "status": "PASS",
+        "dcr": 0.323,
+        "source_url": "https://amplify.asce.org/popup-data?apath=/asceworks/standard/9780784415788/part/provisions/standard-chapter/s26/standard-sec-ver/s26.10.1.ver.atom"
+      }
+    },
+    {
+      "check_id": "wingA_terrace_girder_3ply_2x10",
+      "category": "nds_and_wind",
+      "status": "PASS",
+      "dcr": 0.634,
+      "message": "3-ply 2x10 SYP #2 Wing A + roof terrace girder @ 5'-7\" OC (692 plf): DCR 0.634 PASS",
+      "code_ref": "2024 NDS / ASCE 7-22 (22 ft Tower)",
+      "details": {
+        "status": "PASS",
+        "member": "3x 2x10 SYP #2",
+        "span_ft": 5.6,
+        "governing_mode": "bending",
+        "dcr": 0.634,
+        "bending": {
+          "fb_psi": 507.3,
+          "Fb_prime_psi": 800.0,
+          "dcr": 0.634
+        },
+        "shear": {
+          "fv_psi": 69.8,
+          "Fv_prime_psi": 175.0,
+          "dcr": 0.399
+        },
+        "deflection": {
+          "delta_in": 0.026,
+          "allowable_in": 0.187,
+          "ratio": "L/2629",
+          "dcr": 0.137
+        },
+        "factors": {
+          "CD": 1.0,
+          "CF": 1.0,
+          "Cr": 1.0
+        },
+        "code_ref": "AWC NDS 2018/2024 Supplement Tables 1B, 2.3.2, 4A/4B",
+        "source_url": "https://www.spib.org/uploads/files/2021%20Rule%20Book%20Design%20Value%20Tables%20and%20Footnotes.pdf"
+      }
+    },
+    {
+      "check_id": "tower_2story_girder_3ply_2x10",
+      "category": "nds_and_wind",
+      "status": "PASS",
+      "dcr": 0.794,
+      "message": "3-ply 2x10 SYP #2 2-story tower girder @ 5'-4\" OC (956 plf): DCR 0.794 PASS",
+      "code_ref": "2024 NDS / ASCE 7-22 (22 ft Tower)",
+      "details": {
+        "status": "PASS",
+        "member": "3x 2x10 SYP #2",
+        "span_ft": 5.33,
+        "governing_mode": "bending",
+        "dcr": 0.794,
+        "bending": {
+          "fb_psi": 634.9,
+          "Fb_prime_psi": 800.0,
+          "dcr": 0.794
+        },
+        "shear": {
+          "fv_psi": 91.8,
+          "Fv_prime_psi": 175.0,
+          "dcr": 0.524
+        },
+        "deflection": {
+          "delta_in": 0.027,
+          "allowable_in": 0.178,
+          "ratio": "L/2360",
+          "dcr": 0.153
+        },
+        "factors": {
+          "CD": 1.0,
+          "CF": 1.0,
+          "Cr": 1.0
+        },
+        "code_ref": "AWC NDS 2018/2024 Supplement Tables 1B, 2.3.2, 4A/4B",
+        "source_url": "https://www.spib.org/uploads/files/2021%20Rule%20Book%20Design%20Value%20Tables%20and%20Footnotes.pdf"
+      }
+    },
+    {
+      "check_id": "wingA_floor_joists_12ft",
+      "category": "framing_span",
+      "status": "PASS",
+      "dcr": 0.972,
+      "message": "2x8 SYP #2 @ 16\" o.c.: 11.5 ft vs max 11-10",
+      "code_ref": "2021 IRC Table R502.3.1(2) (Floor Joists \u2014 Living Areas (40 psf Live, 10 psf Dead, L/360))",
+      "details": {
+        "status": "PASS",
+        "member": "2x8 SYP #2 @ 16\" o.c.",
+        "actual_span_ft": 11.5,
+        "max_span_ft": 11.833,
+        "max_span_display": "11-10",
+        "dcr": 0.972,
+        "code_ref": "2021 IRC Table R502.3.1(2) (Floor Joists \u2014 Living Areas (40 psf Live, 10 psf Dead, L/360))",
+        "source_url": "https://codes.iccsafe.org/s/IRC2021P3/part-iii-building-planning-and-construction/IRC2021P3-Pt03-Ch05-SecR502.3.1"
+      }
+    },
+    {
+      "check_id": "roof_terrace_joists_40psf",
+      "category": "framing_span",
+      "status": "PASS",
+      "dcr": 0.972,
+      "message": "2x8 SYP #2 @ 16\" o.c.: 11.5 ft vs max 11-10",
+      "code_ref": "2021 IRC Table R502.3.1(2) (Floor Joists \u2014 Living Areas (40 psf Live, 10 psf Dead, L/360))",
+      "details": {
+        "status": "PASS",
+        "member": "2x8 SYP #2 @ 16\" o.c.",
+        "actual_span_ft": 11.5,
+        "max_span_ft": 11.833,
+        "max_span_display": "11-10",
+        "dcr": 0.972,
+        "code_ref": "2021 IRC Table R502.3.1(2) (Floor Joists \u2014 Living Areas (40 psf Live, 10 psf Dead, L/360))",
+        "source_url": "https://codes.iccsafe.org/s/IRC2021P3/part-iii-building-planning-and-construction/IRC2021P3-Pt03-Ch05-SecR502.3.1"
+      }
+    },
+    {
+      "check_id": "tower_rafters_2x10x16",
+      "category": "framing_span",
+      "status": "PASS",
+      "dcr": 0.712,
+      "message": "2x10 SYP #2 @ 24\" o.c.: 11.75 ft vs max 16-6",
+      "code_ref": "2021 IRC Table R802.4.1(2) (Rafters \u2014 Ceiling Attached (20 psf Roof Live, 10 psf Dead, L/240))",
+      "details": {
+        "status": "PASS",
+        "member": "2x10 SYP #2 @ 24\" o.c.",
+        "actual_span_ft": 11.75,
+        "max_span_ft": 16.5,
+        "max_span_display": "16-6",
+        "exceeds_26ft": false,
+        "dcr": 0.712,
+        "code_ref": "2021 IRC Table R802.4.1(2) (Rafters \u2014 Ceiling Attached (20 psf Roof Live, 10 psf Dead, L/240))",
+        "source_url": "https://codes.iccsafe.org/s/IRC2021P3/part-iii-building-planning-and-construction/IRC2021P3-Pt03-Ch08-SecR802.4.1"
+      }
+    },
+    {
+      "check_id": "terrace_french_door_hdr",
+      "category": "header_span",
+      "status": "PASS",
+      "dcr": 0.755,
+      "message": "2-2x10 (exterior, roof_and_ceiling): 6.25 ft vs max 8-3 (2 jack stud/end)",
+      "code_ref": "2021 IRC Table R602.7(1)",
+      "details": {
+        "status": "PASS",
+        "header": "2-2x10 (exterior, roof_and_ceiling)",
+        "building_width_ft": 16,
+        "actual_span_ft": 6.25,
+        "max_span_ft": 8.278,
+        "max_span_display": "8-3",
+        "jack_studs_each_end": 2,
+        "unbraced_top_070_applied": false,
+        "dcr": 0.755,
+        "code_ref": "2021 IRC Table R602.7(1)",
+        "source_url": "https://codes.iccsafe.org/s/IRC2021P2/chapter-6-wall-construction/IRC2021P2-Pt03-Ch06-SecR602.7"
+      }
+    },
+    {
+      "check_id": "wind_uplift_asce",
+      "category": "wind_load",
+      "status": "PASS",
+      "dcr": null,
+      "message": "qh=25.92 psf, net ASD uplift=16.08 psf (386.0 lb/conn) -> Simpson H2.5A hurricane tie (or equivalent ~600 lb uplift rated)",
+      "code_ref": "ASCE 7-22 Eq. 26.10-1 & Table 26.10-1 / Table 26.6-1",
+      "details": {
+        "v_ult_mph": 115,
+        "exposure": "C",
+        "Kz": 0.85,
+        "Ke": 0.901,
+        "Kd": 0.85,
+        "qh_psf": 25.92,
+        "gross_uplift_asd_psf": 20.88,
+        "net_uplift_asd_psf": 16.08,
+        "uplift_per_connection_lb": 386.0,
+        "tie_recommendation": "Simpson H2.5A hurricane tie (or equivalent ~600 lb uplift rated)",
+        "code_ref": "ASCE 7-22 Eq. 26.10-1 & Table 26.10-1 / Table 26.6-1"
+      }
+    },
+    {
+      "check_id": "foundation_bearing",
+      "category": "foundation",
+      "status": "PASS",
+      "dcr": 0.897,
+      "message": "20x 16\" piers: 1794.0 psf vs 2000 psf (94 bags 80lb)",
+      "code_ref": "2021 IRC Table R401.4.1",
+      "details": {
+        "pier_diameter_in": 16,
+        "pier_depth_in": 24,
+        "pier_count": 20,
+        "pier_dead_weight_each_lb": 404.9,
+        "total_pier_ballast_lb": 8098.3,
+        "concrete_80lb_bags_total": 94,
+        "soil_class": "Sand, silty sand, clayey sand, silty/clayey gravel (SW, SP, SM, SC, GM, GC)",
+        "allowable_bearing_psf": 2000,
+        "actual_bearing_psf": 1794.0,
+        "bearing_dcr": 0.897,
+        "bearing_status": "PASS",
+        "code_ref": "2021 IRC Table R401.4.1"
+      }
+    },
+    {
+      "check_id": "thermal_iecc_3b",
+      "category": "thermal_envelope",
+      "status": "WARN",
+      "dcr": null,
+      "message": "Peak cooling ~10044 BTU/hr (rec. mini-split 12053 BTU/hr); IECC 3B prescriptive=BELOW_PRESCRIPTIVE_R",
+      "code_ref": "2021 IECC Table R402.1.2 / R402.1.3 (Climate Zone 3B)",
+      "details": {
+        "location": "terlingua",
+        "design_temps_F": {
+          "cooling_1pct_F": 102,
+          "heating_99pct_F": 25,
+          "elevation_ft": 2894
+        },
+        "ua_total_btu_hr_F": 145.44,
+        "peak_cooling_btuh": 10044.0,
+        "recommended_minisplit_btuh": 12053.0,
+        "peak_heating_btuh": 7817.0,
+        "iecc_3B_checks": {
+          "wall_u_actual": 0.062,
+          "wall_u_max": 0.06,
+          "wall_pass": false,
+          "roof_u_actual": 0.034,
+          "roof_u_max": 0.026,
+          "roof_pass": false,
+          "floor_u_actual": 0.038,
+          "floor_u_max": 0.047,
+          "floor_pass": true,
+          "window_u_pass": true,
+          "window_shgc_pass": true
+        },
+        "code_ref": "2021 IECC Table R402.1.2 / R402.1.3 (Climate Zone 3B)"
+      }
+    },
+    {
+      "check_id": "brewster_dark_sky",
+      "category": "ordinance",
+      "status": "PASS",
+      "dcr": null,
+      "message": "Exterior lighting 2700K, shielded=True",
+      "code_ref": "Brewster County Outdoor Lighting Ordinance (2021)",
+      "details": {
+        "solar": {
+          "daily_kwh": 10.0,
+          "pv_kw_annual_avg": 2.39,
+          "pv_kw_winter_safe": 4.18,
+          "panels_400w_winter_safe": 11,
+          "lifepo4_battery_kwh": 18.82,
+          "server_rack_5kwh_units": 4
+        },
+        "rainwater": {
+          "location": "terlingua",
+          "annual_precip_in": 12.13,
+          "annual_harvest_gal": 3392.0,
+          "monthly_harvest_gal": {
+            "Jan": 120.2,
+            "Feb": 111.8,
+            "Mar": 92.3,
+            "Apr": 151.0,
+            "May": 232.1,
+            "Jun": 486.5,
+            "Jul": 590.0,
+            "Aug": 503.3,
+            "Sep": 475.3,
+            "Oct": 380.3,
+            "Nov": 117.4,
+            "Dec": 131.4
+          }
+        },
+        "septic_tceq": {
+          "design_flow_gpd": 180,
+          "min_tank_gal": 750,
+          "code_ref": "Texas TCEQ 30 TAC \u00a7285.91(3) Table III"
+        },
+        "dark_sky": {
+          "status": "PASS",
+          "cct_kelvin": 2700,
+          "max_cct_kelvin": 2700,
+          "fully_shielded": true,
+          "code_ref": "Brewster County Outdoor Lighting Ordinance (2021)"
+        }
+      }
+    }
+  ]
+}
