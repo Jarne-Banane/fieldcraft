@@ -68,7 +68,7 @@ function normalizeLayer(rawLayer: string, fallbackCategory: string): LayerId {
   if (s.includes("sheath") || s.includes("subfloor") || s.includes("deck")) return "sheathing";
   if (s.includes("sid") || s.includes("envelope") || s.includes("cladd") || s.includes("stucco")) return "siding";
   if (s.includes("roof")) return "roofing";
-  if (s.includes("glaz") || s.includes("window") || s.includes("glass") || s.includes("door")) return "glazing";
+  if (s.includes("glaz") || s.includes("window") || s.includes("glass") || s.includes("door") || s.includes("open")) return "glazing";
   if (s.includes("solar") || s.includes("pv")) return "solar";
   if (s.includes("elec") || s.includes("power") || s.includes("battery") || s.includes("inverter")) return "electrical";
   if (s.includes("plumb") || s.includes("water") || s.includes("dwv") || s.includes("cistern") || s.includes("hvac")) return "plumbing";

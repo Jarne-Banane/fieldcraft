@@ -22,6 +22,15 @@ interface ShowcaseItem {
 
 const SHOWCASE_MODELS: ShowcaseItem[] = [
   {
+    slug: "terlingua-12x16-basecamp",
+    label: "Terlingua 12×16",
+    title: "Terlingua 12×16 Basecamp",
+    glbUrl: "/projects/terlingua-12x16-basecamp/model.glb?v=529036",
+    footprintSqFt: 192,
+    shellUsd: 4597,
+    proofLabel: "9/9 PASS",
+  },
+  {
     slug: "rimshot-cantilever-observatory",
     label: "Rim-Shot Observatory",
     title: "Rim-Shot 14×44 Cantilever Observatory",
@@ -96,8 +105,17 @@ function GroundedGlbMesh({
       const mats = Array.isArray(mat) ? mat : [mat];
       for (const m of mats) {
         if (m instanceof THREE.MeshStandardMaterial) {
-          const nm = (obj.name + " " + (m.name || "")).toLowerCase();
-          if (nm.includes("glaz") || nm.includes("glass") || nm.includes("window")) {
+          const mn = (m.name || "").toLowerCase();
+          const hasBuiltInEmissive =
+            m.emissive.r + m.emissive.g + m.emissive.b > 0.05;
+          const isGlass =
+            mn.includes("glaz") ||
+            mn.includes("glass") ||
+            mn.includes("polycarb") ||
+            (m.transparent && m.opacity < 0.7);
+          if (hasBuiltInEmissive) {
+            m.emissiveIntensity = nightMode ? 2.2 : 0.85;
+          } else if (isGlass) {
             m.emissive.set(nightMode ? "#f59e0b" : "#000000");
             m.emissiveIntensity = nightMode ? 0.28 : 0;
           }

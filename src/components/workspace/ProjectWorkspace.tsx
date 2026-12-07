@@ -235,7 +235,7 @@ export function ProjectWorkspace({
             {glbUrl && (
               <a
                 href={glbUrl}
-                download
+                download={`${meta.slug}.glb`}
                 className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-[#D6CFC2] bg-[#FAF8F4] px-2.5 py-1.5 text-[#141413] hover:border-[#141413] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
               >
                 <Download className="h-3.5 w-3.5" />

@@ -46,6 +46,8 @@ interface MeshMeta {
   partId: string | null;
   isRoofAssembly: boolean;
   isInteriorGlow: boolean;
+  isGlassMaterial: boolean;
+  hasBaseEmissive: boolean;
   basePosition: THREE.Vector3;
   baseMaterial: THREE.Material | THREE.Material[];
 }
@@ -90,11 +92,14 @@ export function GlbProjectModel({
     if (Number.isFinite(center.x) && Number.isFinite(box.min.y)) {
       cloned.position.set(-center.x, -box.min.y, -center.z);
     }
+    cloned.updateMatrixWorld(true);
 
     const entries: MeshMeta[] = [];
 
     cloned.traverse((obj) => {
       if (!(obj instanceof THREE.Mesh)) return;
+
+      const meshBox = new THREE.Box3().setFromObject(obj);
 
       // Determine layer from userData.layer, node/parent names, or material name
       let detectedLayer: LayerId | null = null;
@@ -122,7 +127,15 @@ export function GlbProjectModel({
       }
 
       const layerId: LayerId = detectedLayer || layers[0]?.id || "framing";
-      if (layerId === "roofing") isRoofAssembly = true;
+      const matLower = matName.toLowerCase();
+      if (
+        layerId === "roofing" ||
+        matLower.includes("ceiling") ||
+        (layerId === "interior" && meshBox.min.y > size.y * 0.64) ||
+        (layerId === "sheathing" && meshBox.max.y > size.y * 0.78)
+      ) {
+        isRoofAssembly = true;
+      }
 
       const explicitId =
         (typeof obj.userData?.bom_line_id === "string" && obj.userData.bom_line_id) ||
@@ -140,7 +153,21 @@ export function GlbProjectModel({
       obj.userData.__layerId = layerId;
       obj.userData.__partId = partId;
 
-      const isInteriorGlow = matName.toLowerCase().includes("interior_warm_glow");
+      const isInteriorGlow = matLower.includes("interior_warm_glow");
+      const firstMat = Array.isArray(clonedMat) ? clonedMat[0] : clonedMat;
+      const isGlassMaterial =
+        matLower.includes("glass") ||
+        matLower.includes("glaz") ||
+        matLower.includes("polycarb") ||
+        (firstMat instanceof THREE.MeshStandardMaterial &&
+          firstMat.transparent &&
+          firstMat.opacity < 0.7);
+      const matsCheck = Array.isArray(clonedMat) ? clonedMat : [clonedMat];
+      const hasBaseEmissive = matsCheck.some(
+        (m) =>
+          m instanceof THREE.MeshStandardMaterial &&
+          m.emissive.r + m.emissive.g + m.emissive.b > 0.05
+      );
 
       entries.push({
         mesh: obj,
@@ -148,6 +175,8 @@ export function GlbProjectModel({
         partId,
         isRoofAssembly,
         isInteriorGlow,
+        isGlassMaterial,
+        hasBaseEmissive,
         basePosition: obj.position.clone(),
         baseMaterial: Array.isArray(clonedMat)
           ? clonedMat.map((m) => m.clone())
@@ -213,9 +242,11 @@ export function GlbProjectModel({
             mat.emissiveIntensity = nightMode ? 2.4 : 0.25;
             mat.transparent = true;
             mat.opacity = nightMode ? 0.85 : 0.25;
-          } else if (nightMode && layerId === "glazing") {
+          } else if (entry.hasBaseEmissive) {
+            mat.emissiveIntensity = nightMode ? 2.2 : 0.85;
+          } else if (nightMode && entry.isGlassMaterial) {
             mat.emissive.set("#f59e0b");
-            mat.emissiveIntensity = 0.22;
+            mat.emissiveIntensity = 0.24;
           }
 
           if (isSelected) {

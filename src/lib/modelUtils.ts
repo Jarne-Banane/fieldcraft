@@ -15,6 +15,7 @@ export const STANDARD_LAYER_IDS: LayerId[] = [
   "electrical",
   "plumbing",
   "interior",
+  "furnishings",
 ];
 
 /** Outer envelope layers made translucent in X-Ray mode to expose framing/steel/MEP inside */
@@ -39,6 +40,8 @@ export function getExplodeOffset(
       return [0, 0.0, 0];
     case "plumbing":
       return [0, 0.25 * s, 0];
+    case "furnishings":
+      return [0, 0.35 * s, 0];
     case "interior":
       return [0, 0.45 * s, 0];
     case "sheathing":
@@ -59,8 +62,139 @@ export function getExplodeOffset(
   }
 }
 
+function matchLayerFromTokenString(
+  raw: string,
+  candidates: LayerId[]
+): LayerId | null {
+  const s = raw.toLowerCase().trim();
+  if (!s) return null;
+
+  // Check explicit furnishings first so "interior_furnishings" never falls into "interior"
+  if (s.includes("furnish")) return "furnishings";
+
+  for (const id of candidates) {
+    if (
+      s === id ||
+      s.startsWith(`${id}_`) ||
+      s.startsWith(`${id}-`) ||
+      s.includes(`_${id}`)
+    ) {
+      return id;
+    }
+  }
+
+  // Semantic matching for detailed flagship & pod GLBs
+  if (
+    s.includes("roof") ||
+    s.includes("standing_seam") ||
+    s.includes("galvalume") ||
+    s.includes("shingle") ||
+    s.includes("parapet_cap")
+  ) {
+    return "roofing";
+  }
+  if (
+    s.includes("solar") ||
+    s.includes("pv_") ||
+    s.includes("panel_pv") ||
+    s.includes("inverter") ||
+    s.includes("battery") ||
+    s.includes("emt")
+  ) {
+    return "solar";
+  }
+  if (
+    s.includes("glass") ||
+    s.includes("glaz") ||
+    s.includes("window") ||
+    s.includes("door") ||
+    s.includes("open") ||
+    s.includes("polycarb") ||
+    s.includes("oculus")
+  ) {
+    return "glazing";
+  }
+  if (
+    s.includes("steel") ||
+    s.includes("w18") ||
+    s.includes("hss") ||
+    s.includes("hoop") ||
+    s.includes("collar") ||
+    s.includes("mast")
+  ) {
+    return "steel";
+  }
+  if (
+    s.includes("pier") ||
+    s.includes("found") ||
+    s.includes("concrete") ||
+    s.includes("caliche") ||
+    s.includes("pad") ||
+    s.includes("footing")
+  ) {
+    return "foundation";
+  }
+  if (
+    s.includes("sheath") ||
+    s.includes("osb") ||
+    s.includes("deck") ||
+    s.includes("subfloor")
+  ) {
+    return "sheathing";
+  }
+  if (
+    s.includes("siding") ||
+    s.includes("cladd") ||
+    s.includes("cedar") ||
+    s.includes("stucco") ||
+    s.includes("adobe") ||
+    s.includes("corrugated_wall")
+  ) {
+    return "siding";
+  }
+  if (
+    s.includes("plumb") ||
+    s.includes("pipe") ||
+    s.includes("tank") ||
+    s.includes("cistern") ||
+    s.includes("tub") ||
+    s.includes("dwv") ||
+    s.includes("drain")
+  ) {
+    return "plumbing";
+  }
+  if (
+    s.includes("interior") ||
+    s.includes("glow") ||
+    s.includes("bunk") ||
+    s.includes("loft") ||
+    s.includes("stair") ||
+    s.includes("birch")
+  ) {
+    return "interior";
+  }
+  if (
+    s.includes("stud") ||
+    s.includes("rafter") ||
+    s.includes("joist") ||
+    s.includes("beam") ||
+    s.includes("diagrid") ||
+    s.includes("strut") ||
+    s.includes("frame") ||
+    s.includes("framing") ||
+    s.includes("timber") ||
+    s.includes("wood")
+  ) {
+    return "framing";
+  }
+
+  return null;
+}
+
 /**
  * Extracts standardized layer ID from node/mesh name, glTF userData, or material name.
+ * Matches node/mesh name first before falling back to materialName so shared trim/metal materials
+ * inside multi-primitive nodes never hijack a primitive into the wrong structural layer.
  */
 export function inferLayerFromObject(
   name: string,
@@ -72,35 +206,17 @@ export function inferLayerFromObject(
     return userDataLayer.toLowerCase() as LayerId;
   }
 
-  const combined = `${name || ""} ${materialName || ""}`.toLowerCase();
-  if (!combined.trim()) return null;
-
   const candidates = knownLayers?.length
     ? knownLayers.map((l) => l.id.toLowerCase())
     : STANDARD_LAYER_IDS;
 
-  for (const id of candidates) {
-    if (
-      combined === id ||
-      combined.startsWith(`${id}_`) ||
-      combined.startsWith(`${id}-`) ||
-      combined.includes(`_${id}`)
-    ) {
-      return id;
-    }
-  }
+  const fromName = matchLayerFromTokenString(name || "", candidates);
+  if (fromName) return fromName;
 
-  // Semantic fallback for detailed flagship & pod GLBs
-  if (combined.includes("roof") || combined.includes("standing_seam") || combined.includes("galvalume") || combined.includes("shingle") || combined.includes("parapet_cap")) return "roofing";
-  if (combined.includes("solar") || combined.includes("pv_") || combined.includes("panel_pv") || combined.includes("inverter") || combined.includes("battery") || combined.includes("emt")) return "solar";
-  if (combined.includes("glass") || combined.includes("glaz") || combined.includes("window") || combined.includes("polycarb") || combined.includes("oculus")) return "glazing";
-  if (combined.includes("steel") || combined.includes("w18") || combined.includes("hss") || combined.includes("hoop") || combined.includes("collar") || combined.includes("mast")) return "steel";
-  if (combined.includes("pier") || combined.includes("found") || combined.includes("concrete") || combined.includes("caliche") || combined.includes("pad") || combined.includes("footing")) return "foundation";
-  if (combined.includes("sheath") || combined.includes("osb") || combined.includes("deck") || combined.includes("subfloor")) return "sheathing";
-  if (combined.includes("siding") || combined.includes("cladd") || combined.includes("cedar") || combined.includes("stucco") || combined.includes("adobe") || combined.includes("corrugated_wall")) return "siding";
-  if (combined.includes("plumb") || combined.includes("pipe") || combined.includes("tank") || combined.includes("cistern") || combined.includes("tub") || combined.includes("dwv") || combined.includes("drain")) return "plumbing";
-  if (combined.includes("interior") || combined.includes("glow") || combined.includes("bunk") || combined.includes("loft") || combined.includes("stair") || combined.includes("birch")) return "interior";
-  if (combined.includes("stud") || combined.includes("rafter") || combined.includes("joist") || combined.includes("beam") || combined.includes("diagrid") || combined.includes("strut") || combined.includes("frame") || combined.includes("timber") || combined.includes("wood")) return "framing";
+  if (materialName) {
+    const fromMat = matchLayerFromTokenString(materialName, candidates);
+    if (fromMat) return fromMat;
+  }
 
   return null;
 }

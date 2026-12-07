@@ -83,6 +83,18 @@ const LAYER_META_DEFAULTS: Record<string, { label: string; color: string; order:
     order: 10,
     description: "Interior finish liner, insulation, built-ins, sleeping loft, and stairs.",
   },
+  furnishings: {
+    label: "Furnishings",
+    color: "#c2410c",
+    order: 11,
+    description: "Built-in bed, cast-iron wood stove & hearth, walnut kitchenette, cabinets, lighting, and decor.",
+  },
+  fasteners_sealants: {
+    label: "Fasteners & Sealants",
+    color: "#64748b",
+    order: 12,
+    description: "Framing nails, Simpson structural connector screws, roofing screws, adhesives, and exterior sealant.",
+  },
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -200,10 +212,11 @@ function buildLayersList(rawLayers: unknown, bomLayers: LayerId[]): ProjectLayer
       id.includes("sheath") ? "sheathing" :
       id.includes("sid") || id.includes("envelope") ? "siding" :
       id.includes("roof") ? "roofing" :
-      id.includes("glaz") || id.includes("glass") ? "glazing" :
+      id.includes("glaz") || id.includes("glass") || id.includes("open") || id.includes("door") || id.includes("window") ? "glazing" :
       id.includes("solar") ? "solar" :
       id.includes("elec") ? "electrical" :
       id.includes("plumb") || id.includes("water") || id.includes("hvac") ? "plumbing" :
+      id.includes("furnish") ? "furnishings" :
       id.includes("inter") ? "interior" : id;
 
     if (seen.has(mappedId)) return;
@@ -379,7 +392,7 @@ export function loadProject(slug: string): LoadedProject | null {
   const glbPath = path.join(projectDir, glbFilename);
   const hasGlb = fs.existsSync(glbPath);
   const glbBytes = hasGlb ? fs.statSync(glbPath).size : 0;
-  const glbUrl = hasGlb ? `/projects/${safeSlug}/${glbFilename}` : null;
+  const glbUrl = hasGlb ? `/projects/${safeSlug}/${glbFilename}?v=${glbBytes}` : null;
 
   const shopDrawingUrl = fs.existsSync(path.join(projectDir, "shop_drawing.svg"))
     ? `/projects/${safeSlug}/shop_drawing.svg`
@@ -491,7 +504,7 @@ export function loadProject(slug: string): LoadedProject | null {
 
   const previewPngPath = path.join(projectDir, "preview.png");
   const defaultPreviewUrl = fs.existsSync(previewPngPath)
-    ? `/projects/${safeSlug}/preview.png?v=cad4`
+    ? `/projects/${safeSlug}/preview.png?v=cad5`
     : undefined;
 
   const curatedDetail = CURATED_PROJECT_COPY[safeSlug];
@@ -636,7 +649,7 @@ export function loadProjectCardSummaries(): ProjectCardSummary[] {
     const thumbnailUrl = hasFieldPhoto
       ? `/projects/${slug}/photos/desert-envelope-complete.jpg`
       : fs.existsSync(path.join(projectDir, "preview.png"))
-        ? `/projects/${slug}/preview.png?v=cad4`
+        ? `/projects/${slug}/preview.png?v=cad5`
         : `/projects/${slug}/shop_drawing.svg`;
 
     const dcrChecks = (proof?.checks || []).filter((c) => typeof c.dcr === "number");

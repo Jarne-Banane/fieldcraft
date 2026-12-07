@@ -11,7 +11,8 @@ export type StandardLayerId =
   | "solar"
   | "electrical"
   | "plumbing"
-  | "interior";
+  | "interior"
+  | "furnishings";
 
 export type LayerId = StandardLayerId | (string & {});
 

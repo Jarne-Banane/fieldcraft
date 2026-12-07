@@ -1,7 +1,7 @@
 {
   "slug": "terlingua-12x16-basecamp",
   "name": "Terlingua 12x16 Desert Basecamp",
-  "version": "2.0",
+  "version": "3.0",
   "status": "verified",
   "category": "dry_cabin",
   "architecture": "dry_cabin",
@@ -99,8 +99,8 @@
     "trailer_trips_7k_gvwr": 2,
     "lumber_waste_pct": 5.2,
     "estimated_build_hours": 61.4,
-    "glb_nodes": 1,
-    "glb_bytes": 82564,
+    "glb_nodes": 10,
+    "glb_bytes": 529036,
     "bom_line_count": 48,
     "shell_cost_usd": 4597.19,
     "shell_per_sqft_usd": 23.94
@@ -123,7 +123,8 @@
     "siding_metal",
     "roofing_metal",
     "openings_door_windows",
-    "interior_drywall"
+    "interior_drywall",
+    "interior_furnishings"
   ],
   "is_flagship": false,
   "building_class": "permit_exempt_dry_cabin",
