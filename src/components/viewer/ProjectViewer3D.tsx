@@ -296,12 +296,18 @@ export function ProjectViewer3D({
   const nightMode = lighting.isNight;
 
   useEffect(() => {
-    if (!isFullscreen) return;
+    const timer = setTimeout(() => {
+      window.dispatchEvent(new Event("resize"));
+    }, 40);
+    if (!isFullscreen) return () => clearTimeout(timer);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsFullscreen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [isFullscreen]);
 
   const handleResetView = () => {
@@ -557,10 +563,10 @@ export function ProjectViewer3D({
       </div>
 
       {/* Main Viewer Split: 3D Canvas + Layer Sidebar */}
-      <div className={`relative flex flex-col lg:flex-row ${isFullscreen ? "flex-1 overflow-hidden" : ""}`}>
+      <div className={`relative flex flex-col lg:flex-row ${isFullscreen ? "flex-1 min-h-0 overflow-hidden" : ""}`}>
         {/* 3D Viewport */}
         <div
-          className={`relative w-full touch-none ${
+          className={`relative min-w-0 w-full touch-none ${
             isFullscreen
               ? "h-full min-h-[440px] flex-1"
               : "h-[440px] min-h-[440px] shrink-0 sm:h-[540px] sm:min-h-[540px] lg:h-[600px] lg:min-h-[600px] lg:flex-1"
@@ -877,7 +883,7 @@ export function ProjectViewer3D({
           aria-label="Building System Layers"
           className={`${
             sidebarOpen ? "block" : "hidden"
-          } w-full border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 lg:block lg:w-72 lg:border-l lg:border-t-0`}
+          } w-full shrink-0 border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 lg:block lg:w-72 lg:border-l lg:border-t-0`}
         >
           <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
             <div className="flex items-center gap-2">

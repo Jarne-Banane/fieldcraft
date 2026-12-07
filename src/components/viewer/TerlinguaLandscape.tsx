@@ -321,7 +321,7 @@ function createAngularBoulderGeometry(): THREE.BufferGeometry {
 
 /** Flat-topped West Texas mesa geometry with stepped horizontal rock bench */
 function createMesaEscarpmentGeometry(): THREE.BufferGeometry {
-  const geo = new THREE.CylinderGeometry(0.62, 1.0, 1.0, 9, 3, false);
+  const geo = new THREE.CylinderGeometry(0.62, 1.0, 1.0, 14, 3, false);
   const pos = geo.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
@@ -462,20 +462,20 @@ export function TerlinguaLandscape({
       return null;
     };
 
-    // Sculpted Big Bend flat-topped sedimentary mesas & Chisos peaks around the 360° perimeter
+    // Sculpted Big Bend flat-topped sedimentary mesas & Chisos peaks along the distant horizon
     const mesaList: { pos: [number, number, number]; scale: [number, number, number]; rotY: number; color: string }[] = [];
     const mesaPalette = ["#a86240", "#b97c52", "#9e5c44", "#b4987d", "#8d6b66"];
-    for (let i = 0; i < 24; i++) {
-      const ang = (i / 24) * Math.PI * 2 + (rand() - 0.5) * 0.16;
-      const dist = 112 + rand() * 58;
+    for (let i = 0; i < 22; i++) {
+      const ang = (i / 22) * Math.PI * 2 + (rand() - 0.5) * 0.14;
+      const dist = 138 + rand() * 48;
       const mx = Math.cos(ang) * dist;
       const mz = Math.sin(ang) * dist;
       const groundY = sampleTerrainHeight(mx, mz, siteRadius).height;
-      const mh = 18 + rand() * 28;
-      const mr = 18 + rand() * 24;
+      const mh = 13 + rand() * 17;
+      const mr = 14 + rand() * 15;
       mesaList.push({
-        pos: [mx, groundY + mh * 0.36 - 4, mz],
-        scale: [mr * (0.9 + rand() * 0.6), mh, mr * (0.75 + rand() * 0.5)],
+        pos: [mx, groundY + mh * 0.35 - 4, mz],
+        scale: [mr * (0.9 + rand() * 0.5), mh, mr * (0.75 + rand() * 0.45)],
         rotY: rand() * Math.PI * 2,
         color: mesaPalette[Math.floor(rand() * mesaPalette.length)],
       });
