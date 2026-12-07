@@ -2,13 +2,15 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Box, ExternalLink } from "lucide-react";
+import { ArrowRight, Box, Check, ExternalLink, Scale, X } from "lucide-react";
 import type { ProjectCardSummary } from "@/types/project";
 import type { WestTexasYard } from "@/lib/platformData";
 import { SITE_CONFIG } from "@/config/site";
 import { formatCurrency } from "@/lib/modelUtils";
 
 const BUDGET_PRESETS = [3000, 5000, 10000, 20000, 35000];
+const SCALE_MIN = 2500;
+const SCALE_MAX = 36000;
 
 export function BudgetPlanner({
   projects,
@@ -18,6 +20,13 @@ export function BudgetPlanner({
   yards: WestTexasYard[];
 }) {
   const [budget, setBudget] = useState<number>(10000);
+  const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+
+  const sortedByCost = useMemo(
+    () => [...projects].sort((a, b) => a.shellCostUsd - b.shellCostUsd),
+    [projects]
+  );
 
   const { fittingBuilds, nextTierBuilds } = useMemo(() => {
     const fitting = projects
@@ -37,6 +46,28 @@ export function BudgetPlanner({
     return { fittingBuilds: fitting, nextTierBuilds: nextTier };
   }, [projects, budget]);
 
+  const compareItems = useMemo(
+    () =>
+      compareSlugs
+        .map((slug) => projects.find((p) => p.slug === slug))
+        .filter((p): p is ProjectCardSummary => Boolean(p)),
+    [compareSlugs, projects]
+  );
+
+  const toggleCompare = (slug: string) => {
+    setCompareSlugs((prev) => {
+      if (prev.includes(slug)) return prev.filter((s) => s !== slug);
+      if (prev.length >= 3) return [...prev.slice(1), slug];
+      return [...prev, slug];
+    });
+  };
+
+  const budgetPct = Math.max(
+    0,
+    Math.min(100, ((budget - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)) * 100)
+  );
+  const hoveredBuild = sortedByCost.find((p) => p.slug === hoveredSlug) || null;
+
   return (
     <div className="mx-auto max-w-7xl overflow-x-hidden px-4 py-8 sm:px-6 lg:px-8">
       {/* Header */}
@@ -49,17 +80,17 @@ export function BudgetPlanner({
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E] dark:text-zinc-400">
           Enter your material budget (buying everything new at West Texas yard prices) to see
-          every code-checked shelter design you can build.
+          every code-checked shelter design you can build — and compare up to 3 builds side-by-side.
         </p>
       </section>
 
-      {/* Budget Input Control Bar */}
+      {/* Budget Input Control Bar + Visual Scale Timeline */}
       <section
         aria-label="Material budget input"
         className="mt-6 rounded-xl border border-[#E2DDD2] bg-[#FAF8F4] p-5 dark:border-zinc-800 dark:bg-[#161614] sm:p-6"
       >
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex-1 space-y-3">
+          <div className="flex-1 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <label
                 htmlFor="budget-slider"
@@ -85,6 +116,55 @@ export function BudgetPlanner({
                   }}
                   className="h-10 w-32 rounded-md border border-[#D6CFC2] bg-white px-3 font-mono text-base font-bold text-[#C2410C] focus:border-[#141413] focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-amber-400"
                 />
+              </div>
+            </div>
+
+            {/* Visual Structure Cost Spectrum Bar (Desktop/Tablet) */}
+            <div className="hidden rounded-lg border border-[#E2DDD2] bg-white px-4 pb-3 pt-4 dark:border-zinc-800 dark:bg-zinc-900/60 sm:block">
+              <div className="mb-2 flex items-center justify-between font-mono text-xs text-[#57534E] dark:text-zinc-400">
+                <span>Catalog Budget Spectrum ($2.5k → $35k)</span>
+                <span className="text-[#141413] dark:text-zinc-200">
+                  {hoveredBuild
+                    ? `${hoveredBuild.title} · ${formatCurrency(hoveredBuild.shellCostUsd)}`
+                    : "Click any dot to snap budget"}
+                </span>
+              </div>
+
+              <div className="relative h-7">
+                {/* Base Rail + Active In-Budget Fill */}
+                <div className="absolute left-0 right-0 top-3 h-1.5 rounded-full bg-[#EAE5DA] dark:bg-zinc-800" />
+                <div
+                  className="absolute left-0 top-3 h-1.5 rounded-full bg-[#166534] transition-all duration-200"
+                  style={{ width: `${budgetPct}%` }}
+                />
+
+                {/* 15 Structure Markers */}
+                {sortedByCost.map((p) => {
+                  const pct = Math.max(
+                    1,
+                    Math.min(99, ((p.shellCostUsd - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)) * 100)
+                  );
+                  const inBudget = p.shellCostUsd <= budget;
+                  return (
+                    <button
+                      key={p.slug}
+                      type="button"
+                      onClick={() => setBudget(Math.ceil(p.shellCostUsd / 500) * 500)}
+                      onMouseEnter={() => setHoveredSlug(p.slug)}
+                      onMouseLeave={() => setHoveredSlug(null)}
+                      onFocus={() => setHoveredSlug(p.slug)}
+                      onBlur={() => setHoveredSlug(null)}
+                      aria-label={`${p.title} (${formatCurrency(p.shellCostUsd)})`}
+                      title={`${p.title} — ${formatCurrency(p.shellCostUsd)}`}
+                      style={{ left: `${pct}%` }}
+                      className={`absolute top-1.5 -ml-2 h-4 w-4 rounded-full border-2 transition-transform hover:scale-125 ${
+                        inBudget
+                          ? "border-white bg-[#166534] shadow-xs dark:border-zinc-900"
+                          : "border-white bg-[#B8B0A0] dark:border-zinc-900 dark:bg-zinc-600"
+                      }`}
+                    />
+                  );
+                })}
               </div>
             </div>
 
@@ -128,6 +208,102 @@ export function BudgetPlanner({
         </div>
       </section>
 
+      {/* Side-by-Side Comparison Sheet (Shown when 2-3 builds selected) */}
+      {compareItems.length >= 2 && (
+        <section
+          aria-label="Side-by-side structure comparison"
+          className="mt-6 overflow-hidden rounded-xl border border-[#C2410C]/40 bg-[#FAF8F4] dark:border-amber-700/60 dark:bg-[#161614]"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2DDD2] bg-[#F2EFE8] px-5 py-3 dark:border-zinc-800 dark:bg-zinc-900/80">
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C] dark:text-amber-400">
+              <Scale className="h-4 w-4" />
+              <span>Side-by-Side Structure Comparison ({compareItems.length} Selected)</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setCompareSlugs([])}
+              className="inline-flex items-center gap-1 rounded border border-[#D6CFC2] bg-white px-2.5 py-1 font-mono text-xs text-[#44403C] hover:border-[#141413] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+            >
+              <X className="h-3.5 w-3.5" />
+              Clear
+            </button>
+          </div>
+
+          <div className="overflow-x-auto bg-white dark:bg-[#161614]">
+            <table className="w-full min-w-[620px] border-collapse text-left text-xs">
+              <thead>
+                <tr className="border-b border-[#E2DDD2] dark:border-zinc-800">
+                  <th className="w-36 px-4 py-3 font-mono uppercase text-[#57534E] dark:text-zinc-400">
+                    Metric
+                  </th>
+                  {compareItems.map((p) => (
+                    <th key={p.slug} className="px-4 py-3 text-sm font-semibold text-[#141413] dark:text-[#F5F2EB]">
+                      <Link href={`/projects/${p.slug}/`} className="hover:text-[#C2410C] hover:underline">
+                        {p.title}
+                      </Link>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EAE5DA] font-mono dark:divide-zinc-800">
+                <tr>
+                  <td className="px-4 py-2.5 text-[#57534E] dark:text-zinc-400">All-New Materials</td>
+                  {compareItems.map((p) => (
+                    <td key={p.slug} className="px-4 py-2.5 font-bold text-[#C2410C] dark:text-amber-400">
+                      {formatCurrency(p.shellCostUsd)} (${p.shellPerSqFtUsd.toFixed(0)}/sf)
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 text-[#57534E] dark:text-zinc-400">Footprint</td>
+                  {compareItems.map((p) => (
+                    <td key={p.slug} className="px-4 py-2.5 text-[#141413] dark:text-zinc-200">
+                      {p.footprintSqFt} sf ({p.dimensionsLabel})
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 text-[#57534E] dark:text-zinc-400">Est. Build Time</td>
+                  {compareItems.map((p) => (
+                    <td key={p.slug} className="px-4 py-2.5 text-[#141413] dark:text-zinc-200">
+                      {p.buildTimeHours} hrs · {p.bomLineCount} BOM lines
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 text-[#57534E] dark:text-zinc-400">Code Checks</td>
+                  {compareItems.map((p) => (
+                    <td key={p.slug} className="px-4 py-2.5 text-[#166534] dark:text-emerald-400">
+                      {p.proofPassed}/{p.proofTotal} {p.proofStatus}
+                      {p.maxDcr !== null ? ` · DCR ${p.maxDcr.toFixed(2)}` : ""}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 text-[#57534E] dark:text-zinc-400">3D &amp; BOM</td>
+                  {compareItems.map((p) => (
+                    <td key={p.slug} className="px-4 py-2.5">
+                      <Link
+                        href={`/projects/${p.slug}/`}
+                        className="inline-flex items-center gap-1 font-sans font-semibold text-[#141413] underline hover:text-[#C2410C] dark:text-zinc-100"
+                      >
+                        Open Blueprint &rarr;
+                      </Link>
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {compareItems.length === 1 && (
+        <div className="mt-4 rounded-lg border border-[#E2DDD2] bg-[#FAF8F4] px-4 py-2.5 font-mono text-xs text-[#57534E] dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
+          Comparing <strong>{compareItems[0].title}</strong> — click <strong>Compare</strong> on 1 or 2 more structures below to view side-by-side metrics.
+        </div>
+      )}
+
       {/* Structures Fitting Within Budget */}
       <section className="mt-8">
         {fittingBuilds.length === 0 ? (
@@ -150,10 +326,15 @@ export function BudgetPlanner({
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {fittingBuilds.map((p, idx) => {
               const headroom = budget - p.shellCostUsd;
+              const isCompared = compareSlugs.includes(p.slug);
               return (
                 <div
                   key={p.slug}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-[#E2DDD2] bg-[#FAF8F4] transition-all hover:border-[#B8B0A0] hover:shadow-sm dark:border-zinc-800 dark:bg-[#161614]"
+                  className={`group flex flex-col overflow-hidden rounded-xl border bg-[#FAF8F4] transition-all hover:shadow-sm dark:bg-[#161614] ${
+                    isCompared
+                      ? "border-[#C2410C] ring-1 ring-[#C2410C]/40"
+                      : "border-[#E2DDD2] hover:border-[#B8B0A0] dark:border-zinc-800"
+                  }`}
                 >
                   <Link
                     href={`/projects/${p.slug}/`}
@@ -194,15 +375,27 @@ export function BudgetPlanner({
                       </span>
                     </div>
 
-                    <div className="mt-auto pt-4">
+                    <div className="mt-auto flex items-center gap-2 pt-4">
                       <Link
                         href={`/projects/${p.slug}/`}
-                        className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-md bg-[#141413] px-4 py-2 text-xs font-semibold text-[#FAF8F4] transition-colors hover:bg-[#C2410C] dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-amber-400"
+                        className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-md bg-[#141413] px-3 py-2 text-xs font-semibold text-[#FAF8F4] transition-colors hover:bg-[#C2410C] dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-amber-400"
                       >
                         <Box className="h-3.5 w-3.5" />
                         <span>Explore in 3D &amp; BOM</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
+                      <button
+                        type="button"
+                        onClick={() => toggleCompare(p.slug)}
+                        className={`inline-flex min-h-[40px] items-center gap-1 rounded-md border px-3 py-2 text-xs font-medium transition-colors ${
+                          isCompared
+                            ? "border-[#C2410C] bg-[#C2410C] text-white"
+                            : "border-[#D6CFC2] bg-white text-[#44403C] hover:border-[#141413] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                        }`}
+                      >
+                        {isCompared ? <Check className="h-3.5 w-3.5" /> : <Scale className="h-3.5 w-3.5" />}
+                        <span>{isCompared ? "Added" : "Compare"}</span>
+                      </button>
                     </div>
                   </div>
                 </div>

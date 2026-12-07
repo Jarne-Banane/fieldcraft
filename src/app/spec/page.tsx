@@ -20,17 +20,17 @@ export default function SpecPage() {
     : "# PROJECTS_SPEC.md not found";
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl overflow-x-hidden px-4 py-8 sm:px-6 lg:px-8">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#57534E] hover:text-[#141413] dark:text-zinc-400 dark:hover:text-zinc-100"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Back to Shelter Archive</span>
       </Link>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-amber-700 dark:text-amber-400">
+        <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#C2410C] dark:text-amber-400">
           <FileCode2 className="h-4 w-4" />
           <span>PROJECTS_SPEC.md (Unified v{SITE_CONFIG.specVersion} Snake-Case Schema)</span>
         </div>
@@ -45,17 +45,17 @@ export default function SpecPage() {
         </a>
       </div>
 
-      <article className="mt-4 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950 sm:p-10">
+      <article className="mt-4 rounded-2xl border border-[#E2DDD2] bg-[#FAF8F4] p-6 dark:border-zinc-800 dark:bg-[#161614] sm:p-10">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
             h1: ({ children }) => (
-              <h1 className="border-b border-zinc-200 pb-3 text-2xl font-bold tracking-tight text-zinc-950 dark:border-zinc-800 dark:text-zinc-50 sm:text-3xl">
+              <h1 className="border-b border-zinc-200 pb-3 text-2xl font-bold tracking-tight text-[#141413] dark:border-zinc-800 dark:text-zinc-50 sm:text-3xl">
                 {children}
               </h1>
             ),
             h2: ({ children }) => (
-              <h2 className="mt-8 border-b border-zinc-100 pb-2 text-lg font-semibold text-zinc-950 dark:border-zinc-900 dark:text-zinc-100">
+              <h2 className="mt-8 border-b border-zinc-100 pb-2 text-lg font-semibold text-[#141413] dark:border-zinc-900 dark:text-zinc-100">
                 {children}
               </h2>
             ),
@@ -103,7 +103,7 @@ export default function SpecPage() {
               </div>
             ),
             thead: ({ children }) => (
-              <thead className="bg-zinc-100 font-mono text-[10px] uppercase tracking-wider text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
+              <thead className="bg-zinc-100 font-mono text-xs uppercase tracking-wider text-[#57534E] dark:bg-zinc-900 dark:text-zinc-400">
                 {children}
               </thead>
             ),

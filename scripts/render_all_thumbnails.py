@@ -299,26 +299,27 @@ def _render_axonometric_cad(
         ao = np.clip(0.84 + 0.16 * np.tanh(tri_y * 0.75), 0.80, 1.0)
 
         bc = np.array(prim["base_color"][:3], dtype=np.float32)
-        # Gently lift overly muddy dark browns/greys into clean architectural palette
-        lum = float(0.299 * bc[0] + 0.587 * bc[1] + 0.114 * bc[2])
-        if lum < 0.28 and prim["alpha_mode"] != "BLEND":
-            bc = np.clip(bc * 1.28 + 0.06, 0.0, 1.0)
         alpha = float(prim["base_color"][3]) if prim["alpha_mode"] == "BLEND" else 1.0
         if prim["alpha_mode"] == "BLEND":
-            # Crisp architectural architectural blue-slate glass
-            bc = np.array([0.46, 0.64, 0.74], dtype=np.float32)
-            alpha = max(alpha, 0.58)
+            # Crisp architectural blue-slate glass
+            bc = np.array([0.22, 0.42, 0.56], dtype=np.float32)
+            alpha = max(alpha, 0.62)
         em = np.array(prim["emissive"], dtype=np.float32)
 
-        # Warm key sun + cool sky hemisphere fill
-        sun_rgb = np.array([1.04, 1.00, 0.94], dtype=np.float32)
-        sky_rgb = np.array([0.92, 0.96, 1.02], dtype=np.float32)
+        # Warm key sun + cool sky hemisphere fill in linear space -> sRGB gamma
+        sun_rgb = np.array([1.15, 1.08, 0.98], dtype=np.float32)
+        sky_rgb = np.array([0.92, 0.96, 1.04], dtype=np.float32)
         light = (
-            (0.26 + 0.24 * sky_hemi[:, None]) * sky_rgb[None, :]
-            + (0.58 * ndotl_sun[:, None]) * sun_rgb[None, :]
-            + (0.14 * ndotl_fill[:, None]) * sky_rgb[None, :]
+            (0.30 + 0.24 * sky_hemi[:, None]) * sky_rgb[None, :]
+            + (0.72 * ndotl_sun[:, None]) * sun_rgb[None, :]
+            + (0.20 * ndotl_fill[:, None]) * sky_rgb[None, :]
         ) * ao[:, None]
-        tri_colors = np.clip(bc[None, :] * light + em[None, :] * 0.25, 0.0, 1.0).astype(np.float32)
+        lin_col = np.clip(bc[None, :] * light + em[None, :] * 0.25, 0.0, 1.0).astype(np.float32)
+        tri_colors = np.where(
+            lin_col <= 0.0031308,
+            lin_col * 12.92,
+            1.055 * np.power(np.maximum(lin_col, 1e-6), 1.0 / 2.4) - 0.055,
+        ).clip(0.0, 1.0).astype(np.float32)
 
         p0x, p0y, p0z = sx[idx[:, 0]], sy[idx[:, 0]], sz[idx[:, 0]]
         p1x, p1y, p1z = sx[idx[:, 1]], sy[idx[:, 1]], sz[idx[:, 1]]

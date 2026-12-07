@@ -15,16 +15,19 @@ import {
   Grid3x3,
   Home,
   Layers,
-  Moon,
+  Maximize2,
+  Minimize2,
   Mountain,
   Pause,
   Play,
+  RefreshCw,
   RotateCcw,
   Scan,
   ShieldCheck,
   Sparkles,
   Sun,
   TableProperties,
+  User,
   X,
 } from "lucide-react";
 import type {
@@ -37,7 +40,7 @@ import type {
 } from "@/types/project";
 import { ProofStatusBadge } from "@/components/ProofStatusBadge";
 import { SnappedPodsGroup } from "./SnappedPodsGroup";
-import { TerlinguaLandscape } from "./TerlinguaLandscape";
+import { getTerlinguaLighting, TerlinguaLandscape } from "./TerlinguaLandscape";
 import {
   CAMERA_PRESET_LABELS,
   CameraPreset,
@@ -186,8 +189,11 @@ export function ProjectViewer3D({
   const [explodeFactor, setExplodeFactor] = useState<number>(0);
   const [wireframe, setWireframe] = useState(false);
   const [dollhouse, setDollhouse] = useState(false);
-  const [nightMode, setNightMode] = useState(false);
+  const [sunHour, setSunHour] = useState<number>(16.8); // Default West Texas Golden Hour
   const [showLandscape, setShowLandscape] = useState(true);
+  const [showScaleFigure, setShowScaleFigure] = useState(true);
+  const [autoRotate, setAutoRotate] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>("isometric");
   const [presetTrigger, setPresetTrigger] = useState(0);
   const [hoveredMeshName, setHoveredMeshName] = useState<string | null>(null);
@@ -286,13 +292,27 @@ export function ProjectViewer3D({
     onSetVisibleLayers(none);
   };
 
+  const lighting = useMemo(() => getTerlinguaLighting(sunHour), [sunHour]);
+  const nightMode = lighting.isNight;
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsFullscreen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isFullscreen]);
+
   const handleResetView = () => {
     setViewMode("solid");
     setExplodeFactor(0);
     setWireframe(false);
     setDollhouse(false);
-    setNightMode(false);
+    setSunHour(16.8);
     setShowLandscape(true);
+    setShowScaleFigure(true);
+    setAutoRotate(false);
     setCameraPreset("isometric");
     setPresetTrigger((n) => n + 1);
     onSelectPart(null);
@@ -309,10 +329,10 @@ export function ProjectViewer3D({
       )
     : null;
 
-  const canvasBg = nightMode
-    ? "#0b1120"
-    : showLandscape
-      ? "#e8d5bd"
+  const canvasBg = showLandscape
+    ? lighting.fogColor
+    : nightMode
+      ? "#0b1120"
       : isDark
         ? "#0d1117"
         : "#FAF8F4";
@@ -322,7 +342,11 @@ export function ProjectViewer3D({
   return (
     <section
       aria-label="Interactive 3D Architectural Viewer"
-      className="relative overflow-hidden rounded-xl border border-[#E2DDD2] bg-[#FAF8F4] shadow-sm dark:border-zinc-800 dark:bg-[#0d1117]"
+      className={`${
+        isFullscreen
+          ? "fixed inset-0 z-50 flex flex-col bg-[#FAF8F4] dark:bg-[#0d1117]"
+          : "relative overflow-hidden rounded-xl border border-[#E2DDD2] bg-[#FAF8F4] shadow-sm dark:border-zinc-800 dark:bg-[#0d1117]"
+      }`}
     >
       {/* Top Toolbar: View Modes + Anti-Slop Toggles + Camera Presets */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/90 bg-white/95 px-3 py-2.5 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95 sm:px-4">
@@ -391,20 +415,6 @@ export function ProjectViewer3D({
 
             <button
               type="button"
-              onClick={() => setNightMode((v) => !v)}
-              title="Toggle Terlingua Dark-Sky Night / Daylight"
-              className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
-                nightMode
-                  ? "border-indigo-500 bg-indigo-600 text-white"
-                  : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
-              }`}
-            >
-              {nightMode ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
-              <span className="hidden sm:inline">{nightMode ? "Night" : "Day"}</span>
-            </button>
-
-            <button
-              type="button"
               onClick={() => setShowLandscape((v) => !v)}
               title="Switch between Terlingua Desert Landscape and minimal CAD Grid"
               className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
@@ -415,6 +425,43 @@ export function ProjectViewer3D({
             >
               <Mountain className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">{showLandscape ? "Terlingua" : "CAD Grid"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowScaleFigure((v) => !v)}
+              title="Toggle 5'10 human scale figure"
+              className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
+                showScaleFigure
+                  ? "border-amber-500 bg-amber-500 text-zinc-950"
+                  : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              }`}
+            >
+              <User className="h-3.5 w-3.5" />
+              <span className="hidden md:inline">Scale</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setAutoRotate((v) => !v)}
+              title="Toggle slow architectural turntable orbit"
+              className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
+                autoRotate
+                  ? "border-emerald-600 bg-emerald-600 text-white"
+                  : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              }`}
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${autoRotate ? "animate-spin" : ""}`} />
+              <span className="hidden md:inline">Orbit</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsFullscreen((v) => !v)}
+              title={isFullscreen ? "Exit Fullscreen (Esc)" : "Fullscreen 3D Workspace"}
+              className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            >
+              {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
             </button>
           </div>
         </div>
@@ -464,10 +511,61 @@ export function ProjectViewer3D({
         </div>
       </div>
 
+      {/* Sun Time-of-Day Simulator Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2DDD2]/80 bg-[#F5F2EB]/90 px-3 py-1.5 text-xs dark:border-zinc-800 dark:bg-zinc-900/90 sm:px-4">
+        <div className="flex flex-wrap items-center gap-1">
+          <Sun className="mr-1 h-3.5 w-3.5 text-[#C2410C] dark:text-amber-400" />
+          {[
+            { label: "Dawn", hour: 6.4 },
+            { label: "Noon", hour: 12.5 },
+            { label: "Golden", hour: 16.8 },
+            { label: "Dark Sky", hour: 21.5 },
+          ].map((preset) => {
+            const active = Math.abs(sunHour - preset.hour) < 0.8;
+            return (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => setSunHour(preset.hour)}
+                className={`rounded px-2 py-0.5 font-mono text-xs font-medium transition-colors ${
+                  active
+                    ? "bg-[#141413] text-[#FAF8F4] dark:bg-[#F5F2EB] dark:text-[#141413]"
+                    : "text-[#57534E] hover:bg-[#EAE5DA] hover:text-[#141413] dark:text-zinc-400 dark:hover:bg-zinc-800"
+                }`}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          <input
+            type="range"
+            aria-label="Terlingua time of day sun slider"
+            min={5.5}
+            max={22.0}
+            step={0.1}
+            value={sunHour}
+            onChange={(e) => setSunHour(Number(e.target.value))}
+            className="h-1.5 w-28 cursor-pointer accent-[#C2410C] sm:w-40"
+          />
+          <span className="min-w-[130px] text-right font-mono text-xs font-semibold text-[#141413] dark:text-zinc-200">
+            {lighting.formattedTime} · {lighting.phaseLabel}
+          </span>
+        </div>
+      </div>
+
       {/* Main Viewer Split: 3D Canvas + Layer Sidebar */}
-      <div className="relative flex flex-col lg:flex-row">
+      <div className={`relative flex flex-col lg:flex-row ${isFullscreen ? "flex-1 overflow-hidden" : ""}`}>
         {/* 3D Viewport */}
-        <div className="relative h-[440px] min-h-[440px] w-full shrink-0 touch-none sm:h-[540px] sm:min-h-[540px] lg:h-[600px] lg:min-h-[600px] lg:flex-1">
+        <div
+          className={`relative w-full touch-none ${
+            isFullscreen
+              ? "h-full min-h-[440px] flex-1"
+              : "h-[440px] min-h-[440px] shrink-0 sm:h-[540px] sm:min-h-[540px] lg:h-[600px] lg:min-h-[600px] lg:flex-1"
+          }`}
+        >
           <Canvas
             shadows
             dpr={[1, 2]}
@@ -476,19 +574,19 @@ export function ProjectViewer3D({
           >
             <color attach="background" args={[canvasBg]} />
 
-            {/* West Texas Golden-Hour Daylight / Dark-Sky Night Rig */}
-            <ambientLight intensity={nightMode ? 0.24 : showLandscape ? 0.55 : isDark ? 0.52 : 0.65} />
+            {/* West Texas Sun-Time Daylight / Dark-Sky Night Rig */}
+            <ambientLight intensity={showLandscape ? lighting.ambientIntensity : isDark ? 0.52 : 0.65} />
             <hemisphereLight
               args={[
-                nightMode ? "#475569" : showLandscape ? "#cbe2f7" : "#fff7ed",
-                nightMode ? "#0f172a" : showLandscape ? "#b87d52" : "#a8a29e",
-                nightMode ? 0.35 : showLandscape ? 0.72 : 0.58,
+                showLandscape ? lighting.hemiSky : nightMode ? "#475569" : "#fff7ed",
+                showLandscape ? lighting.hemiGround : nightMode ? "#0f172a" : "#a8a29e",
+                showLandscape ? lighting.hemiIntensity : nightMode ? 0.35 : 0.58,
               ]}
             />
             <directionalLight
-              position={nightMode ? [-14, 18, -10] : showLandscape ? [28, 22, 20] : [18, 24, 14]}
-              intensity={nightMode ? 0.58 : showLandscape ? 2.1 : 1.75}
-              color={nightMode ? "#93c5fd" : showLandscape ? "#ffeed6" : "#fff5e4"}
+              position={showLandscape ? lighting.sunPos : [18, 24, 14]}
+              intensity={showLandscape ? lighting.sunIntensity : nightMode ? 0.58 : 1.75}
+              color={showLandscape ? lighting.sunColor : nightMode ? "#93c5fd" : "#fff5e4"}
               castShadow
               shadow-mapSize-width={2048}
               shadow-mapSize-height={2048}
@@ -500,10 +598,10 @@ export function ProjectViewer3D({
               shadow-camera-bottom={-38}
               shadow-bias={-0.0003}
             />
-            {nightMode && (
+            {lighting.interiorGlow > 0.15 && (
               <pointLight
                 position={[0, Math.max(1.8, bounds.height * 0.45), 0]}
-                intensity={3.2}
+                intensity={lighting.interiorGlow * 3.2}
                 distance={Math.max(12, bounds.radius * 2.5)}
                 color="#ffb347"
               />
@@ -537,7 +635,11 @@ export function ProjectViewer3D({
 
             {/* Terlingua / Chihuahuan Desert 3D Landscape or Architectural CAD Grid */}
             {showLandscape ? (
-              <TerlinguaLandscape bounds={bounds} nightMode={nightMode} />
+              <TerlinguaLandscape
+                bounds={bounds}
+                sunHour={sunHour}
+                showScaleFigure={showScaleFigure}
+              />
             ) : (
               <Grid
                 position={[0, 0.002, 0]}
@@ -608,6 +710,9 @@ export function ProjectViewer3D({
               makeDefault
               enableDamping
               dampingFactor={0.08}
+              autoRotate={autoRotate}
+              autoRotateSpeed={0.65}
+              onStart={() => setAutoRotate(false)}
               minDistance={Math.max(1.2, bounds.radius * 0.25)}
               maxDistance={Math.max(45, bounds.radius * 5.5)}
               maxPolarAngle={Math.PI / 2 - 0.04}

@@ -491,7 +491,7 @@ export function loadProject(slug: string): LoadedProject | null {
 
   const previewPngPath = path.join(projectDir, "preview.png");
   const defaultPreviewUrl = fs.existsSync(previewPngPath)
-    ? `/projects/${safeSlug}/preview.png?v=cad3`
+    ? `/projects/${safeSlug}/preview.png?v=cad4`
     : undefined;
 
   const curatedDetail = CURATED_PROJECT_COPY[safeSlug];
@@ -636,7 +636,7 @@ export function loadProjectCardSummaries(): ProjectCardSummary[] {
     const thumbnailUrl = hasFieldPhoto
       ? `/projects/${slug}/photos/desert-envelope-complete.jpg`
       : fs.existsSync(path.join(projectDir, "preview.png"))
-        ? `/projects/${slug}/preview.png?v=cad3`
+        ? `/projects/${slug}/preview.png?v=cad4`
         : `/projects/${slug}/shop_drawing.svg`;
 
     const dcrChecks = (proof?.checks || []).filter((c) => typeof c.dcr === "number");

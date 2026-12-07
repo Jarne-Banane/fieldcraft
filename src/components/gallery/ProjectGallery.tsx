@@ -2,6 +2,7 @@
 
 import React, { useMemo, useRef, useState, useEffect } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   Activity,
   ArrowRight,
@@ -13,6 +14,18 @@ import {
   Search,
   SlidersHorizontal,
 } from "lucide-react";
+
+const HomeTerlinguaShowcase = dynamic(
+  () => import("./HomeTerlinguaShowcase").then((mod) => mod.HomeTerlinguaShowcase),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="mt-8 flex h-[430px] items-center justify-center rounded-xl border border-[#E2DDD2] bg-[#FAF8F4] font-mono text-xs text-[#57534E] dark:border-zinc-800 dark:bg-[#161614] dark:text-zinc-400">
+        Loading Live Terlingua 3D Site Showcase…
+      </div>
+    ),
+  }
+);
 import type {
   FieldVarianceCsvRow,
   ProjectCardSummary,
@@ -190,6 +203,9 @@ export function ProjectGallery({
           </div>
         </div>
       </section>
+
+      {/* Live Interactive 3D Terlingua Site Showcase */}
+      <HomeTerlinguaShowcase />
 
       {/* Single-Row Compact Filter Bar */}
       <section

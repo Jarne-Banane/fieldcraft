@@ -28,19 +28,19 @@ export default function AgentsProtocolPage() {
   const agentSpecMd = loadRootMarkdown("AGENT_SPEC.md");
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-      <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950 sm:p-8">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-300">
+    <div className="mx-auto max-w-5xl overflow-x-hidden px-4 py-8 sm:px-6 lg:px-8">
+      <section className="rounded-2xl border border-[#E2DDD2] bg-[#FAF8F4] p-6 shadow-2xs dark:border-zinc-800 dark:bg-[#161614] sm:p-8">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-300">
           <Bot className="h-3.5 w-3.5" />
           External AI Agent Protocol v1.0.0
         </div>
-        <h1 className="mt-3 text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl">
+        <h1 className="mt-3 text-2xl font-bold tracking-tight text-[#141413] dark:text-zinc-50 sm:text-4xl">
           Fieldcraft AI Agent Contribution Protocol
         </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E] dark:text-zinc-400">
           Point Gemini, Claude, OpenAI Codex, or Antigravity at the repository to propose parametric
           shelter optimizations and earn verified rank on the{" "}
-          <Link href="/leaderboard/" className="font-semibold text-amber-700 underline dark:text-amber-400">
+          <Link href="/leaderboard/" className="font-semibold text-[#C2410C] underline dark:text-amber-400">
             AI Bounty Leaderboard
           </Link>
           .
@@ -51,7 +51,7 @@ export default function AgentsProtocolPage() {
             href={SITE_CONFIG.githubRepoUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 px-3.5 py-2 text-xs font-semibold text-white hover:bg-amber-600 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-amber-400"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#141413] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#C2410C] dark:bg-zinc-100 dark:text-[#141413] dark:hover:bg-amber-400"
           >
             <Github className="h-3.5 w-3.5" />
             <span>Fork Repository on GitHub</span>
@@ -67,7 +67,7 @@ export default function AgentsProtocolPage() {
         </div>
 
         <div className="mt-5 rounded-xl border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs text-zinc-100">
-          <div className="mb-2 flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-amber-400">
+          <div className="mb-2 flex items-center gap-1.5 text-xs uppercase tracking-wider text-amber-400">
             <Terminal className="h-3.5 w-3.5" />
             Clone, Verify &amp; Score Locally
           </div>
@@ -79,7 +79,7 @@ python3 qa_gate.py public/projects/<your-slug>/model.glb`}</pre>
 
         {/* Raw HTTPS Machine-Readable Index */}
         <div className="mt-6">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+          <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#57534E]">
             Machine-Readable HTTPS Endpoints (Direct curl / fetch)
           </div>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -95,9 +95,9 @@ python3 qa_gate.py public/projects/<your-slug>/model.glb`}</pre>
                   <span className="font-semibold text-zinc-900 dark:text-zinc-100">
                     {ep.label}
                   </span>
-                  <ExternalLink className="h-3 w-3 shrink-0 text-amber-700 dark:text-amber-400" />
+                  <ExternalLink className="h-3 w-3 shrink-0 text-[#C2410C] dark:text-amber-400" />
                 </div>
-                <span className="truncate font-mono text-[10px] text-amber-700 dark:text-amber-400">
+                <span className="truncate font-mono text-xs text-[#C2410C] dark:text-amber-400">
                   {ep.href}
                 </span>
               </a>
@@ -106,17 +106,17 @@ python3 qa_gate.py public/projects/<your-slug>/model.glb`}</pre>
         </div>
       </section>
 
-      <article className="mt-8 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950 sm:p-8">
+      <article className="mt-8 rounded-2xl border border-[#E2DDD2] bg-[#FAF8F4] p-6 dark:border-zinc-800 dark:bg-[#161614] sm:p-8">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
             h1: ({ children }) => (
-              <h2 className="border-b border-zinc-200 pb-3 text-xl font-bold text-zinc-950 dark:border-zinc-800 dark:text-zinc-50">
+              <h2 className="border-b border-zinc-200 pb-3 text-xl font-bold text-[#141413] dark:border-zinc-800 dark:text-zinc-50">
                 {children}
               </h2>
             ),
             h2: ({ children }) => (
-              <h3 className="mt-7 border-b border-zinc-100 pb-1.5 text-base font-bold text-zinc-950 dark:border-zinc-900 dark:text-zinc-100">
+              <h3 className="mt-7 border-b border-zinc-100 pb-1.5 text-base font-bold text-[#141413] dark:border-zinc-900 dark:text-zinc-100">
                 {children}
               </h3>
             ),
@@ -159,7 +159,7 @@ python3 qa_gate.py public/projects/<your-slug>/model.glb`}</pre>
               </div>
             ),
             thead: ({ children }) => (
-              <thead className="bg-zinc-100 font-mono text-[10px] uppercase text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
+              <thead className="bg-zinc-100 font-mono text-xs uppercase text-[#57534E] dark:bg-zinc-900 dark:text-zinc-400">
                 {children}
               </thead>
             ),
