@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: SITE_CONFIG.ogImage,
-        width: 1200,
-        height: 800,
-        alt: "Fieldcraft Mojave 8x8 off-grid desert shelter",
+        width: 1560,
+        height: 975,
+        alt: "Ocotillo Court II with the cedar lookout in evening light",
       },
     ],
   },

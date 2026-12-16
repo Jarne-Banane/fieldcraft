@@ -1,3 +1,5 @@
+import { homes, media, url } from "@/components/studies/homes";
+import { HomeStudy } from "@/components/studies/Collection";
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -11,7 +13,7 @@ import {
 import { ProjectWorkspace } from "@/components/workspace/ProjectWorkspace";
 
 export function generateStaticParams() {
-  return listProjectSlugs().map((slug) => ({ slug }));
+  return [...listProjectSlugs(), ...homes.map(h => h.slug)].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -20,6 +22,15 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const home = homes.find(h => h.slug === slug);
+  if (home) {
+    const image = media(home) + home.images[0][0] + ".webp";
+    return {
+      title: home.title, description: home.story,
+      openGraph: { title: home.title + " | Fieldcraft", description: home.story, url: url(home), images: [image] },
+      twitter: { card: "summary_large_image", title: home.title, description: home.story, images: [image] }
+    };
+  }
   const project = loadProject(slug);
   if (!project) return { title: "Project Not Found" };
 
@@ -48,6 +59,8 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const home = homes.find(h => h.slug === slug);
+  if (home) return <HomeStudy home={home} />;
   const project = loadProject(slug);
 
   if (!project) {

@@ -1,5 +1,7 @@
 "use client";
 
+import { FeaturedHomes, HomeCard } from "@/components/studies/Collection";
+import { homes } from "@/components/studies/homes";
 import React, { useMemo, useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -7,7 +9,7 @@ import {
   Activity,
   ArrowRight,
   Box,
-  Calculator,
+
   Check,
   ChevronDown,
   Github,
@@ -69,6 +71,7 @@ export function ProjectGallery({
   const [onlyDarkSky, setOnlyDarkSky] = useState(false);
   const [onlyFieldLogged, setOnlyFieldLogged] = useState(false);
   const [query, setQuery] = useState("");
+  const [showSite, setShowSite] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -83,7 +86,7 @@ export function ProjectGallery({
   }, []);
 
   const availableTypes = useMemo(() => {
-    const set = new Set<string>();
+    const set = new Set<string>(["House"]);
     for (const p of projects) {
       if (p.type) set.add(p.type);
     }
@@ -97,6 +100,12 @@ export function ProjectGallery({
     (onlyFieldLogged ? 1 : 0) +
     (statusFilter !== "All" ? 1 : 0);
 
+  const studies = homes.filter((h) =>
+    (statusFilter === "All" || statusFilter === "AI Concept") &&
+    (typeFilter === "All" || typeFilter === "House") &&
+    !onlyPermitExempt && !onlySoloFeasible && !onlyDarkSky && !onlyFieldLogged &&
+    [h.title, h.slug, h.terms, h.tagline, "house"].join(" ").toLowerCase().includes(query.trim().toLowerCase())
+  );
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return projects.filter((p) => {
@@ -128,89 +137,13 @@ export function ProjectGallery({
   ]);
 
   return (
-    <div className="mx-auto max-w-7xl overflow-x-hidden px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-      {/* Human-First Budget-to-Shelter Hero */}
-      <section className="relative overflow-hidden rounded-xl border border-[#E2DDD2] bg-[#FAF8F4] px-6 py-8 dark:border-zinc-800 dark:bg-[#161614] sm:px-10 sm:py-11">
-        <div className="bg-blueprint-dots pointer-events-none absolute inset-0" />
-        <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#C2410C] dark:text-amber-400">
-              Terlingua-Tested · Open-Source Off-Grid Shelters
-            </p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#141413] dark:text-[#F5F2EB] sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-              Pick a budget. Get a buildable off-grid shelter.
-            </h1>
-            <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-[#57534E] dark:text-zinc-400 sm:text-[15px]">
-              Every design includes an interactive 3D model, IRC/ASCE structural calculations,
-              and a real shopping list priced with all-new materials from West Texas lumber yards —
-              refined against our own cabin build in Brewster County.
-            </p>
-
-            {/* 2 Clear Hero CTAs + Subtle Agent Link */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link
-                href="/budget/"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#C2410C] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#141413] dark:bg-[#EA580C] dark:hover:bg-[#F5F2EB] dark:hover:text-[#141413]"
-              >
-                <Calculator className="h-4 w-4" />
-                <span>Start from my budget</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a
-                href={SITE_CONFIG.githubRepoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#D6CFC2] bg-white px-4 py-2.5 text-xs font-semibold tracking-wide text-[#141413] transition-colors hover:border-[#141413] dark:border-zinc-700 dark:bg-zinc-900 dark:text-[#F5F2EB] dark:hover:border-zinc-400"
-              >
-                <Github className="h-4 w-4" />
-                <span>Fork Repo</span>
-              </a>
-              <Link
-                href="/agents/"
-                className="px-2 py-2 font-mono text-xs text-[#57534E] underline decoration-[#D6CFC2] underline-offset-4 hover:text-[#141413] dark:text-zinc-400 dark:hover:text-zinc-100"
-              >
-                Submit PRs / Agent Protocol &rarr;
-              </Link>
-            </div>
-          </div>
-
-          {/* Plain-English Architectural Metrics */}
-          <div className="grid grid-cols-3 gap-5 border-t border-[#E2DDD2] pt-5 dark:border-zinc-800 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-            <div>
-              <div className="whitespace-nowrap font-mono text-xl font-semibold tracking-tight text-[#141413] dark:text-[#F5F2EB] sm:text-2xl">
-                $2.6k–33k
-              </div>
-              <div className="mt-0.5 font-mono text-xs text-[#78716C] dark:text-zinc-400">
-                Shell Budgets
-              </div>
-            </div>
-            <div>
-              <div className="font-mono text-xl font-semibold tracking-tight text-[#166534] dark:text-emerald-400 sm:text-2xl">
-                {String(projects.length).padStart(2, "0")}
-              </div>
-              <div className="mt-0.5 font-mono text-xs text-[#78716C] dark:text-zinc-400">
-                Full Plans
-              </div>
-            </div>
-            <div>
-              <div className="font-mono text-xl font-semibold tracking-tight text-[#C2410C] dark:text-amber-400 sm:text-2xl">
-                {String(variancePreview.length).padStart(2, "0")}
-              </div>
-              <div className="mt-0.5 font-mono text-xs text-[#78716C] dark:text-zinc-400">
-                Field Patches
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Live Interactive 3D Terlingua Site Showcase */}
-      <HomeTerlinguaShowcase />
+    <div className="mx-auto max-w-7xl overflow-x-hidden px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+      <FeaturedHomes />
 
       {/* Single-Row Compact Filter Bar */}
       <section
         aria-label="Filter catalog"
-        className="mt-8 flex flex-col gap-3 border-b border-[#E2DDD2] pb-4 dark:border-zinc-800 md:flex-row md:items-center md:justify-between"
+        className="mt-4 flex flex-col gap-3 border-b border-[#E2DDD2] pb-4 dark:border-zinc-800 md:flex-row md:items-center md:justify-between"
       >
         {/* Archetype Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
@@ -368,8 +301,8 @@ export function ProjectGallery({
         </div>
       </section>
 
-      {/* 15-Building Architectural Monograph Grid */}
-      {filtered.length === 0 ? (
+      {/* House studies and technical catalog */}
+      {filtered.length + studies.length === 0 ? (
         <div className="mt-10 rounded-xl border border-dashed border-[#D6CFC2] bg-[#FAF8F4] p-12 text-center dark:border-zinc-800 dark:bg-[#161614]">
           <p className="text-sm text-[#57534E] dark:text-zinc-400">
             No buildings match your current filters.
@@ -392,6 +325,7 @@ export function ProjectGallery({
         </div>
       ) : (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {studies.map(home => <HomeCard key={home.slug} home={home} />)}
           {filtered.map((p) => {
             const isPass = p.proofStatus === "PASS";
             const badgeText =
@@ -469,6 +403,13 @@ export function ProjectGallery({
             );
           })}
         </div>
+      )}
+
+      {showSite ? <HomeTerlinguaShowcase /> : (
+        <button className="mt-10 flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg border border-stone-400/50 px-5 py-5 text-left hover:border-orange-700" type="button" onClick={() => setShowSite(true)}>
+          <span className="flex items-center gap-3"><Box size={19}/> Explore the Terlingua site in 3D</span>
+          <ArrowRight size={17}/>
+        </button>
       )}
 
       {/* Human Credibility & Real Terlingua Build Story ("About") */}

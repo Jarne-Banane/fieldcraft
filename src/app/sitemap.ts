@@ -1,3 +1,4 @@
+import { homes } from "@/components/studies/homes";
 import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/config/site";
 import { listProjectSlugs } from "@/lib/projects";
@@ -26,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" || route === "/budget/" ? 1.0 : 0.8,
   }));
 
-  for (const slug of listProjectSlugs()) {
+  for (const slug of [...listProjectSlugs(), ...homes.map(h => h.slug)]) {
     entries.push({
       url: `${base}/projects/${slug}/`,
       changeFrequency: "weekly",

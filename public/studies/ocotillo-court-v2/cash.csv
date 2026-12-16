@@ -1,0 +1,27 @@
+﻿Category,Cost item,Materials & other USD,Help & trade USD,Total USD
+Land,Purchase,73000,0,73000
+Site,"Closing, boundary & title",1000,2500,3500
+Site,"Soils, plans, engineering & fees",0,7000,7000
+Site,"Drive, pad, swales & trenching",2500,3500,6000
+Site,Hauled water plant,6000,1800,7800
+Site,Septic allowance,6000,6000,12000
+House,House slab & earthwork,9500,5000,14500
+House,House framing & truss package,12500,4000,16500
+House,House metal roof & drainage,6400,2600,9000
+House,House windows & exterior doors,9300,1200,10500
+House,"Weather layers, insulation & render",8000,4000,12000
+House,"Interior doors, board & paint",5200,3500,8700
+House,"Electrical, lighting & controls",5800,4500,10300
+House,"Supply, drains & water heater",4600,4500,9100
+House,"Heat pumps, ventilation & exhaust",6100,2900,9000
+House,"Kitchen, laundry & appliances",10000,1000,11000
+House,Two bath finishes & fittings,5700,2000,7700
+House,"Storage, furniture & textiles",3500,0,3500
+House,"Freight, equipment, waste & tax buffer",5500,1500,7000
+Shop,"Shop slab, shell & openings",12000,3500,15500
+Shop,"Shop fit-out, feeder & lighting",2500,1000,3500
+Court,"Court walls, paving, gate & shade",8000,3000,11000
+Tower,"Lookout, canopy, guards & stair",11000,6000,17000
+Grid,Allowance,0,5000,5000
+Reserve,15% of non-land,32565,0,32565
+All,Full scope total,,,322665
