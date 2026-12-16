@@ -4,11 +4,11 @@
 export const SITE_CONFIG = {
   name: "Fieldcraft",
   shortMark: "FC",
-  tagline: "Pick a budget. Get a buildable off-grid shelter.",
+  tagline: "Off-grid shelter designs and plans",
   subtitle:
     "Open-source off-grid shelters with 3D models, IRC/ASCE structural calcs, and West Texas yard shopping lists — tested on our own Terlingua build.",
   url: "https://fieldcraft-shelters.netlify.app",
-  ogImage: "/projects/desert-micro-shelter/photos/desert-envelope-complete.jpg",
+  ogImage: "/concepts/cielo-vista-panorama.webp",
   builderName: "Jarne",
   builderHandle: "@jarneoffgrid",
   builderXUrl: "https://x.com/jarneoffgrid",

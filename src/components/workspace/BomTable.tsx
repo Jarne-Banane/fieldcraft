@@ -128,7 +128,7 @@ export function BomTable({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${meta.slug}-cut-list-${meta.version}.csv`;
+    a.download = `${meta.slug}-materials-${meta.version}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -205,7 +205,7 @@ export function BomTable({
             className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#D6CFC2] bg-white px-3 text-xs font-medium text-[#141413] hover:border-[#141413] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
           >
             <Download className="h-3.5 w-3.5" />
-            <span>Cut List CSV</span>
+            <span>Materials CSV</span>
           </button>
 
           <button
@@ -223,10 +223,10 @@ export function BomTable({
       <div className="no-print flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#57534E] dark:text-zinc-400">
         <span className="inline-flex items-center gap-1.5">
           <Crosshair className="h-3.5 w-3.5 text-[#C2410C] dark:text-amber-400" />
-          Tap any row to highlight that assembly part in the 3D viewer.
+          Select a row to inspect it alongside the model. Only linked parts highlight in 3D.
         </span>
         <span className="font-mono">
-          {filteredItems.length} line items · {totalPieces} pieces · <Link href="/budget/" className="underline hover:text-[#C2410C]">Compare budgets &rarr;</Link>
+          {filteredItems.length} line items · {totalPieces} pieces · <Link href="/budget/" className="underline hover:text-[#C2410C]">Compare budgets</Link>
         </span>
       </div>
 
@@ -285,6 +285,13 @@ export function BomTable({
                         key={item.part_id}
                         id={`bom-row-${item.part_id}`}
                         onClick={() => onSelectBomRow(item)}
+                        tabIndex={0}
+                        onKeyDown={e => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            onSelectBomRow(item);
+                          }
+                        }}
                         className={`cursor-pointer transition-colors ${
                           isSelected
                             ? "bg-amber-50/95 ring-1 ring-inset ring-amber-500/50 dark:bg-amber-950/40"

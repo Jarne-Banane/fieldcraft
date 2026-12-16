@@ -99,11 +99,11 @@ export function getTerlinguaLighting(sunHour: number): TerlinguaLightingState {
     .lerp(new THREE.Color("#93c5fd"), nightMix)
     .getHexString()}`;
 
-  const sunIntensity = THREE.MathUtils.lerp(2.25, 0.58, nightMix) - goldenMix * 0.25;
+  const sunIntensity = THREE.MathUtils.lerp(2.75, 0.58, nightMix) - goldenMix * 0.25;
   const hemiSky = isNight ? "#475569" : goldenMix > 0.45 ? "#ffdcb8" : "#cce3f8";
   const hemiGround = isNight ? "#0f172a" : "#b87a4e";
   const hemiIntensity = THREE.MathUtils.lerp(0.75, 0.34, nightMix);
-  const ambientIntensity = THREE.MathUtils.lerp(0.54, 0.24, nightMix);
+  const ambientIntensity = THREE.MathUtils.lerp(0.32, 0.18, nightMix);
   const campfireStrength = smoothstep(18.0, 19.6, h) + (1 - smoothstep(5.5, 6.8, h));
   const interiorGlow = Math.min(1, campfireStrength);
 
@@ -847,8 +847,9 @@ export function TerlinguaLandscape({
   const campfireRingAngles = useMemo(() => [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (i / 8) * Math.PI * 2), []);
 
   return (
-    <group name="terlingua_desert_landscape">
-      <fog attach="fog" args={[lighting.fogColor, 65, 295]} />
+    <>
+      <fog attach="fog" args={[lighting.fogColor, 24, 165]} />
+      <group name="terlingua_desert_landscape">
 
       {/* West Texas Sky Dome */}
       <mesh geometry={skyGeometry}>
@@ -1076,6 +1077,7 @@ export function TerlinguaLandscape({
           </mesh>
         </group>
       )}
-    </group>
+      </group>
+    </>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useCallback, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ModelFallback } from "../viewer/ModelFallback";
+import { conceptImage, designs } from "@/lib/designs";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
@@ -102,11 +104,28 @@ export function ProjectWorkspace({
   const viewerTopRef = useRef<HTMLDivElement>(null);
 
   const sortedLayers = useMemo(
-    () => [...meta.layers].sort((a, b) => a.order - b.order),
-    [meta.layers]
+    () => [...meta.modelLayers].sort((a, b) => a.order - b.order),
+    [meta.modelLayers]
   );
 
   const [activeTab, setActiveTab] = useState<WorkspaceTab>("model");
+  useEffect(() => {
+    const readHash = () => {
+      const fieldLog = location.hash === "#field-log";
+      const tab = fieldLog ? "log" : location.hash.slice(1);
+      if (tab === "log" || tab === "numbers" || tab === "model") {
+        setActiveTab(tab);
+        requestAnimationFrame(() => document.getElementById(fieldLog ? "field-log" : "workspace-tabs")?.scrollIntoView({behavior: "instant"}));
+      }
+    };
+    readHash();
+    window.addEventListener("hashchange", readHash);
+    return () => window.removeEventListener("hashchange", readHash);
+  }, []);
+  function openTab(tab: WorkspaceTab) {
+    setActiveTab(tab);
+    history.replaceState(history.state, "", "#" + tab);
+  }
   const [pricingTier, setPricingTier] = useState<PricingTier>("mccoys_special_order");
   const [buildStep, setBuildStep] = useState<number>(sortedLayers.length);
   const [visibleLayers, setVisibleLayers] = useState<Record<string, boolean>>(() => {
@@ -169,14 +188,14 @@ export function ProjectWorkspace({
       }`,
       bomItem: item,
     });
-    setActiveTab("model");
+    openTab("model");
     setTimeout(() => {
       viewerTopRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }, 60);
   }, []);
 
   const handleJumpToBom = useCallback((partId: string) => {
-    setActiveTab("numbers");
+    openTab("numbers");
     setTimeout(() => {
       const el = document.getElementById(`bom-row-${partId}`);
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -186,7 +205,7 @@ export function ProjectWorkspace({
   const handleSyncPhaseIn3D = useCallback(
     (layerOrder: number) => {
       handleBuildStepChange(layerOrder);
-      setActiveTab("model");
+      openTab("model");
       setTimeout(() => {
         viewerTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 60);
@@ -201,7 +220,6 @@ export function ProjectWorkspace({
     meta.estimatedCostUsd > 0 ? meta.estimatedCostUsd : computedBomTotalUsd;
   const adjustedShellCost = baseShellCost * priceMult;
   const liveTotalCost = adjustedShellCost + podsAddedCost;
-  const liveShellPerSqFt = meta.footprintSqFt > 0 ? adjustedShellCost / meta.footprintSqFt : 0;
   const combinedHours = Number((meta.buildTimeHours + podsAddedHours).toFixed(1));
 
   const showCieloVistaLedger =
@@ -210,16 +228,16 @@ export function ProjectWorkspace({
   const githubProjectUrl = `${SITE_CONFIG.githubRepoUrl}/tree/main/public/projects/${meta.slug}`;
 
   return (
-    <div className="mx-auto max-w-7xl overflow-x-hidden px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="page-width py-4">
       {/* Compact Top Summary Header */}
       <div className="no-print space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link
-            href="/"
+            href="/#catalog"
             className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-[#57534E] transition-colors hover:text-[#141413] dark:text-zinc-400 dark:hover:text-zinc-100"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Catalog</span>
+            <span>Design catalog</span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
@@ -255,85 +273,28 @@ export function ProjectWorkspace({
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 rounded-xl border border-[#E2DDD2] bg-[#FAF8F4] p-5 dark:border-zinc-800 dark:bg-[#161614] lg:flex-row lg:items-center lg:justify-between lg:p-6">
-          <div className="max-w-2xl">
+        <section className="project-intro">
+          <div>
+            <p className="eyebrow">{meta.type}</p>
+            <h1 className="project-title">{designs[meta.slug]?.[0] ?? meta.title}</h1>
+            <p>{designs[meta.slug]?.[1] ?? meta.tagline}</p>
+            <dl>
+              <div><dt><Ruler/>{meta.dimensions.widthFt} × {meta.dimensions.depthFt} ft</dt><dd>{meta.footprintSqFt} sq ft</dd></div>
+              <div><dt><DollarSign/>{snappedPods.length ? "With pods" : "Shell cost"}</dt><dd>{formatCurrency(liveTotalCost)}</dd></div>
+              <div><dt><Clock/>Build time</dt><dd>{combinedHours} hrs</dd></div>
+            </dl>
             <div className="flex flex-wrap items-center gap-2">
-              <StatusBadge status={meta.status} />
-              <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#C2410C] dark:text-amber-400">
-                {meta.type}
-              </span>
-              {proof && (
-                <ProofStatusBadge
-                  status={proof.overall_status}
-                  passed={proof.summary.passed}
-                  warned={proof.summary.warned}
-                  failed={proof.summary.failed}
-                  total={proof.checks.length}
-                />
-              )}
-              {maxDcr !== null && (
-                <span
-                  title={meta.governingCheckLabel || meta.governingCheckId || "Governing DCR"}
-                  className="rounded-md border border-[#D6CFC2] bg-white px-2 py-0.5 font-mono text-xs text-[#44403C] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
-                >
-                  DCR {maxDcr.toFixed(2)}
-                  {meta.governingCheckId ? ` · ${humanizeCheckId(meta.governingCheckId)}` : ""}
-                </span>
-              )}
-            </div>
-
-            <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-[#141413] dark:text-[#F5F2EB] sm:text-3xl">
-              {meta.title}
-            </h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#57534E] dark:text-zinc-400">
-              {meta.summary || meta.tagline}
-            </p>
-          </div>
-
-          {/* Unified Single Live Price & Key Metrics */}
-          <div className="grid grid-cols-3 gap-2.5 sm:gap-3 lg:shrink-0">
-            <div className="rounded-lg border border-[#E2DDD2] bg-white px-3.5 py-2.5 dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="flex items-center gap-1 font-mono text-xs uppercase text-[#78716C] dark:text-zinc-400">
-                <Ruler className="h-3.5 w-3.5" />
-                <span>Size</span>
-              </div>
-              <div className="mt-0.5 font-mono text-base font-bold text-[#141413] dark:text-zinc-50">
-                {meta.footprintSqFt} sf
-              </div>
-              <div className="truncate font-mono text-xs text-[#57534E] dark:text-zinc-400">
-                {meta.dimensions.widthFt}&apos;&times;{meta.dimensions.depthFt}&apos;
-              </div>
-            </div>
-
-            <div className="rounded-lg border border-[#E2DDD2] bg-white px-3.5 py-2.5 dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="flex items-center gap-1 font-mono text-xs uppercase text-[#78716C] dark:text-zinc-400">
-                <DollarSign className="h-3.5 w-3.5" />
-                <span>{snappedPods.length > 0 ? "Live Total" : "Shell BOM"}</span>
-              </div>
-              <div className="mt-0.5 font-mono text-base font-bold text-[#C2410C] dark:text-amber-400">
-                {formatCurrency(liveTotalCost)}
-              </div>
-              <div className="font-mono text-xs text-[#57534E] dark:text-zinc-400">
-                {snappedPods.length > 0
-                  ? `${formatCurrency(adjustedShellCost)} + ${snappedPods.length} pod${snappedPods.length > 1 ? "s" : ""}`
-                  : `$${liveShellPerSqFt.toFixed(0)}/sf`}
-              </div>
-            </div>
-
-            <div className="rounded-lg border border-[#E2DDD2] bg-white px-3.5 py-2.5 dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="flex items-center gap-1 font-mono text-xs uppercase text-[#78716C] dark:text-zinc-400">
-                <Clock className="h-3.5 w-3.5" />
-                <span>Build</span>
-              </div>
-              <div className="mt-0.5 font-mono text-base font-bold text-[#141413] dark:text-zinc-50">
-                {combinedHours}h
-              </div>
-              <div className="font-mono text-xs text-[#57534E] dark:text-zinc-400">
-                {bom.length} items
-              </div>
+              <StatusBadge status={meta.status}/>
+              {proof && <ProofStatusBadge status={proof.overall_status} passed={proof.summary.passed}
+                warned={proof.summary.warned} failed={proof.summary.failed} total={proof.checks.length}/>}
+              {maxDcr !== null && <span className="text-xs" title={meta.governingCheckLabel ?? humanizeCheckId(meta.governingCheckId)}>DCR {maxDcr.toFixed(2)}</span>}
             </div>
           </div>
-        </div>
+          <figure>
+            <img src={conceptImage(meta.slug)} alt={meta.title + " concept rendering"}/>
+            <figcaption>Concept render · Finishes and furnishings may vary</figcaption>
+          </figure>
+        </section>
 
         {/* Single Unified Breakdown Banner when Pods or Non-Default Pricing Tier are Active */}
         {(snappedPods.length > 0 || pricingTier !== "mccoys_special_order") && (
@@ -355,17 +316,21 @@ export function ProjectWorkspace({
           </div>
         )}
 
+        <details className="text-sm"><summary className="cursor-pointer mb-2">Site and build details</summary>
+        <p className="mb-3">{meta.summary || meta.tagline}</p>
         <SoloBuilderBadges
           realism={meta.realism}
           ircPermitExempt={meta.ircPermitExempt}
           darkSkyCompliant={meta.darkSkyCompliant}
           windMph={meta.siteBaseline.wind_v_ult_mph}
         />
+        </details>
       </div>
 
       {/* Primary 3-Tab Storytelling Structure (Zero 7,000px Wall) */}
       <div className="mt-6">
         <div
+          id="workspace-tabs"
           role="tablist"
           aria-label="Shelter workspace views"
           className="no-print flex gap-2 overflow-x-auto border-b border-[#E2DDD2] pb-3 dark:border-zinc-800"
@@ -374,22 +339,22 @@ export function ProjectWorkspace({
             [
               {
                 id: "model",
-                label: "3D Model & Pods",
-                badge: `${snappedPods.length > 0 ? `+${snappedPods.length} pods` : `${meta.layers.length} layers`}`,
+                label: "3D model",
+                badge: `${snappedPods.length > 0 ? `+${snappedPods.length} pods` : `${meta.modelLayers.length} layers`}`,
                 icon: Box,
               },
               {
                 id: "numbers",
-                label: "Numbers & Buy List",
+                label: "Materials & costs",
                 badge: `${formatCurrency(liveTotalCost)} · ${bom.length} items`,
                 icon: ShieldCheck,
               },
               {
                 id: "log",
-                label: "Build Guide & Field Log",
+                label: "Build guide",
                 badge: showCieloVistaLedger
                   ? `${cieloVistaCsvRows.filter((r) => r.ai_predicted_spec).length} field runs`
-                  : "Steps & Details",
+                  : "Field log",
                 icon: BookOpen,
               },
             ] as const
@@ -401,7 +366,7 @@ export function ProjectWorkspace({
                 role="tab"
                 aria-selected={active}
                 type="button"
-                onClick={() => setActiveTab(id)}
+                onClick={() => { openTab(id); document.getElementById("workspace-tabs")?.scrollIntoView(); }}
                 className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition-all ${
                   active
                     ? "bg-[#141413] text-[#FAF8F4] dark:bg-[#F5F2EB] dark:text-[#141413]"
@@ -411,7 +376,7 @@ export function ProjectWorkspace({
                 <Icon className="h-4 w-4" />
                 <span>{label}</span>
                 <span
-                  className={`hidden rounded px-1.5 py-0.5 font-mono text-xs sm:inline ${
+                  className={`hidden rounded px-1.5 py-0.5 font-mono text-xs lg:inline ${
                     active
                       ? "bg-white/15 text-[#FAF8F4] dark:bg-black/10 dark:text-[#141413]"
                       : "bg-[#EAE5DA] text-[#57534E] dark:bg-zinc-800 dark:text-zinc-400"
@@ -428,7 +393,8 @@ export function ProjectWorkspace({
           {/* TAB 1: 3D MODEL, SNAP-ON PODS & ZIP/SITE SCREENING */}
           {activeTab === "model" && (
             <div className="space-y-6">
-              <div ref={viewerTopRef} className="no-print">
+              <div ref={viewerTopRef} className="no-print scroll-mt-20">
+                <ModelFallback slug={meta.slug}>
                 <ProjectViewer3D
                   meta={meta}
                   bom={bom}
@@ -447,6 +413,7 @@ export function ProjectWorkspace({
                   onJumpToBom={handleJumpToBom}
                   isDark={isDark}
                 />
+                </ModelFallback>
               </div>
 
               {compatiblePods.length > 0 && (
@@ -552,34 +519,20 @@ export function ProjectWorkspace({
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2DDD2] bg-[#FAF8F4] p-4 text-xs dark:border-zinc-800 dark:bg-[#161614]">
                   <div>
                     <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#57534E] dark:text-zinc-400">
-                      Shop Drawings &amp; Cut Exports
+                      Project downloads
                     </div>
                     <p className="mt-1 text-xs text-[#57534E] dark:text-zinc-400">
-                      Download machine-readable CAD geometry, DXF plans, and nesting CSVs.
+                      Original project files for {meta.version}.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2 font-mono text-xs">
-                    {cutListUrl && (
-                      <a
-                        href={cutListUrl}
-                        download
-                        className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#D6CFC2] bg-white px-3 py-1.5 text-[#141413] hover:border-[#141413] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
-                      >
+                    {[dxfUrl, glbUrl, cutListUrl, shopDrawingUrl].map(url => url && (
+                      <a key={url} href={url} download
+                        className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#D6CFC2] bg-white px-3 py-1.5 text-[#141413] hover:border-[#141413] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
                         <Download className="h-3.5 w-3.5" />
-                        cut_list.csv
+                        {url.split("/").pop()?.split("?")[0]}
                       </a>
-                    )}
-                    {shopDrawingUrl && (
-                      <a
-                        href={shopDrawingUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#D6CFC2] bg-white px-3 py-1.5 text-[#141413] hover:border-[#141413] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
-                      >
-                        <Download className="h-3.5 w-3.5" />
-                        shop_drawing.svg
-                      </a>
-                    )}
+                    ))}
                   </div>
                 </div>
               </div>
@@ -637,12 +590,15 @@ export function ProjectWorkspace({
           {/* TAB 3: BUILD GUIDE, CONNECTION DETAILS & AI-VS-REALITY FIELD LOG */}
           {activeTab === "log" && (
             <div className="space-y-8">
-              <VarianceLedgerCard
-                ledger={varianceLedger}
-                cieloVistaRows={showCieloVistaLedger ? cieloVistaCsvRows : []}
-                projectSlug={meta.slug}
-              />
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <a className="underline underline-offset-4" href="#field-log">Jump to field log</a>
+                {meta.slug === "terlingua-12x16-basecamp" && (
+                  <p className="text-sm">This guide covers v2.0. See Materials &amp; costs for the current {meta.version} estimate.</p>
+                )}
+              </div>
+              <BuildGuideView slug={meta.slug} markdown={buildGuideMd} />
 
+              <section id="field-log" className="scroll-mt-24 space-y-6">
               {meta.buildLog.length > 0 && (
                 <BuildLogView
                   entries={meta.buildLog}
@@ -651,7 +607,13 @@ export function ProjectWorkspace({
                 />
               )}
 
-              <BuildGuideView slug={meta.slug} markdown={buildGuideMd} />
+              <VarianceLedgerCard
+                ledger={varianceLedger}
+                cieloVistaRows={showCieloVistaLedger ? cieloVistaCsvRows : []}
+                projectSlug={meta.slug}
+              />
+
+              </section>
 
               {details.length > 0 && (
                 <div className="space-y-3">

@@ -139,8 +139,11 @@ export function parseBomCsv(raw: string): BomItem[] {
     const totalCost = parsedTotal > 0 ? parsedTotal : Number((qty * unitCost).toFixed(2));
     const category = get(idxCategory) || get(idxLayer) || "General";
     const layer = normalizeLayer(get(idxLayer), category);
-    const partId = rawPartId || (sku ? sku : `${layer.slice(0, 3).toUpperCase()}-${String(r).padStart(2, "0")}`);
+    const baseId = rawPartId || (sku ? sku : `${layer.slice(0, 3).toUpperCase()}-${String(r).padStart(2, "0")}`);
 
+    // A stock item can appear in multiple assemblies. Keep its SKU intact
+    // and use a distinct row anchor for every purchase line.
+    const partId = items.some(i => i.part_id === baseId) ? `${baseId}-${r}` : baseId;
     items.push({
       part_id: partId,
       layer,

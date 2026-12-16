@@ -1,3 +1,4 @@
+import { modelLayer } from "./modelUtils";
 import fs from "fs";
 import path from "path";
 import { parseBomCsv } from "@/lib/csv";
@@ -260,6 +261,27 @@ function buildLayersList(rawLayers: unknown, bomLayers: LayerId[]): ProjectLayer
     .map((layer, idx) => ({ ...layer, order: idx + 1 }));
 }
 
+// Read only the JSON chunk. Keep purchase-only layers in the BOM, out of the
+// construction sequence, and expose mesh groups even if they have no SKU.
+function modelLayers(file: string, slug: string) {
+  const glb = fs.readFileSync(file);
+  const json = glb.toString("utf8", 20, 20 + glb.readUInt32LE(12));
+  const doc: {
+    nodes: { name?: string; mesh?: number; extras?: {layer?: string} }[];
+    meshes: { primitives: {material?: number}[] }[];
+    materials?: {name?: string}[];
+  } = JSON.parse(json);
+  const ids = new Set<LayerId>();
+  for (const node of doc.nodes) {
+    if (node.mesh === undefined) continue;
+    for (const part of doc.meshes[node.mesh].primitives) {
+      const mat = part.material === undefined ? "" : doc.materials?.[part.material]?.name || "";
+      ids.add(modelLayer(slug, node.name || "", mat, node.extras?.layer));
+    }
+  }
+  return buildLayersList([...ids], []);
+}
+
 function getMojavePrototypePhotos(slug: string): { thumbnail?: string; buildLog: BuildLogEntry[] } {
   if (slug !== "desert-micro-shelter") return { buildLog: [] };
   const photoDir = path.join(PROJECTS_ROOT, slug, "photos");
@@ -402,7 +424,9 @@ export function loadProject(slug: string): LoadedProject | null {
     : null;
   const cutListUrl = fs.existsSync(path.join(projectDir, "cut_list.csv"))
     ? `/projects/${safeSlug}/cut_list.csv`
-    : null;
+    : fs.existsSync(path.join(projectDir, "cut_list_nesting.json"))
+      ? `/projects/${safeSlug}/cut_list_nesting.json`
+      : null;
 
   const computedBomTotalUsd = Number(
     bom.reduce((sum, item) => sum + item.total_cost_usd, 0).toFixed(2)
@@ -558,6 +582,7 @@ export function loadProject(slug: string): LoadedProject | null {
     detailsReferenced: Array.isArray(raw.details_referenced) ? raw.details_referenced : [],
     costSummary: raw.cost_summary || raw.cost_summary_usd || null,
     layers,
+    modelLayers: hasGlb ? modelLayers(glbPath, safeSlug) : layers,
     buildLog: Array.isArray(raw.buildLog) && raw.buildLog.length > 0 ? raw.buildLog : mojaveExtra.buildLog,
   };
 

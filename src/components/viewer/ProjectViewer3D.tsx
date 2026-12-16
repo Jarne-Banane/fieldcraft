@@ -1,6 +1,9 @@
 "use client";
 
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { hasStaging } from "@/lib/layouts";
+import { ConceptInteriors } from "./ConceptInteriors";
+import { frontDirection } from "@/lib/modelUtils";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Environment, Grid, Lightformer, OrbitControls } from "@react-three/drei";
@@ -77,6 +80,7 @@ interface ProjectViewer3DProps {
  * Dynamic auto-framing CameraRig adapting seamlessly to any model scale (meters or feet, 8ft to 44ft).
  */
 function CameraRig({
+  slug, dollhouse,
   preset,
   presetTrigger,
   viewMode,
@@ -84,6 +88,8 @@ function CameraRig({
   bounds,
   controlsRef,
 }: {
+  slug: string;
+  dollhouse: boolean;
   preset: CameraPreset;
   presetTrigger: number;
   viewMode: ViewMode;
@@ -91,7 +97,7 @@ function CameraRig({
   bounds: ModelBoundsInfo;
   controlsRef: React.RefObject<OrbitControlsImpl | null>;
 }) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const isAnimating = useRef(true);
   const goalPos = useRef(new THREE.Vector3(12, 8, 12));
   const goalTarget = useRef(new THREE.Vector3(0, 2.5, 0));
@@ -99,7 +105,8 @@ function CameraRig({
   useEffect(() => {
     const r = Math.max(3.2, bounds.radius);
     const h = Math.max(2.0, bounds.height);
-    const d = r * 2.15;
+    const d = r * 2.35 * Math.max(1, size.height / size.width);
+    const front = frontDirection(slug);
     const isExploded = viewMode === "exploded" || explodeFactor > 0.25;
     const explodeLift = isExploded && preset !== "interior" ? h * 0.28 : 0;
     const explodePull = isExploded && preset !== "interior" ? 1.24 : 1.0;
@@ -109,7 +116,7 @@ function CameraRig({
 
     switch (preset) {
       case "front":
-        pos = [0, h * 0.55 + explodeLift, d * 1.15 * explodePull];
+        pos = [0, h * 0.55 + explodeLift, front * d * 1.15 * explodePull];
         break;
       case "side":
         pos = [d * 1.15 * explodePull, h * 0.55 + explodeLift, 0.05];
@@ -125,9 +132,9 @@ function CameraRig({
       case "isometric":
       default:
         pos = [
-          d * 0.78 * explodePull,
-          Math.max(h * 0.62, d * 0.32) * explodePull + explodeLift,
-          d * 0.84 * explodePull,
+          d * (dollhouse ? .42 : .78) * explodePull,
+          (dollhouse ? d * 1.13 : h * .44 + d * .31) * explodePull + explodeLift,
+          front * d * (dollhouse ? .56 : .84) * explodePull,
         ];
         break;
     }
@@ -135,7 +142,7 @@ function CameraRig({
     goalPos.current.set(pos[0], pos[1], pos[2]);
     goalTarget.current.set(target[0], target[1], target[2]);
     isAnimating.current = true;
-  }, [preset, presetTrigger, viewMode, explodeFactor, bounds]);
+  }, [preset, presetTrigger, viewMode, explodeFactor, bounds, size, slug, dollhouse]);
 
   useEffect(() => {
     const controls = controlsRef.current;
@@ -149,8 +156,9 @@ function CameraRig({
     };
   }, [controlsRef]);
 
-  useFrame((_, delta) => {
+  useFrame(({invalidate}, delta) => {
     if (!isAnimating.current || !controlsRef.current) return;
+    invalidate();
     const speed = Math.min(1, delta * 5.8);
     camera.position.lerp(goalPos.current, speed);
     controlsRef.current.target.lerp(goalTarget.current, speed);
@@ -188,6 +196,7 @@ export function ProjectViewer3D({
   const [viewMode, setViewMode] = useState<ViewMode>("solid");
   const [explodeFactor, setExplodeFactor] = useState<number>(0);
   const [wireframe, setWireframe] = useState(false);
+  const [staged, setStaged] = useState(true);
   const [dollhouse, setDollhouse] = useState(false);
   const [sunHour, setSunHour] = useState<number>(16.8); // Default West Texas Golden Hour
   const [showLandscape, setShowLandscape] = useState(true);
@@ -210,8 +219,8 @@ export function ProjectViewer3D({
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
 
   const sortedLayers: ProjectLayer[] = useMemo(
-    () => [...meta.layers].sort((a, b) => a.order - b.order),
-    [meta.layers]
+    () => [...meta.modelLayers].sort((a, b) => a.order - b.order),
+    [meta.modelLayers]
   );
 
   const bomCountsByLayer = useMemo(() => {
@@ -242,6 +251,7 @@ export function ProjectViewer3D({
   const handleSetViewMode = (mode: ViewMode) => {
     setViewMode(mode);
     if (mode === "exploded") {
+      setDollhouse(false);
       setExplodeFactor((prev) => (prev < 0.5 ? 1.0 : prev));
     } else {
       setExplodeFactor(0);
@@ -250,6 +260,7 @@ export function ProjectViewer3D({
 
   const handleSelectCamera = (preset: CameraPreset) => {
     setCameraPreset(preset);
+    if (preset === "interior") setDollhouse(false);
     setPresetTrigger((n) => n + 1);
     if (preset === "interior" && viewMode === "exploded") {
       setViewMode("solid");
@@ -315,6 +326,7 @@ export function ProjectViewer3D({
     setExplodeFactor(0);
     setWireframe(false);
     setDollhouse(false);
+    setStaged(true);
     setSunHour(16.8);
     setShowLandscape(true);
     setShowScaleFigure(true);
@@ -390,10 +402,10 @@ export function ProjectViewer3D({
           </div>
 
           {/* Anti-Slop Interactive Toggles: Wireframe, Dollhouse Cutaway, Day/Night */}
-          <div className="flex items-center gap-1">
+          <div className="flex flex-wrap items-center gap-1">
             <button
               type="button"
-              onClick={() => setWireframe((v) => !v)}
+              onClick={() => setWireframe((v) => !v)} aria-pressed={wireframe}
               title="Toggle structural wireframe"
               className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
                 wireframe
@@ -407,7 +419,12 @@ export function ProjectViewer3D({
 
             <button
               type="button"
-              onClick={() => setDollhouse((v) => !v)}
+              onClick={() => {
+                setDollhouse(v => !v);
+                handleSelectCamera("isometric");
+                handleSetViewMode("solid");
+              }}
+              aria-pressed={dollhouse}
               title="Toggle Dollhouse roof cutaway"
               className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
                 dollhouse
@@ -416,7 +433,7 @@ export function ProjectViewer3D({
               }`}
             >
               <Home className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Dollhouse</span>
+              <span>Cutaway</span>
             </button>
 
             <button
@@ -562,8 +579,13 @@ export function ProjectViewer3D({
         </div>
       </div>
 
+      {hasStaging(meta.slug) && <label className="flex items-center gap-2 px-4 py-2 text-sm border-b border-stone-500/20">
+        <input type="checkbox" checked={staged} onChange={() => setStaged(!staged)}/>
+        Concept furniture (solid view, all layers). Excluded from costs and downloads.
+      </label>}
+
       {/* Main Viewer Split: 3D Canvas + Layer Sidebar */}
-      <div className={`relative flex flex-col lg:flex-row ${isFullscreen ? "flex-1 min-h-0 overflow-hidden" : ""}`}>
+      <div className={`relative flex flex-col lg:flex-row ${isFullscreen ? "flex-1 min-h-0 overflow-auto" : ""}`}>
         {/* 3D Viewport */}
         <div
           className={`relative min-w-0 w-full touch-none ${
@@ -574,7 +596,9 @@ export function ProjectViewer3D({
         >
           <Canvas
             shadows
-            dpr={[1, 2]}
+            frameloop={autoRotate ? "always" : "demand"}
+            dpr={[1, 1.5]}
+            gl={{ localClippingEnabled: true }}
             camera={{ position: [14, 10, 15], fov: 40, near: 0.05, far: 800 }}
             onPointerMissed={() => onSelectPart(null)}
           >
@@ -594,14 +618,14 @@ export function ProjectViewer3D({
               intensity={showLandscape ? lighting.sunIntensity : nightMode ? 0.58 : 1.75}
               color={showLandscape ? lighting.sunColor : nightMode ? "#93c5fd" : "#fff5e4"}
               castShadow
-              shadow-mapSize-width={2048}
-              shadow-mapSize-height={2048}
+              shadow-mapSize-width={1024}
+              shadow-mapSize-height={1024}
               shadow-camera-near={0.5}
               shadow-camera-far={130}
-              shadow-camera-left={-38}
-              shadow-camera-right={38}
-              shadow-camera-top={38}
-              shadow-camera-bottom={-38}
+              shadow-camera-left={-18}
+              shadow-camera-right={18}
+              shadow-camera-top={18}
+              shadow-camera-bottom={-18}
               shadow-bias={-0.0003}
             />
             {lighting.interiorGlow > 0.15 && (
@@ -701,6 +725,8 @@ export function ProjectViewer3D({
                 />
               )}
 
+              {hasStaging(meta.slug) && staged && !wireframe && viewMode === "solid" &&
+                visibleCount === sortedLayers.length && <ConceptInteriors slug={meta.slug}/>}
               {snappedPods.length > 0 && (
                 <SnappedPodsGroup
                   pods={snappedPods}
@@ -725,6 +751,8 @@ export function ProjectViewer3D({
               target={[0, bounds.height * 0.44, 0]}
             />
             <CameraRig
+              slug={meta.slug}
+              dollhouse={dollhouse}
               preset={cameraPreset}
               presetTrigger={presetTrigger}
               viewMode={viewMode}
@@ -735,7 +763,7 @@ export function ProjectViewer3D({
           </Canvas>
 
           {/* Anti-Slop QA & Model Telemetry HUD (Top Left) */}
-          <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
+          <div className="pointer-events-none absolute left-3 top-3 hidden sm:flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center gap-1 rounded-md border border-zinc-300/80 bg-white/85 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-700 backdrop-blur dark:border-zinc-700/80 dark:bg-zinc-900/85 dark:text-zinc-200">
               <ShieldCheck className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
               {hasGlb ? `glTF 2.0 (${Math.round(glbBytes / 1024)} KB · ${bounds.meshCount} meshes)` : "Parametric 3D"}
@@ -865,7 +893,7 @@ export function ProjectViewer3D({
                       className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300"
                     >
                       <TableProperties className="h-3.5 w-3.5" />
-                      <span>Highlight row in BOM & Cut List</span>
+                      <span>Show in materials list</span>
                     </button>
                   )}
                 </div>

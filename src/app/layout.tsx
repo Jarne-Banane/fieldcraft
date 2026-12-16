@@ -1,3 +1,5 @@
+import "@fontsource-variable/dm-sans/standard.css";
+import "@fontsource-variable/newsreader/standard.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
@@ -21,9 +23,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: SITE_CONFIG.ogImage,
-        width: 1200,
-        height: 800,
-        alt: "Fieldcraft Mojave 8x8 off-grid desert shelter",
+        width: 2098,
+        height: 749,
+        alt: "Concept rendering of the Cielo Vista cabin",
       },
     ],
   },

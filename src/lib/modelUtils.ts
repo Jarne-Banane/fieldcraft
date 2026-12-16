@@ -260,7 +260,7 @@ export function findMatchingBomItem(
   const layerItems = bom.filter(
     (b) => b.layer.toLowerCase() === layerId.toLowerCase()
   );
-  if (layerItems.length === 0) return bom[0] || null;
+  if (layerItems.length === 0) return null;
 
   const tokens = meshName
     .toLowerCase()
@@ -282,7 +282,7 @@ export function findMatchingBomItem(
     }
   }
 
-  return bestItem || layerItems[0];
+  return bestItem;
 }
 
 export function formatCurrency(amount: number): string {
@@ -317,3 +317,22 @@ export const CAMERA_PRESET_LABELS: Record<CameraPreset, string> = {
   top: "Top",
   interior: "Interior",
 };
+
+// Some exports group the whole building in one node. These materials identify
+// different assemblies depending on which project exported the mesh.
+export function modelLayer(slug: string, node: string, material: string, explicit?: string): LayerId {
+  if (explicit) return explicit.toLowerCase();
+  if (material === "pbr_galv") return slug === "chihuahuan-12x24-outpost" ? "roofing" : "siding";
+  if (material === "pbr_charcoal") return slug === "bigbend-24x32-hacienda" ? "roofing" : "siding";
+  if (material === "steel_black" && slug !== "rimshot-cantilever-observatory") return "glazing";
+  if (material === "floor_concrete") return "sheathing";
+  if (material === "linen_warm" || material === "brass_accent") return "furnishings";
+  if (material === "timber_ceiling" || material === "timber_deck") return "roofing";
+  if (node.toLowerCase().includes("floor_and_roof")) return "sheathing";
+  if (/^(hardware_locks|oculus_curb|roof_sheathing)/i.test(node)) return "roofing";
+  return inferLayerFromObject(node, undefined, material) ?? "framing";
+}
+
+export function frontDirection(slug: string) {
+  return ["terlingua-12x16-basecamp","terlingua-courtyard-tower","rimshot-cantilever-observatory"].includes(slug) ? 1 : -1;
+}

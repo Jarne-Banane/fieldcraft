@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef } from "react";
+import { applyFinish } from "./finishes";
 import * as THREE from "three";
-import { ThreeEvent, useFrame } from "@react-three/fiber";
+import { ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import type { BomItem, LayerId, ProjectLayer } from "@/types/project";
 import {
   extractPartIdFromMeshName,
   getExplodeOffset,
-  inferLayerFromObject,
+  modelLayer,
   ViewMode,
   XRAY_TRANSLUCENT_LAYERS,
 } from "@/lib/modelUtils";
@@ -76,6 +77,7 @@ export function GlbProjectModel({
   onBoundsComputed,
 }: GlbProjectModelProps) {
   const { scene } = useGLTF(url);
+  const invalidate = useThree(state => state.invalidate);
 
   // Clone scene once per URL and normalize its grounding offset so XZ is centered and min.y = 0
   const { rootGroup, meshEntries, bounds } = useMemo(() => {
@@ -101,41 +103,14 @@ export function GlbProjectModel({
 
       const meshBox = new THREE.Box3().setFromObject(obj);
 
-      // Determine layer from userData.layer, node/parent names, or material name
-      let detectedLayer: LayerId | null = null;
-      let isRoofAssembly = false;
-      let cursor: THREE.Object3D | null = obj;
-
       const matName = Array.isArray(obj.material)
-        ? obj.material.map((m) => m?.name || "").join(" ")
-        : obj.material?.name || "";
-
-      while (cursor) {
-        const cname = (cursor.name || "").toLowerCase();
-        if (cname === "roof_assembly" || cname.includes("roof")) {
-          isRoofAssembly = true;
-        }
-        if (!detectedLayer) {
-          detectedLayer = inferLayerFromObject(
-            cursor.name,
-            typeof cursor.userData?.layer === "string" ? cursor.userData.layer : undefined,
-            cursor === obj ? matName : undefined,
-            layers
-          );
-        }
-        cursor = cursor.parent;
-      }
-
-      const layerId: LayerId = detectedLayer || layers[0]?.id || "framing";
+        ? obj.material.map((m) => m.name).join(" ")
+        : obj.material.name;
+      const layerId = modelLayer(url.split("/")[2], obj.name, matName, obj.userData.layer);
       const matLower = matName.toLowerCase();
-      if (
-        layerId === "roofing" ||
-        matLower.includes("ceiling") ||
-        (layerId === "interior" && meshBox.min.y > size.y * 0.64) ||
-        (layerId === "sheathing" && meshBox.max.y > size.y * 0.78)
-      ) {
-        isRoofAssembly = true;
-      }
+      const isRoofAssembly = layerId === "roofing" || layerId === "solar" ||
+        /roof|rafter|oculus|upper_cap/i.test(obj.name) && !/floor_and_roof/i.test(obj.name) ||
+        matLower.includes("ceiling") || meshBox.min.y > size.y * 0.77;
 
       const explicitId =
         (typeof obj.userData?.bom_line_id === "string" && obj.userData.bom_line_id) ||
@@ -147,6 +122,9 @@ export function GlbProjectModel({
       const clonedMat = Array.isArray(obj.material)
         ? obj.material.map((m) => m.clone())
         : obj.material.clone();
+      for (const mat of [clonedMat].flat()) {
+        if (mat instanceof THREE.MeshStandardMaterial) applyFinish(mat);
+      }
       obj.material = clonedMat;
       obj.castShadow = true;
       obj.receiveShadow = true;
@@ -194,7 +172,13 @@ export function GlbProjectModel({
     };
 
     return { rootGroup: cloned, meshEntries: entries, bounds: computedBounds };
-  }, [scene, layers, bom]);
+  }, [scene, url, bom]);
+
+  useEffect(() => () => {
+    for (const {mesh, baseMaterial} of meshEntries) {
+      for (const m of [mesh.material, baseMaterial].flat()) m.dispose();
+    }
+  }, [meshEntries]);
 
   const entriesRef = useRef<MeshMeta[]>(meshEntries);
   entriesRef.current = meshEntries;
@@ -205,6 +189,10 @@ export function GlbProjectModel({
 
   // Update visibility, Dollhouse cutaway, Wireframe, Night Glow, X-Ray, and selection highlights
   useEffect(() => {
+    invalidate();
+    const cut = dollhouse
+      ? [new THREE.Plane(new THREE.Vector3(0, -1, 0), bounds.height * 0.71)]
+      : null;
     for (const entry of entriesRef.current) {
       const { mesh, layerId, partId, isRoofAssembly, isInteriorGlow } = entry;
       const layerVisible = visibleLayers[layerId] !== false;
@@ -233,9 +221,12 @@ export function GlbProjectModel({
             mat.emissiveIntensity = base.emissiveIntensity;
             mat.opacity = base.opacity;
             mat.transparent = base.transparent;
+            mat.depthWrite = base.depthWrite;
           }
 
           mat.wireframe = wireframe;
+          mat.clippingPlanes = cut;
+          mat.clipShadows = dollhouse;
 
           if (isInteriorGlow) {
             mat.emissive.set("#ffb347");
@@ -272,6 +263,8 @@ export function GlbProjectModel({
       });
     }
   }, [
+    invalidate,
+    bounds,
     visibleLayers,
     viewMode,
     wireframe,
@@ -282,11 +275,13 @@ export function GlbProjectModel({
     hoveredMeshName,
   ]);
 
+  const layerOrderMap = useMemo(() => new Map(layers.map(l => [l.id, l.order])), [layers]);
+
   // Smooth exploded animation driven by explodeFactor (0..1.5)
-  useFrame((_, delta) => {
+  useFrame(({invalidate}, delta) => {
+    let moving = false;
     const speed = Math.min(1, delta * 7.5);
-    const layerOrderMap = new Map(layers.map((l) => [l.id, l.order]));
-    const activeExplode = viewMode === "exploded" ? Math.max(0.6, explodeFactor) : explodeFactor;
+    const activeExplode = explodeFactor;
     const scaleUnit = Math.max(0.8, bounds.height * 0.28);
 
     for (const entry of entriesRef.current) {
@@ -299,6 +294,7 @@ export function GlbProjectModel({
             )
           : [0, 0, 0];
 
+      if (Math.abs(entry.mesh.position.y - entry.basePosition.y - oy) > .0001) moving = true;
       entry.mesh.position.x = THREE.MathUtils.lerp(
         entry.mesh.position.x,
         entry.basePosition.x + ox,
@@ -315,6 +311,7 @@ export function GlbProjectModel({
         speed
       );
     }
+    if (moving) invalidate();
   });
 
   const handleClick = (e: ThreeEvent<MouseEvent>) => {
@@ -333,7 +330,7 @@ export function GlbProjectModel({
       partId,
       layerId,
       label: (obj.name || "Building Component").replace(/_/g, " "),
-      dimensionsText: `${size.x.toFixed(2)} × ${size.y.toFixed(2)} × ${size.z.toFixed(2)} m/u`,
+      dimensionsText: `${size.x.toFixed(2)} × ${size.y.toFixed(2)} × ${size.z.toFixed(2)} m`,
     });
   };
 

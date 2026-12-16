@@ -233,6 +233,7 @@ export interface ProjectMetadata {
   detailsReferenced: string[];
   costSummary?: Record<string, number> | null;
   layers: ProjectLayer[];
+  modelLayers: ProjectLayer[];
   buildLog: BuildLogEntry[];
 }
 
