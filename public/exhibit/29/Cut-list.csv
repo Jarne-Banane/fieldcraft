@@ -1,0 +1,141 @@
+Part_ID,Phase,System,Subsystem,Material_Size,Actual_Section_in,Cut_Length_in,Cut_Length_ft_in,Board_Feet,Fabrication_Note
+P-001,1,"4"" Mast & Charred Column","4"" Sch 40 Steel Mast (48"" in 24"" Pier, ~140 lb)",Steel-4in,"4.5"" x 4.5""",139.0,"11' 7.0""",0.00,"4"" Sch 40 pipe (11' 7"" cut, set bare & plumb in concrete)"
+P-002,1,"4"" Mast & Charred Column","1/2"" Internal PVC Lighting Conduit (2700K LED Chase)",PVC-1/2,"0.84"" x 0.84""",114.0,"9' 6.0""",0.00,"1/2"" Sch 40 PVC inside 4"" mast (feeds chin/chevron/bench LEDs)"
+P-003,1,"4"" Mast & Charred Column","1/2"" PVC Conduit Sub-Grade Sweep-Out",PVC-1/2,"0.84"" x 0.84""",17.9,"1' 5.9""",0.00,"1/2"" PVC 90 deg sweep exiting below grade before pour"
+P-004,1,"4"" Mast & Charred Column","1/4"" Galv. Hardware Cloth Critter Screen",Wire-Mesh,"0.1"" x 30.0""",2.2,"0' 2.2""",0.00,"1/4"" hardware cloth stapled across 2"" drip gap"
+P-005,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R1 Bottom Nailer (2"" Drip Gap), 0 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-006,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R1 Bottom Nailer (2"" Drip Gap), 90 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-007,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R1 Bottom Nailer (2"" Drip Gap), 180 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-008,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R1 Bottom Nailer (2"" Drip Gap), 270 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-009,1,"4"" Mast & Charred Column","Internal Ring R1 Bottom Nailer (2"" Drip Gap) X-Tie",2x4,"1.5"" x 3.5""",31.5,"2' 7.5""",1.75,Square (bolted to welded pipe tabs)
+P-010,1,"4"" Mast & Charred Column","Internal Ring R1 Bottom Nailer (2"" Drip Gap) X-Tie",2x4,"1.5"" x 3.5""",31.5,"2' 7.5""",1.75,Square (bolted to welded pipe tabs)
+P-011,1,"4"" Mast & Charred Column","Internal Ring R1 Bottom Nailer (2"" Drip Gap) Y-Tie",2x4,"1.5"" x 3.5""",31.5,"2' 7.5""",1.75,Square (bolted to welded pipe tabs)
+P-012,1,"4"" Mast & Charred Column","Internal Ring R1 Bottom Nailer (2"" Drip Gap) Y-Tie",2x4,"1.5"" x 3.5""",31.5,"2' 7.5""",1.75,Square (bolted to welded pipe tabs)
+P-013,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R2 Bench Zone Ring, 0 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-014,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R2 Bench Zone Ring, 90 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-015,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R2 Bench Zone Ring, 180 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-016,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R2 Bench Zone Ring, 270 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-017,1,"4"" Mast & Charred Column",Internal Ring R2 Bench Zone Ring X-Tie,2x4,"1.5"" x 3.5""",30.6,"2' 6.6""",1.70,Square (bolted to welded pipe tabs)
+P-018,1,"4"" Mast & Charred Column",Internal Ring R2 Bench Zone Ring X-Tie,2x4,"1.5"" x 3.5""",30.6,"2' 6.6""",1.70,Square (bolted to welded pipe tabs)
+P-019,1,"4"" Mast & Charred Column",Internal Ring R2 Bench Zone Ring Y-Tie,2x4,"1.5"" x 3.5""",30.6,"2' 6.6""",1.70,Square (bolted to welded pipe tabs)
+P-020,1,"4"" Mast & Charred Column",Internal Ring R2 Bench Zone Ring Y-Tie,2x4,"1.5"" x 3.5""",30.6,"2' 6.6""",1.70,Square (bolted to welded pipe tabs)
+P-021,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R3 Lower Steel Band Ring, 0 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-022,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R3 Lower Steel Band Ring, 90 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-023,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R3 Lower Steel Band Ring, 180 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-024,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R3 Lower Steel Band Ring, 270 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-025,1,"4"" Mast & Charred Column",Internal Ring R3 Lower Steel Band Ring X-Tie,2x4,"1.5"" x 3.5""",26.9,"2' 2.9""",1.49,Square (bolted to welded pipe tabs)
+P-026,1,"4"" Mast & Charred Column",Internal Ring R3 Lower Steel Band Ring X-Tie,2x4,"1.5"" x 3.5""",26.9,"2' 2.9""",1.49,Square (bolted to welded pipe tabs)
+P-027,1,"4"" Mast & Charred Column",Internal Ring R3 Lower Steel Band Ring Y-Tie,2x4,"1.5"" x 3.5""",26.9,"2' 2.9""",1.49,Square (bolted to welded pipe tabs)
+P-028,1,"4"" Mast & Charred Column",Internal Ring R3 Lower Steel Band Ring Y-Tie,2x4,"1.5"" x 3.5""",26.9,"2' 2.9""",1.49,Square (bolted to welded pipe tabs)
+P-029,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R4 Upper Steel Band Ring, 0 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-030,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R4 Upper Steel Band Ring, 90 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-031,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R4 Upper Steel Band Ring, 180 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-032,1,"4"" Mast & Charred Column","1/4"" Welded Pipe Tab (R4 Upper Steel Band Ring, 270 deg)",Steel-Plate,"0.25"" x 8.0""",3.6,"0' 3.6""",0.00,"1/4""x3""x3.6"" steel tab w/ bolt hole welded to 4"" mast"
+P-033,1,"4"" Mast & Charred Column",Internal Ring R4 Upper Steel Band Ring X-Tie,2x4,"1.5"" x 3.5""",24.9,"2' 0.9""",1.38,Square (bolted to welded pipe tabs)
+P-034,1,"4"" Mast & Charred Column",Internal Ring R4 Upper Steel Band Ring X-Tie,2x4,"1.5"" x 3.5""",24.9,"2' 0.9""",1.38,Square (bolted to welded pipe tabs)
+P-035,1,"4"" Mast & Charred Column",Internal Ring R4 Upper Steel Band Ring Y-Tie,2x4,"1.5"" x 3.5""",24.9,"2' 0.9""",1.38,Square (bolted to welded pipe tabs)
+P-036,1,"4"" Mast & Charred Column",Internal Ring R4 Upper Steel Band Ring Y-Tie,2x4,"1.5"" x 3.5""",24.9,"2' 0.9""",1.38,Square (bolted to welded pipe tabs)
+P-037,1,"4"" Mast & Charred Column",Charred Column Stave F1-1,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-038,1,"4"" Mast & Charred Column",Charred Column Stave F1-2,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.50,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-039,1,"4"" Mast & Charred Column",Charred Column Stave F1-3,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-040,1,"4"" Mast & Charred Column",Charred Column Stave F2-1,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-041,1,"4"" Mast & Charred Column",Charred Column Stave F2-2,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.50,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-042,1,"4"" Mast & Charred Column",Charred Column Stave F2-3,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-043,1,"4"" Mast & Charred Column",Charred Column Stave F3-1,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-044,1,"4"" Mast & Charred Column",Charred Column Stave F3-2,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.50,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-045,1,"4"" Mast & Charred Column",Charred Column Stave F3-3,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-046,1,"4"" Mast & Charred Column",Charred Column Stave F4-1,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-047,1,"4"" Mast & Charred Column",Charred Column Stave F4-2,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.50,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-048,1,"4"" Mast & Charred Column",Charred Column Stave F4-3,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-049,1,"4"" Mast & Charred Column",Charred Column Stave F5-1,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-050,1,"4"" Mast & Charred Column",Charred Column Stave F5-2,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.50,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-051,1,"4"" Mast & Charred Column",Charred Column Stave F5-3,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-052,1,"4"" Mast & Charred Column",Charred Column Stave F6-1,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-053,1,"4"" Mast & Charred Column",Charred Column Stave F6-2,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.50,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-054,1,"4"" Mast & Charred Column",Charred Column Stave F6-3,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-055,1,"4"" Mast & Charred Column",Charred Column Stave F7-1,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-056,1,"4"" Mast & Charred Column",Charred Column Stave F7-2,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.50,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-057,1,"4"" Mast & Charred Column",Charred Column Stave F7-3,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-058,1,"4"" Mast & Charred Column",Charred Column Stave F8-1,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-059,1,"4"" Mast & Charred Column",Charred Column Stave F8-2,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.50,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-060,1,"4"" Mast & Charred Column",Charred Column Stave F8-3,1x6,"0.75"" x 5.5""",84.1,"7' 0.1""",3.51,Shou Sugi Ban charred 1x6 + UV penetrating oil (Cabot/Penofin)
+P-061,2,Brutalist Steel Bands & Swept Bench,"2""x2"" Internal Bench Gusset (Left)",Steel-2x2,"2.0"" x 2.0""",17.2,"1' 5.2""",0.00,45 deg internal steel brace (zero cladding notch)
+P-062,2,Brutalist Steel Bands & Swept Bench,"2""x2"" Single-Slot Bench Arm (Left)",Steel-2x2,"2.0"" x 2.0""",33.2,"2' 9.2""",0.00,"Passes through ONE vertical stave seam at Z=15.2"""
+P-063,2,Brutalist Steel Bands & Swept Bench,"2""x2"" Internal Bench Gusset (Right)",Steel-2x2,"2.0"" x 2.0""",17.2,"1' 5.2""",0.00,45 deg internal steel brace (zero cladding notch)
+P-064,2,Brutalist Steel Bands & Swept Bench,"2""x2"" Single-Slot Bench Arm (Right)",Steel-2x2,"2.0"" x 2.0""",33.2,"2' 9.2""",0.00,"Passes through ONE vertical stave seam at Z=15.2"""
+P-065,2,Brutalist Steel Bands & Swept Bench,"2""x2"" Internal Bench Cross-Beam (36"")",Steel-2x2,"2.0"" x 2.0""",36.0,"3' 0.0""",0.00,Welded to cantilever arms under slabs
+P-066,2,Brutalist Steel Bands & Swept Bench,Swept Steel Bracket — Seat Arm (Left),Steel-CFrame,"0.25"" x 3.0""",17.6,"1' 5.6""",0.00,"Welded 3""x1/4"" blackened steel top arm tied to mast cantilever"
+P-067,2,Brutalist Steel Bands & Swept Bench,Swept Steel Bracket — Lower Haunch Gusset (Left),Steel-CFrame,"0.25"" x 3.0""",17.7,"1' 5.7""",0.00,v9 swept 34 deg diagonal haunch gusset (kills 90 deg diving-board look)
+P-068,2,Brutalist Steel Bands & Swept Bench,Swept Steel Bracket — Inner Gusset Web (Left),Steel-CFrame,"0.25"" x 3.0""",9.0,"0' 9.0""",0.00,"1/4"" tapered steel web plate unifying seat arm & haunch"
+P-069,2,Brutalist Steel Bands & Swept Bench,Swept Steel Bracket — Backrest Upright (Left),Steel-CFrame,"0.25"" x 3.0""",21.1,"1' 9.1""",0.00,Continuous welded 6 deg reclined steel upright behind backrest
+P-070,2,Brutalist Steel Bands & Swept Bench,Swept Steel Bracket — Swept Elbow Gusset (Left),Steel-CFrame,"0.25"" x 3.0""",9.3,"0' 9.3""",0.00,Swept steel elbow gusset uniting seat & backrest upright
+P-071,2,Brutalist Steel Bands & Swept Bench,Swept Steel Bracket — Seat Arm (Right),Steel-CFrame,"0.25"" x 3.0""",17.6,"1' 5.6""",0.00,"Welded 3""x1/4"" blackened steel top arm tied to mast cantilever"
+P-072,2,Brutalist Steel Bands & Swept Bench,Swept Steel Bracket — Lower Haunch Gusset (Right),Steel-CFrame,"0.25"" x 3.0""",17.7,"1' 5.7""",0.00,v9 swept 34 deg diagonal haunch gusset (kills 90 deg diving-board look)
+P-073,2,Brutalist Steel Bands & Swept Bench,Swept Steel Bracket — Inner Gusset Web (Right),Steel-CFrame,"0.25"" x 3.0""",9.0,"0' 9.0""",0.00,"1/4"" tapered steel web plate unifying seat arm & haunch"
+P-074,2,Brutalist Steel Bands & Swept Bench,Swept Steel Bracket — Backrest Upright (Right),Steel-CFrame,"0.25"" x 3.0""",21.1,"1' 9.1""",0.00,Continuous welded 6 deg reclined steel upright behind backrest
+P-075,2,Brutalist Steel Bands & Swept Bench,Swept Steel Bracket — Swept Elbow Gusset (Right),Steel-CFrame,"0.25"" x 3.0""",9.3,"0' 9.3""",0.00,Swept steel elbow gusset uniting seat & backrest upright
+P-076,2,Brutalist Steel Bands & Swept Bench,"Charred Bench — Rear Charred Monolith Seat Slab (54""x7.5""x2.75"")",3x6,"2.5"" x 5.5""",54.0,"4' 6.0""",6.75,"Shou Sugi Ban dark-charred slab + UV penetrating oil (1/2"" drain gap)"
+P-077,2,Brutalist Steel Bands & Swept Bench,"Charred Bench — Front Charred Monolith Seat Slab (54""x7.5""x2.75"")",3x6,"2.5"" x 5.5""",54.0,"4' 6.0""",6.75,"Shou Sugi Ban dark-charred slab + UV penetrating oil (1/2"" drain gap)"
+P-078,2,Brutalist Steel Bands & Swept Bench,"Charred Chamfered Lumbar Slab (42""x12""x2.4"")",3x6,"2.5"" x 5.5""",41.0,"3' 5.0""",5.12,Shou Sugi Ban dark-charred slab bolted to continuous steel C-uprights
+P-079,2,Brutalist Steel Bands & Swept Bench,Charred 15 deg Drip-Bevel Plinth #1,2x8,"1.5"" x 7.25""",15.2,"1' 3.2""",1.69,Shou Sugi Ban 2x8 plinth (22.5 deg miters + 15 deg drip bevel)
+P-080,2,Brutalist Steel Bands & Swept Bench,Charred 15 deg Drip-Bevel Plinth #2,2x8,"1.5"" x 7.25""",15.2,"1' 3.2""",1.69,Shou Sugi Ban 2x8 plinth (22.5 deg miters + 15 deg drip bevel)
+P-081,2,Brutalist Steel Bands & Swept Bench,Charred 15 deg Drip-Bevel Plinth #3,2x8,"1.5"" x 7.25""",15.2,"1' 3.2""",1.69,Shou Sugi Ban 2x8 plinth (22.5 deg miters + 15 deg drip bevel)
+P-082,2,Brutalist Steel Bands & Swept Bench,Charred 15 deg Drip-Bevel Plinth #4,2x8,"1.5"" x 7.25""",15.2,"1' 3.2""",1.69,Shou Sugi Ban 2x8 plinth (22.5 deg miters + 15 deg drip bevel)
+P-083,2,Brutalist Steel Bands & Swept Bench,Charred 15 deg Drip-Bevel Plinth #5,2x8,"1.5"" x 7.25""",15.2,"1' 3.2""",1.69,Shou Sugi Ban 2x8 plinth (22.5 deg miters + 15 deg drip bevel)
+P-084,2,Brutalist Steel Bands & Swept Bench,Charred 15 deg Drip-Bevel Plinth #6,2x8,"1.5"" x 7.25""",15.2,"1' 3.2""",1.69,Shou Sugi Ban 2x8 plinth (22.5 deg miters + 15 deg drip bevel)
+P-085,2,Brutalist Steel Bands & Swept Bench,Charred 15 deg Drip-Bevel Plinth #7,2x8,"1.5"" x 7.25""",15.2,"1' 3.2""",1.69,Shou Sugi Ban 2x8 plinth (22.5 deg miters + 15 deg drip bevel)
+P-086,2,Brutalist Steel Bands & Swept Bench,Charred 15 deg Drip-Bevel Plinth #8,2x8,"1.5"" x 7.25""",15.2,"1' 3.2""",1.69,Shou Sugi Ban 2x8 plinth (22.5 deg miters + 15 deg drip bevel)
+P-087,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Lower Band F1",Steel-Band,"0.25"" x 3.0""",12.8,"1' 0.8""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-090,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Lower Band F2",Steel-Band,"0.25"" x 3.0""",12.8,"1' 0.8""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-093,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Lower Band F3",Steel-Band,"0.25"" x 3.0""",12.8,"1' 0.8""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-094,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Lower Band F4",Steel-Band,"0.25"" x 3.0""",12.8,"1' 0.8""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-095,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Lower Band F5",Steel-Band,"0.25"" x 3.0""",12.8,"1' 0.8""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-096,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Lower Band F6",Steel-Band,"0.25"" x 3.0""",12.8,"1' 0.8""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-097,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Lower Band F7",Steel-Band,"0.25"" x 3.0""",12.8,"1' 0.8""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-098,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Lower Band F8",Steel-Band,"0.25"" x 3.0""",12.8,"1' 0.8""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-101,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Upper Band F1",Steel-Band,"0.25"" x 3.0""",12.0,"0' 12.0""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-104,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Upper Band F2",Steel-Band,"0.25"" x 3.0""",12.0,"0' 12.0""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-107,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Upper Band F3",Steel-Band,"0.25"" x 3.0""",12.0,"0' 12.0""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-108,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Upper Band F4",Steel-Band,"0.25"" x 3.0""",12.0,"0' 12.0""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-109,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Upper Band F5",Steel-Band,"0.25"" x 3.0""",12.0,"0' 12.0""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-110,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Upper Band F6",Steel-Band,"0.25"" x 3.0""",12.0,"0' 12.0""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-111,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Upper Band F7",Steel-Band,"0.25"" x 3.0""",12.0,"0' 12.0""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-112,2,Brutalist Steel Bands & Swept Bench,"3""x1/4"" Blackened Steel Upper Band F8",Steel-Band,"0.25"" x 3.0""",12.0,"0' 12.0""",0.00,"3""x1/4"" flat-bar blackened steel (boiled linseed oil finish)"
+P-115,2,Brutalist Steel Bands & Swept Bench,Stamped Steel Maker's Mark Plaque (Year & GPS),Plaque,"0.25"" x 2.5""",5.6,"0' 5.6""",0.00,"5.6""x2.2""x1/4"" stamped bronze/Corten plaque bolted to lower band"
+P-116,3,Warm Carved Bull Head,"5"" Sch 40 Steel Slip-Collar (5.56"" OD / 5.05"" ID)",Steel-5in,"5.56"" x 5.56""",16.5,"1' 4.5""",0.00,"5"" Sch 40 pipe x 16.5"" sleeve (shimmed tight to 4.50"" OD 4"" mast)"
+P-117,3,Warm Carved Bull Head,"v9 Internal 1/4""x1"" Collar Shim (0 deg)",Steel-Shim,"0.25"" x 1.0""",14.5,"1' 2.5""",0.00,"1/4""x1""x14.5"" flat bar welded inside 5"" collar (eliminates 0.55"" wobble)"
+P-118,3,Warm Carved Bull Head,"v9 Internal 1/4""x1"" Collar Shim (90 deg)",Steel-Shim,"0.25"" x 1.0""",14.5,"1' 2.5""",0.00,"1/4""x1""x14.5"" flat bar welded inside 5"" collar (eliminates 0.55"" wobble)"
+P-119,3,Warm Carved Bull Head,"v9 Internal 1/4""x1"" Collar Shim (180 deg)",Steel-Shim,"0.25"" x 1.0""",14.5,"1' 2.5""",0.00,"1/4""x1""x14.5"" flat bar welded inside 5"" collar (eliminates 0.55"" wobble)"
+P-120,3,Warm Carved Bull Head,"v9 Internal 1/4""x1"" Collar Shim (270 deg)",Steel-Shim,"0.25"" x 1.0""",14.5,"1' 2.5""",0.00,"1/4""x1""x14.5"" flat bar welded inside 5"" collar (eliminates 0.55"" wobble)"
+P-121,3,Warm Carved Bull Head,"v9 Tapped 1/2"" Collar Set-Screw (45 deg)",Bolt-5/8,"0.625"" x 0.625""",1.6,"0' 1.6""",0.00,"1/2""-13 hex set-screw + jam nut cinched tight against 4"" mast before through-bolts"
+P-122,3,Warm Carved Bull Head,"v9 Tapped 1/2"" Collar Set-Screw (135 deg)",Bolt-5/8,"0.625"" x 0.625""",1.6,"0' 1.6""",0.00,"1/2""-13 hex set-screw + jam nut cinched tight against 4"" mast before through-bolts"
+P-123,3,Warm Carved Bull Head,"v9 Tapped 1/2"" Collar Set-Screw (225 deg)",Bolt-5/8,"0.625"" x 0.625""",1.6,"0' 1.6""",0.00,"1/2""-13 hex set-screw + jam nut cinched tight against 4"" mast before through-bolts"
+P-124,3,Warm Carved Bull Head,"v9 Tapped 1/2"" Collar Set-Screw (315 deg)",Bolt-5/8,"0.625"" x 0.625""",1.6,"0' 1.6""",0.00,"1/2""-13 hex set-screw + jam nut cinched tight against 4"" mast before through-bolts"
+P-125,3,Warm Carved Bull Head,"5/8""x7"" Grade 8 Cross-Pinned Lock Bolt #1",Bolt-5/8,"0.625"" x 0.625""",7.0,"0' 7.0""",0.00,"Perpendicular 5/8""x7"" Grade 8 through-bolt locking shimmed collar to 4"" mast"
+P-126,3,Warm Carved Bull Head,"5/8""x7"" Grade 8 Cross-Pinned Lock Bolt #2",Bolt-5/8,"0.625"" x 0.625""",7.0,"0' 7.0""",0.00,"Perpendicular 5/8""x7"" Grade 8 through-bolt locking shimmed collar to 4"" mast"
+P-127,3,Warm Carved Bull Head,"1/4"" Welded Horn Saddle Gusset (Left)",Steel-Plate,"0.25"" x 8.0""",4.8,"0' 4.8""",0.00,"1/4"" steel gusset welded to 5"" slip-collar & horn crossbar"
+P-128,3,Warm Carved Bull Head,"1/4"" Welded Horn Saddle Gusset (Right)",Steel-Plate,"0.25"" x 8.0""",4.8,"0' 4.8""",0.00,"1/4"" steel gusset welded to 5"" slip-collar & horn crossbar"
+P-129,3,Warm Carved Bull Head,"2""x2"" Welded Head Cantilever Boom (on 5"" Sleeve)",Steel-2x2,"2.0"" x 2.0""",18.1,"1' 6.1""",0.00,"Welded to 5"" slip-collar (carries carved skull & muzzle)"
+P-130,3,Warm Carved Bull Head,"2""x2"" Welded Head Cantilever Brace (on 5"" Sleeve)",Steel-2x2,"2.0"" x 2.0""",12.7,"1' 0.7""",0.00,"Diagonal steel brace welded to 5"" slip-collar & boom"
+P-131,3,Warm Carved Bull Head,360° Carved Laminated 2x8 Cranium & Rear Neck,2x8,"1.5"" x 7.25""",42.0,"3' 6.0""",4.67,Laminated 2x8 blocks carved w/ 40-grit flap disc + belt sander (zero compound miters!)
+P-132,3,Warm Carved Bull Head,v9 Faceted Neck/Shoulder Ridge — Warm Upper Crest,2x8,"1.5"" x 7.25""",18.0,"1' 6.0""",2.00,Carved 2x8 rear neck ridge overlapping top of barrel (warm oiled SYP)
+P-135,3,Warm Carved Bull Head,Continuous Tapered Forehead & Nose Bridge,1x6,"0.75"" x 5.5""",16.8,"1' 4.8""",0.70,Flap-disc/belt-sanded nose bridge + UV honey-cedar oil
+P-136,3,Warm Carved Bull Head,Left Heavy Hooded Brow Arch,2x4,"1.5"" x 3.5""",8.5,"0' 8.5""",0.47,Carved brow block casting natural shadow over eye socket
+P-137,3,Warm Carved Bull Head,Left Charred Deep Hooded Eye Socket,2x4,"1.5"" x 3.5""",4.2,"0' 4.2""",0.23,Torch-charred recessed eye socket beneath brow hood
+P-138,3,Warm Carved Bull Head,Left Carved Cheek Plane,1x6,"0.75"" x 5.5""",10.7,"0' 10.7""",0.44,Laminated & belt-sanded cheek facet (zero compound miters)
+P-139,3,Warm Carved Bull Head,Right Heavy Hooded Brow Arch,2x4,"1.5"" x 3.5""",8.5,"0' 8.5""",0.47,Carved brow block casting natural shadow over eye socket
+P-140,3,Warm Carved Bull Head,Right Charred Deep Hooded Eye Socket,2x4,"1.5"" x 3.5""",4.2,"0' 4.2""",0.23,Torch-charred recessed eye socket beneath brow hood
+P-141,3,Warm Carved Bull Head,Right Carved Cheek Plane,1x6,"0.75"" x 5.5""",10.7,"0' 10.7""",0.44,Laminated & belt-sanded cheek facet (zero compound miters)
+P-142,3,Warm Carved Bull Head,Carved Laminated Muzzle Block,2x8,"1.5"" x 7.25""",16.0,"1' 4.0""",1.78,Oversized laminated 2x8 block shaped w/ flap disc + belt sander
+P-145,3,Warm Carved Bull Head,Torch-Charred Lower Jaw & Throat,2x6,"1.5"" x 5.5""",12.0,"1' 0.0""",1.00,Torch-charred underside blends column into warm head (houses 2700K LED)
+P-146,3,Warm Carved Bull Head,Left v9 Drooped & Forward-Cupped Timber Ear,2x8,"1.5"" x 7.25""",18.0,"1' 6.0""",2.00,"Mounted 2"" lower & 2"" back; 15 deg downward droop + concave forward cup"
+P-147,3,Warm Carved Bull Head,Right v9 Drooped & Forward-Cupped Timber Ear,2x8,"1.5"" x 7.25""",18.0,"1' 6.0""",2.00,"Mounted 2"" lower & 2"" back; 15 deg downward droop + concave forward cup"
+P-148,4,Char-Tip Horns & Centered Spine,"2""x2"" Steel Spine — Skull Crossbar (26"")",Steel-2x2,"2.0"" x 2.0""",26.0,"2' 2.0""",0.00,"Welded to 5"" slip-collar saddle (waist-height weld)"
+P-149,4,Char-Tip Horns & Centered Spine,"Left 2""x2"" Steel Spine — Inner Belly (Bend 1)",Steel-2x2,"2.0"" x 2.0""",17.0,"1' 5.0""",0.00,"Centered in horn belly (>= 2.5"" wood cover)"
+P-150,4,Char-Tip Horns & Centered Spine,"Left 1.75"" Steel Spine — Mid Sweep (Bend 2)",Steel-2x2,"2.0"" x 2.0""",17.7,"1' 5.7""",0.00,"Centered in horn sweep (>= 2.0"" wood cover)"
+P-151,4,Char-Tip Horns & Centered Spine,"Left 1.25"" Steel Spine — Outer Rise (Bend 3, 72%)",Steel-1.25,"1.25"" x 1.25""",12.3,"1' 0.3""",0.00,"Telescoped 1.25"" tube centered w/ >= 1.5"" flap-disc margin"
+P-152,4,Char-Tip Horns & Centered Spine,"Right 2""x2"" Steel Spine — Inner Belly (Bend 1)",Steel-2x2,"2.0"" x 2.0""",17.0,"1' 5.0""",0.00,"Centered in horn belly (>= 2.5"" wood cover)"
+P-153,4,Char-Tip Horns & Centered Spine,"Right 1.75"" Steel Spine — Mid Sweep (Bend 2)",Steel-2x2,"2.0"" x 2.0""",17.7,"1' 5.7""",0.00,"Centered in horn sweep (>= 2.0"" wood cover)"
+P-154,4,Char-Tip Horns & Centered Spine,"Right 1.25"" Steel Spine — Outer Rise (Bend 3, 72%)",Steel-1.25,"1.25"" x 1.25""",12.3,"1' 0.3""",0.00,"Telescoped 1.25"" tube centered w/ >= 1.5"" flap-disc margin"
+P-155,4,Char-Tip Horns & Centered Spine,Left Faceted Horn — Warm Oiled Base & Belly,2x8,"1.5"" x 7.25""",192.0,"16' 0.0""",21.33,Brick-laid 2x8 arcs shaped w/ flap disc + UV penetrating oil
+P-158,4,Char-Tip Horns & Centered Spine,Right Faceted Horn — Warm Oiled Base & Belly,2x8,"1.5"" x 7.25""",192.0,"16' 0.0""",21.33,Brick-laid 2x8 arcs shaped w/ flap disc + UV penetrating oil

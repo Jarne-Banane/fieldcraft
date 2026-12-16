@@ -14,3 +14,7 @@ inbox/
 
 # OS Metadata
 .DS_Store
+
+Fieldcraft.html
+qa_artifacts/
+*.tsbuildinfo

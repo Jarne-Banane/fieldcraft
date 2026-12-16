@@ -5,21 +5,10 @@ import Link from "next/link";
 import { ArrowLeft, CheckCircle2, XCircle } from "lucide-react";
 import { EngineeringDisclaimer } from "@/components/platform/EngineeringDisclaimer";
 
-// Verified 2021 IRC Table R502.3.1(2) 40 psf LL / 10 psf DL (L/360) max spans in feet
-const IRC_SPANS: Record<string, Record<string, Record<number, number>>> = {
-  "SYP #2": {
-    "2x6": { 12: 10.25, 16: 9.33, 24: 7.58 },
-    "2x8": { 12: 13.5, 16: 11.83, 24: 9.67 },
-    "2x10": { 12: 16.17, 16: 14.0, 24: 11.42 },
-    "2x12": { 12: 19.08, 16: 16.5, 24: 13.5 },
-  },
-  "DF-L #2": {
-    "2x6": { 12: 10.75, 16: 9.75, 24: 8.08 },
-    "2x8": { 12: 14.17, 16: 12.58, 24: 10.25 },
-    "2x10": { 12: 18.08, 16: 15.42, 24: 12.58 },
-    "2x12": { 12: 21.75, 16: 17.83, 24: 14.58 },
-  },
-};
+import joists from "../../../data/irc_2021/floor_joists.json";
+
+const limits:Record<string,Record<string,Record<string,Record<string,{inches:number}>>>> =
+  joists.tables["R502.3.1(2)_LL40_DL10_L360"].spans;
 
 export function SpanCalculatorClient() {
   const [species, setSpecies] = useState("SYP #2");
@@ -27,9 +16,10 @@ export function SpanCalculatorClient() {
   const [spacing, setSpacing] = useState(16);
   const [spanFt, setSpanFt] = useState(11.5);
 
-  const maxFt = IRC_SPANS[species][size][spacing];
+  const maxFt = limits[String(spacing)][species.split(" ")[0]]["#2"][size].inches/12;
+  const valid=Number.isFinite(spanFt) && spanFt>=1 && spanFt<=30;
   const dcr = spanFt / maxFt;
-  const pass = dcr <= 1.0;
+  const pass = valid && dcr <= 1.0;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
@@ -51,7 +41,7 @@ export function SpanCalculatorClient() {
           </h1>
           <p className="mt-2 text-sm text-[#57534E] dark:text-zinc-400">
             Instant living-area floor joist check (40 psf live load, 10 psf dead load, L/360
-            deflection limit) using verified prescriptive IRC span tables.
+            deflection limit) using the supplied table. Verify the source and applicable conditions before building.
           </p>
         </div>
 
@@ -123,14 +113,14 @@ export function SpanCalculatorClient() {
               <XCircle className="h-6 w-6 text-red-600 dark:text-red-400" />
             )}
             <div>
-              <div className="text-lg font-bold">{pass ? "PASS" : "FAIL — UPSIZE MEMBER"}</div>
+              <div className="text-lg font-bold">{!valid ? "Enter a span from 1 to 30 feet" : pass ? "Within listed span" : "Above listed span"}</div>
               <div className="text-xs opacity-80">
-                Actual: {spanFt.toFixed(2)} ft vs. IRC Max: {maxFt.toFixed(2)} ft ({size} {species} @ {spacing}&quot; o.c.)
+                Actual: {spanFt.toFixed(2)} ft vs. Listed limit: {Math.floor(maxFt)}′ {Math.round(maxFt*12)%12}″ ({size} {species} @ {spacing}&quot; o.c.)
               </div>
             </div>
           </div>
           <div className="rounded-lg bg-white/80 px-3 py-1.5 text-sm font-bold text-zinc-950 dark:bg-zinc-950/70 dark:text-zinc-100">
-            DCR: {dcr.toFixed(3)}
+            Span / listed limit · {valid ? dcr.toFixed(3) : "—"}
           </div>
         </div>
       </div>

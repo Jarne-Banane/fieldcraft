@@ -158,6 +158,10 @@ export type BuildingClass =
   | "shade_utility";
 
 export interface ProjectCardSummary {
+  modelUrl: string | null;
+  listedUsd: number;
+  modelIssues: string[];
+  hasFieldLog: boolean;
   slug: string;
   title: string;
   tagline: string;
@@ -237,6 +241,7 @@ export interface ProjectMetadata {
 }
 
 export interface BomItem {
+  group?: string;
   part_id: string;
   layer: LayerId;
   category: string;
@@ -256,6 +261,7 @@ export interface BomItem {
 }
 
 export interface LoadedProject {
+  modelIssues: string[];
   meta: ProjectMetadata;
   bom: BomItem[];
   bomCsvRaw: string;

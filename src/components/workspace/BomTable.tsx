@@ -2,6 +2,8 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { lineAmount, sumLines } from "@/lib/materials";
+import { exportRows } from "@/lib/planner";
 import {
   Crosshair,
   Download,
@@ -48,7 +50,7 @@ export function BomTable({
         return false;
       }
       if (!q) return true;
-      const hay = `${item.part_id} ${item.layer} ${item.category} ${item.item_name} ${item.material} ${item.nominal_size} ${item.notes}`.toLowerCase();
+      const hay = `${item.part_id} ${item.layer} ${item.category} ${item.item_name} ${item.material} ${item.sku??""} ${item.supplier??""} ${item.nominal_size} ${item.notes}`.toLowerCase();
       return hay.includes(q);
     });
   }, [bom, layerFilter, search]);
@@ -67,7 +69,7 @@ export function BomTable({
         (b) => b.layer.toLowerCase() === layer.id.toLowerCase()
       );
       if (items.length > 0) {
-        const subtotal = items.reduce((s, i) => s + i.total_cost_usd * priceMultiplier, 0);
+        const subtotal = sumLines(items, priceMultiplier);
         groups.push({ layer, items, subtotal });
       }
     }
@@ -84,7 +86,7 @@ export function BomTable({
           order: 99,
         },
         items: extras,
-        subtotal: extras.reduce((s, i) => s + i.total_cost_usd * priceMultiplier, 0),
+        subtotal: sumLines(extras, priceMultiplier),
       });
     }
 
@@ -92,48 +94,15 @@ export function BomTable({
   }, [filteredItems, sortedLayers, priceMultiplier]);
 
   const grandTotal = useMemo(
-    () => filteredItems.reduce((sum, item) => sum + item.total_cost_usd * priceMultiplier, 0),
+    () => sumLines(filteredItems, priceMultiplier),
     [filteredItems, priceMultiplier]
   );
 
-  const totalPieces = useMemo(
-    () => filteredItems.reduce((sum, item) => sum + item.qty, 0),
-    [filteredItems]
-  );
-
-  const handleDownloadCsv = () => {
-    const content =
-      bomCsvRaw ||
-      [
-        "part_id,layer,category,item_name,material,nominal_size,cut_length_in,miter_angles,qty,unit_cost_usd,total_cost_usd,notes",
-        ...bom.map((i) =>
-          [
-            i.part_id,
-            i.layer,
-            i.category,
-            `"${i.item_name.replace(/"/g, '""')}"`,
-            `"${i.material.replace(/"/g, '""')}"`,
-            `"${i.nominal_size.replace(/"/g, '""')}"`,
-            i.cut_length_in,
-            i.miter_angles,
-            i.qty,
-            i.unit_cost_usd.toFixed(2),
-            i.total_cost_usd.toFixed(2),
-            `"${i.notes.replace(/"/g, '""')}"`,
-          ].join(",")
-        ),
-      ].join("\n");
-
-    const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${meta.slug}-cut-list-${meta.version}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  };
+  const handleDownloadCsv = () => exportRows(meta.slug+"-materials.csv",[
+    ["Part","Supplier code","Group","Layer","Description","Vendor / source","Quantity","Unit","Cut (inches)","Base unit ($)","Base line ($)","Price factor","Estimated line ($)","Notes"],
+    ...filteredItems.map(i=>[i.part_id,i.sku||"",i.group||"",i.layer,i.item_name,i.supplier||"",i.qty,i.unit??"ea",i.cut_length_in,
+      i.unit_cost_usd,i.total_cost_usd,Number(priceMultiplier.toFixed(5)),lineAmount(i.total_cost_usd,priceMultiplier),i.notes])
+  ]);
 
   const handlePrintShopSheet = () => {
     window.print();
@@ -146,7 +115,7 @@ export function BomTable({
         <div className="flex items-baseline justify-between">
           <div>
             <div className="font-mono text-xs uppercase tracking-widest">
-              {SITE_CONFIG.name} — Contractor Shop Cut Sheet
+              {SITE_CONFIG.name} — Materials estimate
             </div>
             <h2 className="text-xl font-bold">
               {meta.title} ({meta.version})
@@ -205,7 +174,7 @@ export function BomTable({
             className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#D6CFC2] bg-white px-3 text-xs font-medium text-[#141413] hover:border-[#141413] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
           >
             <Download className="h-3.5 w-3.5" />
-            <span>Cut List CSV</span>
+            <span>Export visible rows</span>
           </button>
 
           <button
@@ -223,10 +192,10 @@ export function BomTable({
       <div className="no-print flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#57534E] dark:text-zinc-400">
         <span className="inline-flex items-center gap-1.5">
           <Crosshair className="h-3.5 w-3.5 text-[#C2410C] dark:text-amber-400" />
-          Tap any row to highlight that assembly part in the 3D viewer.
+          Select a row to inspect its model layer. Some rows share a mesh.
         </span>
         <span className="font-mono">
-          {filteredItems.length} line items · {totalPieces} pieces · <Link href="/budget/" className="underline hover:text-[#C2410C]">Compare budgets &rarr;</Link>
+          {filteredItems.length} line items · <Link href="/budget/" className="underline hover:text-[#C2410C]">Compare budgets &rarr;</Link>
         </span>
       </div>
 
@@ -278,12 +247,14 @@ export function BomTable({
                     const isSelected =
                       selectedPartId !== null &&
                       selectedPartId.toUpperCase() === item.part_id.toUpperCase();
-                    const lineYardTotal = item.total_cost_usd * priceMultiplier;
+                    const lineYardTotal = lineAmount(item.total_cost_usd, priceMultiplier);
 
                     return (
                       <tr
                         key={item.part_id}
                         id={`bom-row-${item.part_id}`}
+                        tabIndex={0}
+                        onKeyDown={e=>{if(e.key==="Enter")onSelectBomRow(item)}}
                         onClick={() => onSelectBomRow(item)}
                         className={`cursor-pointer transition-colors ${
                           isSelected
@@ -307,7 +278,7 @@ export function BomTable({
                             {item.item_name}
                           </div>
                           <div className="text-xs text-[#57534E] dark:text-zinc-400">
-                            {item.material} · {item.category}
+                            {item.sku && item.sku!==item.part_id ? item.sku+" · " : ""}{item.supplier || item.material} · {item.category}
                           </div>
                         </td>
                         <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[#44403C] dark:text-zinc-300">
@@ -320,7 +291,7 @@ export function BomTable({
                           {item.miter_angles || "0/0"}
                         </td>
                         <td className="whitespace-nowrap px-3 py-2.5 text-right font-mono font-semibold text-[#141413] dark:text-zinc-100">
-                          {item.qty}
+                          {item.qty} {item.unit}
                         </td>
                         <td className="whitespace-nowrap px-3 py-2.5 text-right font-mono font-semibold text-[#141413] dark:text-zinc-100">
                           {formatCurrencyExact(lineYardTotal)}
@@ -343,11 +314,11 @@ export function BomTable({
         <div>
           <div className="font-mono text-xs uppercase tracking-wider text-zinc-400">
             {layerFilter === "all" && !search
-              ? "Complete All-New Material Estimate"
+              ? "Selected material scope"
               : "Filtered Material Subtotal"}
           </div>
           <div className="mt-0.5 text-xs text-zinc-300">
-            {filteredItems.length} line items · {totalPieces} pieces across{" "}
+            {filteredItems.length} line items across{" "}
             {groupedByLayer.length} building systems
           </div>
         </div>

@@ -56,7 +56,7 @@ export default async function ProjectDetailPage({
 
   const regionsData = loadRegionsData();
   const details = loadConnectionDetails();
-  const allPods = loadUtilityPods();
+  const allPods = loadUtilityPods().filter(p => p.compatible_shelters.includes(slug) && p.snap_anchors[slug]?.length);
   const cieloVistaCsvRows = loadCieloVistaVarianceCsv();
 
   return (

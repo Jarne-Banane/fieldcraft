@@ -30,7 +30,7 @@ export function StatusBadge({ status }: { status: ProjectStatus }) {
       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-tight ${style}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
-      {status}
+      {status === "Verified" ? "Catalog design" : status === "Built & Proven" ? "Build documented" : status}
     </span>
   );
 }

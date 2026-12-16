@@ -82,8 +82,8 @@ def classify_building(slug: str, proj: dict) -> tuple[str, str]:
     if proj.get("category") == "utility_shed" or "ramada" in slug:
         return "shade_utility", "Class C — Unconditioned Shade & Utility"
     if fp <= 200.0:
-        return "permit_exempt_dry_cabin", "Class B — Permit-Exempt Dry Cabins (IRC R105.2 ≤200 sf)"
-    return "conditioned_dwelling", "Class A — Enclosed Off-Grid Dwellings (>200 sf)"
+        return "permit_exempt_dry_cabin", "Class B — Compact cabins"
+    return "conditioned_dwelling", "Class A — Larger shelters"
 
 
 def score_building(
@@ -125,9 +125,29 @@ def score_building(
     return round(composite, 1)
 
 
+def validate_report(proof):
+    checks = proof["checks"]
+    states = [c["status"] for c in checks]
+    if not states or set(states) - {"PASS", "WARN", "FAIL"}:
+        raise ValueError("Empty or unknown check status")
+    expected = "FAIL" if "FAIL" in states else "WARN" if "WARN" in states else "PASS"
+    if expected != proof["overall_status"] or any(
+        proof["summary"].get(key, 0) != states.count(value)
+        for key, value in (("passed","PASS"), ("failed","FAIL"), ("warned","WARN"))
+    ):
+        raise ValueError(f"Inconsistent report for {proof.get('project_slug')}")
+    return expected
+
+
 def main():
     catalog_path = PROJECTS_DIR / "catalog_index.json"
     catalog = json.loads(catalog_path.read_text())
+    existing = {item["slug"] for item in catalog}
+    if len(existing) != len(catalog):
+        raise ValueError("Duplicate catalog slug")
+    for file in sorted(PROJECTS_DIR.glob("*/project.json")):
+        if file.parent.name not in existing:
+            catalog.append({"slug":file.parent.name})
 
     leaderboard_entries = []
 
@@ -140,6 +160,10 @@ def main():
         proj = json.loads(proj_path.read_text())
         proof = json.loads(proof_path.read_text())
 
+        if proj["slug"] != slug or proof.get("project_slug",slug) != slug:
+            raise ValueError(f"Project identity mismatch for {slug}")
+        item.update(name=proj["name"], category=proj["category"], footprint_sqft=proj["dimensions"]["footprint_sqft"],
+                    solo_feasible=bool(proj.get("realism",{}).get("solo_feasible")))
         fp = float(proj.get("dimensions", {}).get("footprint_sqft", 0))
         shell_usd, turnkey_usd = compute_shell_and_turnkey(pdir, proj)
         shell_psf = round(shell_usd / max(1.0, fp), 2)
@@ -161,7 +185,7 @@ def main():
         trailer_trips = int(proj.get("metrics", {}).get("trailer_trips_7k_gvwr", 2))
         solo_feasible = bool(proj.get("realism", {}).get("solo_feasible", False))
 
-        overall_status = proof.get("overall_status", "WARN")
+        overall_status = validate_report(proof)
         passed_cnt = int(proof.get("summary", {}).get("passed", 0))
         warned_cnt = int(proof.get("summary", {}).get("warned", 0))
         failed_cnt = int(proof.get("summary", {}).get("failed", 0))
@@ -177,6 +201,7 @@ def main():
             solo_feasible=solo_feasible,
         )
 
+        item["metrics"] = dict(proj["metrics"])
         item["is_flagship"] = is_flagship
         item["building_class"] = bclass
         item["building_class_label"] = bclass_label
@@ -213,6 +238,7 @@ def main():
             proj["building_class"] = bclass
             proj["governing_check_id"] = gov_id
             proj["governing_check_label"] = gov_msg
+            item["metrics"] = dict(proj["metrics"])
             proj_path.write_text(json.dumps(proj, indent=2) + "\n", encoding="utf-8")
 
         leaderboard_entries.append({
@@ -223,7 +249,7 @@ def main():
             "building_class": bclass,
             "building_class_label": bclass_label,
             "is_flagship": is_flagship,
-            "footprint_sqft": round(fp),
+            "footprint_sqft": fp,
             "cost_usd": shell_usd,
             "cost_per_sqft": shell_psf,
             "turnkey_cost_usd": turnkey_usd,
@@ -236,7 +262,7 @@ def main():
             "waste_pct": waste_pct,
             "trailer_trips": trailer_trips,
             "solo_feasible": solo_feasible,
-            "passed_all_gates": failed_cnt == 0,
+            "passed_all_gates": overall_status == "PASS",
             "score_100": score,
         })
 
@@ -247,6 +273,9 @@ def main():
 
     class_counters: dict[str, int] = {}
     for overall_idx, e in enumerate(leaderboard_entries, start=1):
+        if not e["passed_all_gates"]:
+            e["overall_rank"] = e["class_rank"] = None
+            continue
         bc = e["building_class"]
         class_counters[bc] = class_counters.get(bc, 0) + 1
         e["overall_rank"] = overall_idx
@@ -255,17 +284,17 @@ def main():
     catalog_path.write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
 
     leaderboard = {
-        "generated_by": "Fieldcraft v4.1 Stratified Proof Scorer (All 15 Verified Builds)",
+        "generated_by": "Fieldcraft 4.2 · Saved design checks",
         "classes": [
             {
                 "id": "conditioned_dwelling",
-                "label": "Class A — Conditioned Off-Grid Dwellings",
-                "description": "Enclosed, insulated cabins, haciendas, domes, towers, and steel observatories (>200 sq ft).",
+                "label": "Class A — Larger shelters",
+                "description": "Cabins, domes, towers and pavilions with more than 200 square feet of listed area.",
             },
             {
                 "id": "permit_exempt_dry_cabin",
-                "label": "Class B — Permit-Exempt Dry Cabins (IRC R105.2 ≤200 sf)",
-                "description": "Compact single-module dry shelters engineered under the 200 sq ft IRC R105.2 exemption threshold.",
+                "label": "Class B — Compact cabins",
+                "description": "Dry shelters up to 200 square feet. Check local permit requirements for your intended use.",
             },
             {
                 "id": "shade_utility",

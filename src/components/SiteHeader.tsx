@@ -8,12 +8,13 @@ import { SITE_CONFIG } from "@/config/site";
 import { useTheme } from "./ThemeProvider";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Catalog" },
+  { href: "/", label: "Discover" },
+  { href: "/shelters/", label: "Shelters" },
   { href: "/budget/", label: "Budget" },
-  { href: "/pods/", label: "Pods" },
-  { href: "/leaderboard/", label: "Leaderboard" },
+  { href: "/pods/", label: "Utilities" },
+  { href: "/leaderboard/", label: "Build scores" },
   { href: "/tools/", label: "Tools" },
-  { href: "/agents/", label: "Agents" },
+  { href: "/workshop/", label: "Workshop" },
 ];
 
 export function SiteHeader() {
@@ -26,36 +27,38 @@ export function SiteHeader() {
   const isActiveHref = (href: string) => {
     const normHref = href.replace(/\/+$/, "") || "/";
     if (normHref === "/") {
-      return normalizedPath === "/" || normalizedPath.startsWith("/projects");
+      return normalizedPath === "/" || normalizedPath.startsWith("/work/");
     }
-    return normalizedPath === normHref || normalizedPath.startsWith(`${normHref}/`);
+    return (normHref === "/shelters" && normalizedPath.startsWith("/projects")) || normalizedPath === normHref || normalizedPath.startsWith(`${normHref}/`);
   };
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-[#E2DDD2] bg-[#F5F2EB]/95 backdrop-blur-md dark:border-zinc-800/90 dark:bg-[#111110]/95">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="ex-bound flex h-[68px] items-center justify-between gap-3">
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
           className="group inline-flex shrink-0 items-center gap-2.5 text-[#141413] dark:text-[#F5F2EB]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded bg-[#141413] font-mono text-xs font-bold tracking-tight text-[#FAF8F4] transition-colors group-hover:bg-[#C2410C] dark:bg-[#F5F2EB] dark:text-[#141413] dark:group-hover:bg-[#EA580C] dark:group-hover:text-white">
-            {SITE_CONFIG.shortMark}
-          </span>
-          <span className="text-sm font-semibold tracking-tight">
+          <svg aria-hidden="true" viewBox="0 0 40 36" width="39" height="36" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
+            <path d="M2 30 16 6l14 24H2Zm11 0 11-19 14 19H13ZM9 19h12"/>
+            <circle cx="32" cy="6" r="4" fill="#b04420" stroke="none"/>
+          </svg>
+          <span className="text-[28px] font-serif font-bold tracking-[-.06em]">
             {SITE_CONFIG.name}
           </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map(({ href, label }) => {
             const active = isActiveHref(href);
             return (
               <Link
                 key={href}
+                aria-current={active ? "page" : undefined}
                 href={href}
-                className={`shrink-0 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`shrink-0 rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
                   active
                     ? "bg-[#141413] text-[#FAF8F4] dark:bg-[#F5F2EB] dark:text-[#141413]"
                     : "text-[#57534E] hover:bg-[#EAE5DA] hover:text-[#141413] dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-[#F5F2EB]"
@@ -91,7 +94,7 @@ export function SiteHeader() {
         </nav>
 
         {/* Mobile Controls + Hamburger */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <a
             href={SITE_CONFIG.githubRepoUrl}
             target="_blank"
@@ -123,7 +126,7 @@ export function SiteHeader() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#E2DDD2] bg-[#FAF8F4] px-4 py-3 dark:border-zinc-800 dark:bg-[#161614] md:hidden">
+        <div className="border-t border-[#E2DDD2] bg-[#FAF8F4] px-4 py-3 dark:border-zinc-800 dark:bg-[#161614] lg:hidden">
           <div className="grid grid-cols-2 gap-2">
             {NAV_ITEMS.map(({ href, label }) => {
               const active = isActiveHref(href);

@@ -34,11 +34,11 @@ export function ZipCodeValidator({
     parsedManualSnow !== null && Number.isFinite(parsedManualSnow) && parsedManualSnow >= 0;
 
   const windOk = match ? designWindMph >= match.wind_v_ult_mph : null;
-  const snowOk = match ? Math.max(20, designSnowPsf) >= match.ground_snow_psf : null;
+  const snowOk = match ? designSnowPsf >= match.ground_snow_psf : null;
 
   const manualWindOk = hasManualWind ? designWindMph >= (parsedManualWind as number) : null;
   const manualSnowOk = hasManualSnow
-    ? Math.max(20, designSnowPsf) >= (parsedManualSnow as number)
+    ? designSnowPsf >= (parsedManualSnow as number)
     : null;
 
   return (
@@ -92,7 +92,7 @@ export function ZipCodeValidator({
                   : "bg-red-100 text-red-900 dark:bg-red-950/70 dark:text-red-300"
               }`}
             >
-              Wind: {match.wind_v_ult_mph} mph ({windOk ? "PASS" : "UPGRADE REQ"})
+              Wind: {match.wind_v_ult_mph} mph ({windOk ? "Within input" : "Exceeds input"})
             </span>
             <span
               className={`rounded px-2 py-1 font-semibold ${
@@ -101,7 +101,7 @@ export function ZipCodeValidator({
                   : "bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300"
               }`}
             >
-              Snow: {match.ground_snow_psf} psf ({snowOk ? "PASS" : "UPGRADE REQ"})
+              Snow: {match.ground_snow_psf} psf ({snowOk ? "Within input" : "Exceeds input"})
             </span>
             <span className="rounded bg-[#EAE5DA] px-2 py-1 text-[#44403C] dark:bg-zinc-800 dark:text-zinc-300">
               Frost Depth: {match.frost_in}&quot;
@@ -187,7 +187,7 @@ export function ZipCodeValidator({
                     }`}
                   >
                     Manual Wind {parsedManualWind} mph vs {designWindMph} mph design:{" "}
-                    {manualWindOk ? "PASS" : "UPGRADE REQ"}
+                    {manualWindOk ? "Within input" : "Exceeds input"}
                   </span>
                 )}
                 {hasManualSnow && (
@@ -198,8 +198,8 @@ export function ZipCodeValidator({
                         : "bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300"
                     }`}
                   >
-                    Manual Snow {parsedManualSnow} psf vs {Math.max(20, designSnowPsf)} psf roof:{" "}
-                    {manualSnowOk ? "PASS" : "UPGRADE REQ"}
+                    Manual Snow {parsedManualSnow} psf vs {designSnowPsf} psf ground design:{" "}
+                    {manualSnowOk ? "Within input" : "Exceeds input"}
                   </span>
                 )}
               </>

@@ -13,7 +13,7 @@ Loads ANY binary .glb architectural model and executes 5 deterministic geometric
 Then renders a headless 6-angle architectural contact sheet PNG (no GPU / EGL / Xvfb needed!):
   - 4 Isometric Corners (NE, NW, SE, SW)
   - Front Architectural Elevation (orthographic)
-  - Dollhouse Cutaway (roof_assembly hidden to inspect interior partitions & framing)
+  - Horizontal section (pixel-clipped at 60 percent of model height)
 
 Outputs `qa_report.json` + `<stem>_contact_sheet.png` and exits 0 (PASS) or 1 (FAIL) for CI.
 """
@@ -199,6 +199,7 @@ def _render_view(
     height: int = 440,
     ortho_scale: float = 1.0,
     hide_nodes: Tuple[str, ...] = (),
+    cut_y: float | None = None,
     bg_top: Tuple[int, int, int] = (232, 238, 244),
     bg_bot: Tuple[int, int, int] = (247, 244, 238),
 ) -> Image.Image:
@@ -313,6 +314,9 @@ def _render_view(
             w_2 = 1.0 - w_0 - w_1
 
             mask = (w_0 >= -1e-4) & (w_1 >= -1e-4) & (w_2 >= -1e-4)
+            if cut_y is not None:
+                heights = w_0*w0[ti,1] + w_1*w1[ti,1] + w_2*w2[ti,1]
+                mask &= heights <= cut_y
             if not np.any(mask):
                 continue
 
@@ -346,8 +350,8 @@ def render_contact_sheet(
     center = (bmin + bmax) * 0.5
     extent = np.linalg.norm(bmax - bmin)
     dist = max(12.0, extent * 2.0)
-    ortho_iso = max(2.8, extent * 0.44)
-    ortho_elev = max(2.6, extent * 0.41)
+    ortho_iso = max(1.0, extent * 0.54)
+    ortho_elev = max(1.0, extent * 0.46)
 
     views = [
         ("01 / ISOMETRIC NE", center + np.array([1.0, 0.72, 1.0]) / np.sqrt(2.52) * dist, ortho_iso, ()),
@@ -355,13 +359,13 @@ def render_contact_sheet(
         ("03 / ISOMETRIC SE", center + np.array([1.0, 0.72, -1.0]) / np.sqrt(2.52) * dist, ortho_iso, ()),
         ("04 / ISOMETRIC SW", center + np.array([-1.0, 0.72, -1.0]) / np.sqrt(2.52) * dist, ortho_iso, ()),
         ("05 / FRONT ELEVATION", center + np.array([0.0, 0.04, 1.0]) * dist, ortho_elev, ()),
-        ("06 / DOLLHOUSE CUTAWAY", center + np.array([0.78, 1.15, 0.92]) / np.sqrt(2.77) * dist, ortho_iso * 0.96, ("roof_assembly",)),
+        ("06 / SECTION AT 60% HEIGHT", center + np.array([0.78, 1.15, 0.92]) / np.sqrt(2.77) * dist, ortho_iso, ()),
     ]
 
     tile_w, tile_h = 580, 430
     pad = 16
     header_h = 84
-    footer_h = 54
+    footer_h = 70
     sheet_w = pad * 4 + tile_w * 3
     sheet_h = header_h + pad * 3 + tile_h * 2 + footer_h
 
@@ -374,11 +378,11 @@ def render_contact_sheet(
         font_label = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 13)
         font_mono = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 13)
     except Exception:
-        font_title = font_sub = font_label = font_mono = ImageFont.load_default()
+        font_title, font_sub, font_label, font_mono = (ImageFont.load_default(size=v) for v in (22,15,13,13))
 
     # Header bar
     draw.rectangle([0, 0, sheet_w, header_h], fill=(24, 28, 35))
-    draw.text((22, 16), f"FIELDCRAFT ANTI-SLOP QA CONTACT SHEET  //  {model_name}", fill=(242, 245, 248), font=font_title)
+    draw.text((22, 16), f"FIELDCRAFT     /     MODEL REVIEW     /     {model_name}", fill=(242, 245, 248), font=font_title)
     dims_txt = report["checks"]["real_world_meter_scale"]["detail"]
     tris_txt = report["checks"]["triangle_budget"]["detail"]
     y0_txt = report["checks"]["floor_y0_alignment"]["detail"]
@@ -398,11 +402,12 @@ def render_contact_sheet(
         x0 = pad + col * (tile_w + pad)
         y0 = header_h + pad + row * (tile_h + pad)
 
-        tile = _render_view(primitives, eye, center, width=tile_w, height=tile_h, ortho_scale=o_scale, hide_nodes=hide_nodes)
+        tile = _render_view(primitives, eye, center, width=tile_w, height=tile_h, ortho_scale=o_scale, hide_nodes=hide_nodes,
+                            cut_y=float(bmin[1]+0.60*(bmax[1]-bmin[1])) if idx_v==5 else None)
         sheet.paste(tile, (x0, y0))
         draw.rectangle([x0, y0, x0 + tile_w, y0 + tile_h], outline=(52, 60, 72), width=2)
         # Camera label pill
-        draw.rectangle([x0 + 10, y0 + 10, x0 + 235, y0 + 36], fill=(18, 21, 26))
+        draw.rectangle([x0 + 10, y0 + 10, x0 + 265, y0 + 36], fill=(18, 21, 26))
         draw.text((x0 + 18, y0 + 16), label, fill=(240, 244, 248), font=font_label)
 
     # Footer bar with 5 cleanly spaced gate status pills
@@ -410,10 +415,10 @@ def render_contact_sheet(
     draw.rectangle([0, fy, sheet_w, sheet_h], fill=(24, 28, 35))
     short_names = {
         "watertight_manifold": "WATERTIGHT",
-        "non_overlapping_geometry": "NON-OVERLAP",
+        "non_overlapping_geometry": "TRIANGLE INTEGRITY",
         "triangle_budget": "TRI BUDGET",
         "real_world_meter_scale": "METER SCALE",
-        "floor_y0_alignment": "FLOOR Y=0",
+        "floor_y0_alignment": "LOWEST POINT AT ZERO",
     }
     col_w = (sheet_w - 44) // 5
     for i, (key, info) in enumerate(report["checks"].items()):
@@ -425,7 +430,8 @@ def render_contact_sheet(
         draw.rounded_rectangle([bx0, fy + 10, bx1, fy + footer_h - 10], radius=6, fill=bg_c)
         label = short_names.get(key, key.upper())
         short_det = info["detail"].split("(")[0].strip()
-        draw.text((bx0 + 10, fy + 18), f"[{status}] {label}: {short_det}", fill=fg_c, font=font_mono)
+        draw.text((bx0 + 10, fy + 16), f"{status}   /   {label}", fill=fg_c, font=font_label)
+        draw.text((bx0 + 10, fy + 36), short_det, fill=fg_c, font=font_mono)
 
     out_path = Path(out_png)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -453,21 +459,22 @@ def main() -> int:
     out_dir = Path(args.out_dir) if args.out_dir else glb_path.parent
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    _, _, primitives = read_glb(glb_path)
+    from scripts.render_all_thumbnails import load_transformed_primitives
+    primitives = load_transformed_primitives(glb_path, center=False)
     report = run_geometric_checks(
         primitives,
         min_tris=args.min_tris,
         max_tris=args.max_tris,
         y0_tol_m=args.y0_tol,
     )
-    report["model_file"] = glb_path.name
+    report["model_file"] = glb_path.parent.name + "/" + glb_path.name
     report["file_size_kb"] = round(glb_path.stat().st_size / 1024.0, 1)
 
     report_path = out_dir / "qa_report.json"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     sheet_path = out_dir / f"{glb_path.stem}_contact_sheet.png"
-    render_contact_sheet(primitives, report, sheet_path, model_name=glb_path.name)
+    render_contact_sheet(primitives, report, sheet_path, model_name=report["model_file"])
 
     print(f"=== Fieldcraft Anti-Slop QA Gate: {glb_path.name} ({report['file_size_kb']} KB) ===")
     for k, v in report["checks"].items():

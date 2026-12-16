@@ -30,7 +30,7 @@ const TOOLS = [
     href: "/tools/rainwater-calculator/",
     title: "Metal Roof Rainwater Catchment Calculator",
     tag: "TWDB Off-Grid Water",
-    desc: "Estimate annual rainwater harvest and cistern sizing using the Texas Water Development Board 0.623 × 0.85 metal roof coefficient.",
+    desc: "Estimate annual rainwater yield and compare it with your daily demand.",
     icon: CloudRain,
   },
 ];

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import "./atlas.css";
+import "./exhibit.css";
 import { SITE_CONFIG } from "@/config/site";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -21,9 +23,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: SITE_CONFIG.ogImage,
-        width: 1200,
-        height: 800,
-        alt: "Fieldcraft Mojave 8x8 off-grid desert shelter",
+        width: 1860,
+        height: 1163,
+        alt: "Crosswind XIV timber roadrunner in the desert",
       },
     ],
   },
@@ -77,6 +79,7 @@ export default function RootLayout({
                   Details
                 </Link>
                 <span className="text-[#C6BFAF]">·</span>
+                <Link href="/agents/">Agents</Link>
                 <Link href="/spec/" className="font-mono hover:text-[#141413] dark:hover:text-zinc-200">
                   Spec
                 </Link>

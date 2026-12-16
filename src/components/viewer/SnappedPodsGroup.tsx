@@ -59,11 +59,9 @@ export function SnappedPodsGroup({
   shelterBounds: { width: number; height: number; depth: number };
   shelterWidthFt: number;
 }) {
-  // Determine scene unit scale relative to feet (1.0 for feet-based models, ~0.3048 for metric GLBs)
-  const unitsPerFoot =
-    shelterWidthFt > 0 ? shelterBounds.width / shelterWidthFt : 0.3048;
-  // Pod GLBs are modeled in meters (0.3048m per ft)
-  const podScale = Math.max(0.25, unitsPerFoot / 0.3048);
+  // Both binary models are in metres. Roof overhangs must not scale the pods.
+  const unitsPerFoot = 0.3048;
+  const podScale = 1;
 
   const instances: SnappedPodInstance[] = pods.map((pod, idx) => {
     const anchors = pod.snap_anchors?.[shelterSlug];

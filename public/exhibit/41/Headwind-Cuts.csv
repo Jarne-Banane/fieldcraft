@@ -1,0 +1,40 @@
+﻿Stud,Part ID,Description,Each,Square blank length (in),Stock width (in),Stock thickness (in),Blank miter (deg),Blank bevel (deg),Finish cuts,Pattern sheets,Layer with beak right,Face finish,Match codes on pattern
+1,Rail 01,Front rail,1,35,3.5,1.5,0,0,"33 in top. Opposing 30 degree bevels, miter 0",Guide page 6,Base,Ink,
+1,V1,Belly,1,16,3.5,1.5,0,0,Jigsaw vertical to pattern V,Sheet 08–09,Near 1,Clear,LV VX VY
+1,Y2,Wing cover,1,15,3.5,1.5,0,0,Jigsaw vertical to pattern Y,Sheet 16–17,Far 2,Oxide,VY
+1,R1,Side crest,1,10,3.5,1.5,0,0,Jigsaw vertical to pattern R,Sheet 13,Near 1,Oxide,CR
+2,Rail 02,Middle rail,1,35,3.5,1.5,0,0,"33 in top. Opposing 30 degree bevels, miter 0",Guide page 6,Base,Ink,
+2,V2,Belly,1,16,3.5,1.5,0,0,Jigsaw vertical to pattern V,Sheet 08–09,Far 1,Clear,LV VX VY
+2,P1,Foot,1,14,3.5,1.5,0,0,Jigsaw vertical to pattern P,Sheet 07–08,Near 1,Walnut,LP
+2,J,Raised shin,1,10,3.5,1.5,0,0,Jigsaw vertical to pattern J,Sheet 07,Center,Walnut,UJ JF
+2,I2,Hackle,1,10,3.5,1.5,0,0,Jigsaw vertical to pattern I,Sheet 20,Far 2,Clear,KI
+3,Rail 03,Back rail,1,35,3.5,1.5,0,0,"33 in top. Opposing 30 degree bevels, miter 0",Guide page 6,Base,Ink,
+3,D1,Low streamer,1,16,3.5,1.5,0,0,Jigsaw vertical to pattern D,Sheet 19,Near 2,Ink,AD
+3,P2,Foot,1,14,3.5,1.5,0,0,Jigsaw vertical to pattern P,Sheet 07–08,Far 1,Walnut,LP
+3,K1,Throat,1,10,3.5,1.5,0,0,Jigsaw vertical to pattern K,Sheet 12,Near 1,Honey,NK KI
+3,Z2,Flash,1,10,3.5,1.5,0,0,Jigsaw vertical to pattern Z,Sheet 20,Far 2,Clear,HZ
+4,T,Center tail,1,31,3.5,1.5,0,0,Jigsaw vertical to pattern T,Sheet 02–03,Center,Ink,TA TS
+4,C,Crown,1,16,3.5,1.5,0,0,Jigsaw vertical to pattern C,Sheet 06,Center,Ink,CH CR
+4,Y1,Wing cover,1,15,3.5,1.5,0,0,Jigsaw vertical to pattern Y,Sheet 16–17,Near 2,Oxide,VY
+4,F,Air foot,1,12,3.5,1.5,0,0,Jigsaw vertical to pattern F,Sheet 14–15,Far 1,Walnut,JF
+4,Z1,Flash,1,10,3.5,1.5,0,0,Jigsaw vertical to pattern Z,Sheet 20,Near 2,Clear,HZ
+5,A1,Lower tail,1,22,3.5,1.5,0,0,Jigsaw vertical to pattern A,Sheet 10–11,Near 1,Oxide,TA AW AD
+5,X1,Flight feather,1,20,3.5,1.5,0,0,Jigsaw vertical to pattern X,Sheet 15–16,Near 2,Ink,SX VX XM
+5,M2,Scapular,1,16,3.5,1.5,0,0,Jigsaw vertical to pattern M,Sheet 21,Far 3,Amber,XM WM
+5,H2,Mask,1,12,3.5,1.5,0,0,Jigsaw vertical to pattern H,Sheet 12–13,Far 1,Ink,NH BH CH HZ
+5,I1,Hackle,1,10,3.5,1.5,0,0,Jigsaw vertical to pattern I,Sheet 20,Near 2,Clear,KI
+6,A2,Lower tail,1,22,3.5,1.5,0,0,Jigsaw vertical to pattern A,Sheet 10–11,Far 1,Oxide,TA AW AD
+6,X2,Flight feather,1,20,3.5,1.5,0,0,Jigsaw vertical to pattern X,Sheet 15–16,Far 2,Ink,SX VX XM
+6,N,Neck spar,1,15,3.5,1.5,0,0,Jigsaw vertical to pattern N,Sheet 04,Center,Clear,NS NK NH
+6,H1,Mask,1,12,3.5,1.5,0,0,Jigsaw vertical to pattern H,Sheet 12–13,Near 1,Ink,NH BH CH HZ
+6,R2,Side crest,1,10,3.5,1.5,0,0,Jigsaw vertical to pattern R,Sheet 13,Far 1,Oxide,CR
+7,W1,Wing mantle,1,22,3.5,1.5,0,0,Jigsaw vertical to pattern W,Sheet 17–18,Near 2,Walnut,SW AW WM
+7,B,Bill,1,18,3.5,1.5,0,0,Jigsaw vertical to pattern B,Sheet 05,Center,Ink,BH
+7,M1,Scapular,1,16,3.5,1.5,0,0,Jigsaw vertical to pattern M,Sheet 21,Near 3,Amber,XM WM
+7,S2,Shoulder,1,13,3.5,1.5,0,0,Jigsaw vertical to pattern S,Sheet 09–10,Far 1,Honey,TS NS SX SW
+7,U,Raised thigh,1,10,3.5,1.5,0,0,Jigsaw vertical to pattern U,Sheet 14,Far 1,Amber,LU UJ
+8,W2,Wing mantle,1,22,3.5,1.5,0,0,Jigsaw vertical to pattern W,Sheet 17–18,Far 2,Walnut,SW AW WM
+8,L,Drive leg,1,16,3.5,1.5,0,0,Jigsaw vertical to pattern L,Sheet 01,Center,Walnut,LP LV LU
+8,D2,Low streamer,1,16,3.5,1.5,0,0,Jigsaw vertical to pattern D,Sheet 19,Far 2,Ink,AD
+8,S1,Shoulder,1,13,3.5,1.5,0,0,Jigsaw vertical to pattern S,Sheet 09–10,Near 1,Honey,TS NS SX SW
+8,K2,Throat,1,10,3.5,1.5,0,0,Jigsaw vertical to pattern K,Sheet 12,Far 1,Honey,NK KI

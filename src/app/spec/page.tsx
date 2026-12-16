@@ -1,5 +1,4 @@
-import fs from "fs";
-import path from "path";
+import {loadRootMarkdown} from "@/lib/platformData";
 import React from "react";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
@@ -14,11 +13,7 @@ export const metadata = {
 };
 
 export default function SpecPage() {
-  const specPath = path.join(process.cwd(), "PROJECTS_SPEC.md");
-  const specMd = fs.existsSync(specPath)
-    ? fs.readFileSync(specPath, "utf8")
-    : "# PROJECTS_SPEC.md not found";
-
+  const specMd = loadRootMarkdown("PROJECTS_SPEC.md");
   return (
     <div className="mx-auto max-w-4xl overflow-x-hidden px-4 py-8 sm:px-6 lg:px-8">
       <Link

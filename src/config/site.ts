@@ -4,11 +4,11 @@
 export const SITE_CONFIG = {
   name: "Fieldcraft",
   shortMark: "FC",
-  tagline: "Pick a budget. Get a buildable off-grid shelter.",
+  tagline: "Sculptures and shelters of West Texas",
   subtitle:
-    "Open-source off-grid shelters with 3D models, IRC/ASCE structural calcs, and West Texas yard shopping lists — tested on our own Terlingua build.",
+    "Explore timber wildlife, kinetic forms and desert shelter designs through models, drawings and field notes.",
   url: "https://fieldcraft-shelters.netlify.app",
-  ogImage: "/projects/desert-micro-shelter/photos/desert-envelope-complete.jpg",
+  ogImage: "/exhibit/61.webp",
   builderName: "Jarne",
   builderHandle: "@jarneoffgrid",
   builderXUrl: "https://x.com/jarneoffgrid",
@@ -18,5 +18,5 @@ export const SITE_CONFIG = {
   specVersion: "4.1",
   projectsDir: "public/projects",
   footerNote:
-    "Open-source architectural engineering aid (MIT code / CERN-OHL-S v2 hardware plans). Not a PE stamp; verify site loads and local AHJ rules before construction.",
+    "Sculptures and shelter studies from West Texas. Check site loads and local requirements with a qualified professional before building.",
 } as const;

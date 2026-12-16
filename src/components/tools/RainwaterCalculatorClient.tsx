@@ -20,7 +20,7 @@ export function RainwaterCalculatorClient() {
 
   const annualGal = Math.round(roofSqft * rainIn * 0.623 * 0.85);
   const daysSupply = dailyGal > 0 ? Math.round(annualGal / dailyGal) : 0;
-  const recommendedCisterns = Math.max(1, Math.ceil(annualGal / 2500));
+  const annualTankVolumes = annualGal / 2500;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
@@ -35,14 +35,13 @@ export function RainwaterCalculatorClient() {
       <div className="mt-4 space-y-6">
         <div>
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-sky-700 dark:text-sky-400">
-            TWDB Off-Grid Water Formula
+            Annual water balance
           </span>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#141413] dark:text-zinc-50 sm:text-3xl">
             Off-Grid Metal Roof Rainwater Catchment Calculator
           </h1>
           <p className="mt-2 text-sm text-[#57534E] dark:text-zinc-400">
-            Uses the Texas Water Development Board equation (0.623 gal/sq ft/in &times; 0.85
-            conservative Galvalume metal roof runoff efficiency).
+            Uses roof area, annual rainfall and an assumed 85% collection rate. Annual yield alone cannot predict dry spells or size storage.
           </p>
         </div>
 
@@ -67,7 +66,7 @@ export function RainwaterCalculatorClient() {
               min="20"
               max="5000"
               value={roofSqft}
-              onChange={(e) => setRoofSqft(Number(e.target.value) || 0)}
+              onChange={(e) => setRoofSqft(Math.max(0,Number(e.target.value) || 0))}
               className="mt-1.5 h-10 w-full rounded-lg border border-[#D6CFC2] bg-white p-2 font-mono text-xs text-[#141413] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
             />
           </label>
@@ -79,7 +78,7 @@ export function RainwaterCalculatorClient() {
               min="0"
               max="120"
               value={rainIn}
-              onChange={(e) => setRainIn(Number(e.target.value) || 0)}
+              onChange={(e) => setRainIn(Math.max(0,Number(e.target.value) || 0))}
               className="mt-1.5 h-10 w-full rounded-lg border border-[#D6CFC2] bg-white p-2 font-mono text-xs text-[#141413] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
             />
           </label>
@@ -90,7 +89,7 @@ export function RainwaterCalculatorClient() {
               min="1"
               max="500"
               value={dailyGal}
-              onChange={(e) => setDailyGal(Number(e.target.value) || 0)}
+              onChange={(e) => setDailyGal(Math.max(0,Number(e.target.value) || 0))}
               className="mt-1.5 h-10 w-full rounded-lg border border-[#D6CFC2] bg-white p-2 font-mono text-xs text-[#141413] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
             />
           </label>
@@ -105,12 +104,12 @@ export function RainwaterCalculatorClient() {
             <div className="mt-1 text-xl font-bold">{annualGal.toLocaleString("en-US")} gal</div>
           </div>
           <div>
-            <div className="text-xs uppercase opacity-75">Autonomy Days/Yr</div>
-            <div className="mt-1 text-xl font-bold">{daysSupply} days</div>
+            <div className="text-xs uppercase opacity-75">Equivalent days of demand</div>
+            <div className="mt-1 text-xl font-bold">{dailyGal>0 ? daysSupply+" days" : "Enter daily use"}</div>
           </div>
           <div>
-            <div className="text-xs uppercase opacity-75">2,500-Gal Cistern Pods</div>
-            <div className="mt-1 text-xl font-bold">{recommendedCisterns}&times; TLV02500</div>
+            <div className="text-xs uppercase opacity-75">Annual yield in 2,500-gallon tanks</div>
+            <div className="mt-1 text-xl font-bold">{annualTankVolumes.toFixed(2)} tankfuls</div>
           </div>
         </div>
 

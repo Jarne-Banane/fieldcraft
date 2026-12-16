@@ -99,8 +99,8 @@
     "trailer_trips_7k_gvwr": 4,
     "lumber_waste_pct": 3.35,
     "estimated_build_hours": 161.4,
-    "glb_nodes": 194,
-    "glb_bytes": 42116,
+    "glb_nodes": 195,
+    "glb_bytes": 42312,
     "bom_line_count": 23
   },
   "realism": {

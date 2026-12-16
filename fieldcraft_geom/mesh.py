@@ -517,7 +517,7 @@ def read_glb(filepath: str | Path) -> Tuple[dict, bytes, List[dict]]:
     """
     raw = Path(filepath).read_bytes()
     magic, version, length = struct.unpack_from("<III", raw, 0)
-    if magic != 0x46546C67 or version != 2:
+    if magic != 0x46546C67 or version != 2 or length != len(raw):
         raise ValueError(f"Not a valid glTF 2.0 .glb file: {filepath}")
 
     offset = 12

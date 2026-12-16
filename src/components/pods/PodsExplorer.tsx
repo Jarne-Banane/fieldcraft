@@ -1,4 +1,5 @@
 "use client";
+import { ModelBoundary } from "@/components/viewer/ModelBoundary";
 
 import React, { Suspense, useState } from "react";
 import dynamic from "next/dynamic";
@@ -130,7 +131,7 @@ export function PodsExplorer({
         {/* 3D GLB Pod Viewer */}
         <div className="min-w-0 space-y-4 lg:col-span-7">
           <Suspense fallback={null}>
-            <PodCanvas3D glbUrl={activePod.glbUrl} isDark={isDark} podName={activePod.name} />
+            <ModelBoundary key={activePod.pod_id} preview={`/pods/${activePod.pod_id}/preview.png`} name={activePod.name}><PodCanvas3D glbUrl={activePod.glbUrl} isDark={isDark} podName={activePod.name} /></ModelBoundary>
           </Suspense>
 
           {/* Snap-Port Coordinates Table */}

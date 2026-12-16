@@ -12,7 +12,7 @@ import { EngineeringDisclaimer } from "@/components/platform/EngineeringDisclaim
 export const metadata = {
   title: "Stratified AI Design Bounty Leaderboard & Benchmark",
   description:
-    "All 15 verified Fieldcraft buildings stratified across Conditioned Dwellings, Permit-Exempt Dry Cabins, and Unconditioned Shade Structures.",
+    "Compare design scores within each class and review unresolved checks.",
 };
 
 export default function LeaderboardPage() {
@@ -27,8 +27,8 @@ export default function LeaderboardPage() {
     },
     {
       id: "permit_exempt_dry_cabin",
-      label: "Class B — Permit-Exempt Dry Cabins (IRC R105.2 ≤200 sf)",
-      description: "Compact single-module dry shelters engineered under the 200 sq ft IRC R105.2 exemption threshold.",
+      label: "Class B — Compact cabins",
+      description: "Compact dry shelters with up to 200 square feet of listed area.",
     },
     {
       id: "shade_utility",
@@ -51,9 +51,7 @@ export default function LeaderboardPage() {
               Stratified Design Leaderboard ({lb.entries.length} Buildings)
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-[#57534E] dark:text-zinc-400">
-              Only 100% PASS assemblies are ranked (#1, #2, …) in descending score order within
-              their structural class using Shell $/sq ft, governing member DCR margin, IECC
-              completeness, lift weight, and cutlist waste.
+              Ranked designs passed every saved calculation. Scores weight shell cost per square foot (30%), demand-to-capacity ratio (25%), check status (20%), solo feasibility (15%) and waste (10%). Geometry is reviewed separately. These scores do not establish code compliance.
             </p>
           </div>
 
@@ -154,7 +152,7 @@ export default function LeaderboardPage() {
                             {r.trailer_trips} trailer trip
                             {r.trailer_trips === 1 ? "" : "s"}
                             {r.turnkey_cost_usd
-                              ? ` · Turnkey $${r.turnkey_cost_usd.toLocaleString("en-US")}`
+                              ? ` · Listed materials $${r.turnkey_cost_usd.toLocaleString("en-US")}`
                               : ""}
                           </div>
                         </td>
@@ -196,7 +194,7 @@ export default function LeaderboardPage() {
                 <div className="border-t border-amber-300/70 bg-amber-50/50 px-5 py-4 dark:border-amber-900/50 dark:bg-amber-950/20">
                   <div className="flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-amber-900 dark:text-amber-300">
                     <AlertTriangle className="h-4 w-4" />
-                    <span>Pending Code Verification (Unranked until 100% PASS)</span>
+                    <span>Unranked · Review the saved checks</span>
                   </div>
                   <div className="mt-2.5 space-y-2">
                     {unrankedRows.map((r) => (
@@ -213,13 +211,13 @@ export default function LeaderboardPage() {
                           </Link>
                           <div className="mt-0.5 font-mono text-xs text-[#57534E] dark:text-zinc-400">
                             {r.footprint_sqft} sf · ${r.cost_usd.toLocaleString("en-US", { maximumFractionDigits: 0 })} ($
-                            {r.cost_per_sqft.toFixed(2)}/sf) · Raw Score {r.score_100.toFixed(1)} (excluded from class rank while WARN)
+                            {r.cost_per_sqft.toFixed(2)}/sf) · Raw Score {r.score_100.toFixed(1)} ({r.proof_status})
                           </div>
                         </div>
                         <ProofStatusBadge
                           status={r.proof_status}
                           passed={r.proof_passed}
-                          warned={1}
+                          warned={r.proof_status === "WARN" ? 1 : 0}
                           total={r.proof_total}
                           compact
                         />

@@ -10,63 +10,7 @@ import { ArrowRight, Mountain, Sun } from "lucide-react";
 import { getTerlinguaLighting, TerlinguaLandscape } from "@/components/viewer/TerlinguaLandscape";
 import type { ModelBoundsInfo } from "@/components/viewer/GlbProjectModel";
 
-interface ShowcaseItem {
-  slug: string;
-  label: string;
-  title: string;
-  glbUrl: string;
-  footprintSqFt: number;
-  shellUsd: number;
-  proofLabel: string;
-}
-
-const SHOWCASE_MODELS: ShowcaseItem[] = [
-  {
-    slug: "terlingua-12x16-basecamp",
-    label: "Terlingua 12×16",
-    title: "Terlingua 12×16 Basecamp",
-    glbUrl: "/projects/terlingua-12x16-basecamp/model.glb?v=529036",
-    footprintSqFt: 192,
-    shellUsd: 4597,
-    proofLabel: "9/9 PASS",
-  },
-  {
-    slug: "rimshot-cantilever-observatory",
-    label: "Rim-Shot Observatory",
-    title: "Rim-Shot 14×44 Cantilever Observatory",
-    glbUrl: "/projects/rimshot-cantilever-observatory/model.glb",
-    footprintSqFt: 616,
-    shellUsd: 33477,
-    proofLabel: "10/10 PASS",
-  },
-  {
-    slug: "cielo-vista-16x32-cabin",
-    label: "Cielo Vista 16×32",
-    title: "Cielo Vista 16×32 Cabin",
-    glbUrl: "/projects/cielo-vista-16x32-cabin/model.glb",
-    footprintSqFt: 512,
-    shellUsd: 8184,
-    proofLabel: "7/7 PASS",
-  },
-  {
-    slug: "fibonacci-spiral-dome",
-    label: "Fibonacci Spiral Dome",
-    title: "Fibonacci 24′ Spiral Dome",
-    glbUrl: "/projects/fibonacci-spiral-dome/model.glb",
-    footprintSqFt: 441,
-    shellUsd: 13389,
-    proofLabel: "15/15 PASS",
-  },
-  {
-    slug: "desert-micro-shelter",
-    label: "Mojave 8×8",
-    title: "Mojave 8×8 Micro-Shelter",
-    glbUrl: "/projects/desert-micro-shelter/model.glb",
-    footprintSqFt: 64,
-    shellUsd: 2595,
-    proofLabel: "Built · 7/7 PASS",
-  },
-];
+import type { ProjectCardSummary } from "@/types/project";
 
 function GroundedGlbMesh({
   url,
@@ -180,7 +124,11 @@ function ShowcaseCameraRig({
   return null;
 }
 
-export function HomeTerlinguaShowcase() {
+export function HomeTerlinguaShowcase({projects}: {projects: ProjectCardSummary[]}) {
+  const SHOWCASE_MODELS = projects.filter(p => p.glbKb).map(p => ({
+    ...p, label: p.title, glbUrl: p.modelUrl!, shellUsd: p.shellCostUsd,
+    proofLabel: p.proofTotal ? `${p.proofPassed}/${p.proofTotal} · ${p.proofStatus}` : "No report"
+  }));
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [sunHour, setSunHour] = useState(16.8);
   const [autoRotate, setAutoRotate] = useState(true);
@@ -196,6 +144,7 @@ export function HomeTerlinguaShowcase() {
   const active = SHOWCASE_MODELS[selectedIdx];
   const lighting = useMemo(() => getTerlinguaLighting(sunHour), [sunHour]);
 
+  if (!active) return null;
   return (
     <section
       aria-label="Interactive Terlingua 3D Desert Showcase"
@@ -353,7 +302,7 @@ export function HomeTerlinguaShowcase() {
               </span>
             </div>
             <div className="mt-0.5 font-mono text-xs text-[#57534E] dark:text-zinc-300">
-              {active.footprintSqFt} sf · ${active.shellUsd.toLocaleString("en-US")} all-new materials · Drag to orbit Terlingua terrain
+              {active.footprintSqFt} sf · ${active.shellUsd.toLocaleString("en-US")} shell estimate · Drag to orbit Terlingua terrain
             </div>
           </div>
 

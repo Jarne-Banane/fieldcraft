@@ -260,7 +260,7 @@ export function findMatchingBomItem(
   const layerItems = bom.filter(
     (b) => b.layer.toLowerCase() === layerId.toLowerCase()
   );
-  if (layerItems.length === 0) return bom[0] || null;
+  if (layerItems.length === 0) return null;
 
   const tokens = meshName
     .toLowerCase()
@@ -282,7 +282,7 @@ export function findMatchingBomItem(
     }
   }
 
-  return bestItem || layerItems[0];
+  return bestItem;
 }
 
 export function formatCurrency(amount: number): string {

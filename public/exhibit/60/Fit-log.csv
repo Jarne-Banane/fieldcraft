@@ -1,0 +1,62 @@
+Board,Steel,Original convex separation inches,Module,Status,Board shift inches,Delta X inches,Delta Y inches,Delta Z inches
+Truss 005,S001 Body chord,4.93,Body,Open,0.000,0.000,0.000,0.000
+Truss 137,S018 Hip brace,4.528,Body,Cleared in model,5.295,0.169,4.624,2.575
+Truss 128,S012 Hip brace,4.453,Body,Cleared in model,5.347,1.003,4.668,-2.406
+Truss 137,S048 Hip brace,3.933,Body,Cleared in model,5.295,0.169,4.624,2.575
+Truss 001,S026 Tail stay inner,3.887,Tail root,Open,0.000,0.000,0.000,0.000
+Truss 001,S056 Tail stay inner,3.887,Tail root,Open,0.000,0.000,0.000,0.000
+Truss 128,S042 Hip brace,3.221,Body,Cleared in model,5.347,1.003,4.668,-2.406
+Truss 015,S001 Body chord,2.791,Body,Open,0.000,0.000,0.000,0.000
+Face 092,S070 Bill cross pin,2.712,Head,Open,0.000,0.000,0.000,0.000
+Face 091,S070 Bill cross pin,2.694,Head,Open,0.000,0.000,0.000,0.000
+Face 093,S070 Bill cross pin,2.694,Head,Open,0.000,0.000,0.000,0.000
+Wing 060,S034 Wing outrigger,2.544,Far wing,Open,0.000,0.000,0.000,0.000
+Wing 065,S066 Wing return,2.407,Near wing,Open,0.000,0.000,0.000,0.000
+Face 092,S071 Bill cross pin,2.39,Head,Open,0.000,0.000,0.000,0.000
+Tail 052,S055 Tail spar outer,2.345,Tail tip,Cleared in model,2.460,0.054,-0.037,2.460
+Face 091,S071 Bill cross pin,2.332,Head,Open,0.000,0.000,0.000,0.000
+Face 093,S071 Bill cross pin,2.332,Head,Open,0.000,0.000,0.000,0.000
+Truss 036,S028 Neck,2.087,Neck,Open,0.000,0.000,0.000,0.000
+Truss 036,S058 Neck,2.087,Neck,Open,0.000,0.000,0.000,0.000
+Crown 075,S029 Neck,1.987,Upper neck,Cleared in model,3.866,1.328,3.260,1.599
+Wing 061,S036 Wing return,1.935,Far wing,Open,0.000,0.000,0.000,0.000
+Wing 064,S064 Wing outrigger,1.852,Near wing,Open,0.000,0.000,0.000,0.000
+Crown 075,S033 Mask tie,1.834,Head,Cleared in model,3.866,1.328,3.260,1.599
+Wing 061,S035 Wing strut,1.787,Far wing,Open,0.000,0.000,0.000,0.000
+Stride 122,S035 Wing strut,1.771,Far wing,Cleared in model,5.462,-5.374,-0.951,0.223
+Crown 075,S063 Mask tie,1.72,Head,Cleared in model,3.866,1.328,3.260,1.599
+Neck 103,S010 Thigh,1.635,Front leg,Cleared in model,2.689,1.728,-1.869,-0.868
+Truss 005,S004 Body chord,1.615,Body,Open,0.000,0.000,0.000,0.000
+Crown 082,S033 Mask tie,1.562,Head,Cleared in model,2.479,0.465,2.164,-1.116
+Tail 052,S057 Tail stay outer,1.482,Tail tip,Cleared in model,2.460,0.054,-0.037,2.460
+Wing 065,S065 Wing strut,1.459,Near wing,Open,0.000,0.000,0.000,0.000
+Truss 002,S024 Tail spar inner,1.424,Tail root,Open,0.000,0.000,0.000,0.000
+Truss 002,S054 Tail spar inner,1.424,Tail root,Open,0.000,0.000,0.000,0.000
+Crown 075,S032 Bill rail,1.32,Head,Cleared in model,3.866,1.328,3.260,1.599
+Truss 025,S030 Throat brace inner,1.253,Neck,Open,0.000,0.000,0.000,0.000
+Truss 025,S060 Throat brace inner,1.253,Neck,Open,0.000,0.000,0.000,0.000
+Stride 108,S016 Toe root,1.066,Front leg,Cleared in model,1.074,-0.454,0.310,-0.923
+Stride 110,S022 Toe root,1.066,Front leg,Cleared in model,1.071,-0.436,0.425,0.881
+Stride 117,S046 Toe root,1.066,Rear leg,Cleared in model,1.074,-0.454,0.310,-0.923
+Stride 119,S052 Toe root,1.066,Rear leg,Cleared in model,1.071,-0.436,0.425,0.881
+Truss 128,S043 Hip brace,1.029,Stern,Cleared in model,5.347,1.003,4.668,-2.406
+Tail 052,S054 Tail spar inner,1.015,Tail root,Cleared in model,2.460,0.054,-0.037,2.460
+Tail 052,S056 Tail stay inner,0.975,Tail root,Cleared in model,2.460,0.054,-0.037,2.460
+Stride 107,S014 Toe root,0.959,Front leg,Cleared in model,0.959,0.489,0.020,-0.824
+Stride 109,S020 Toe root,0.959,Front leg,Cleared in model,0.959,0.489,0.020,0.824
+Stride 116,S044 Toe root,0.959,Rear leg,Cleared in model,0.959,0.489,0.020,-0.824
+Stride 118,S050 Toe root,0.959,Rear leg,Cleared in model,0.959,0.489,0.020,0.824
+Truss 005,S042 Hip brace,0.937,Body,Open,0.000,0.000,0.000,0.000
+Truss 005,S048 Hip brace,0.937,Body,Open,0.000,0.000,0.000,0.000
+Tail 052,S067 Tail web,0.855,Tail root,Cleared in model,2.460,0.054,-0.037,2.460
+Truss 025,S006 Body chord,0.813,Body,Open,0.000,0.000,0.000,0.000
+Truss 128,S013 Hip brace,0.618,Body,Cleared in model,5.347,1.003,4.668,-2.406
+Crown 082,S063 Mask tie,0.598,Head,Cleared in model,2.479,0.465,2.164,-1.116
+Crown 082,S059 Neck,0.541,Upper neck,Cleared in model,2.479,0.465,2.164,-1.116
+Truss 040,S035 Wing strut,0.364,Far wing,Cleared in model,2.613,0.854,2.374,-0.677
+Truss 044,S065 Wing strut,0.364,Near wing,Cleared in model,0.455,-0.029,-0.032,0.452
+Truss 136,S049 Hip brace,0.364,Stern,Cleared in model,0.542,0.135,-0.010,-0.525
+Truss 136,S019 Hip brace,0.202,Body,Cleared in model,0.542,0.135,-0.010,-0.525
+Truss 025,S013 Hip brace,0.125,Body,Open,0.000,0.000,0.000,0.000
+Truss 025,S019 Hip brace,0.125,Body,Open,0.000,0.000,0.000,0.000
+Crown 082,S062 Bill rail,0.1,Head,Cleared in model,2.479,0.465,2.164,-1.116

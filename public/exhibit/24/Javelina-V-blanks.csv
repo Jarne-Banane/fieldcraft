@@ -1,0 +1,324 @@
+Part,Role,Stock feet,Board,Start inches,Across inches,Rough length inches,Rough width inches,Layout only - verify before cutting,Face Ax,Ay,Bx,By,Cx,Cy,Dx,Dy
+F1,Post,8,4x6 #1,0.25,0,40,5.5,axis -21 / 0 / -17 to -21 / 36 / -11 span 37.413
+F2,Post,8,4x6 #1,40.375,0,40,5.5,axis 38 / 0 / -17 to 38 / 36 / -11 span 37.413
+F3,Chord,8,2x6 #1,0.25,0,63.5,5.5,axis -23 / 38.75 / -11 to 40 / 38.75 / -11 span 63.000
+F4,Chord,8,2x6 #2,0.25,0,63.5,5.5,axis -23 / 58 / -11 to 40 / 58 / -11 span 63.000
+F5,Upright,8,2x4 #10,61.5,0,14.25,3.5,axis -21 / 41.5 / -11 to -21 / 55.25 / -11 span 13.750
+F6,Upright,8,2x4 #10,75.875,0,14.25,3.5,axis 8 / 41.5 / -11 to 8 / 55.25 / -11 span 13.750
+F7,Upright,8,2x4 #11,0.25,0,14.25,3.5,axis 38 / 41.5 / -11 to 38 / 55.25 / -11 span 13.750
+F8,Brace,8,2x4 #5,60,0,29,3.5,axis -19.25 / 43.775 / -11 to 6.25 / 52.975 / -11 span 28.372
+F9,Brace,8,2x4 #5,0.25,0,29.75,3.5,axis 9.75 / 52.975 / -11 to 36.25 / 43.775 / -11 span 29.267
+F10,Neck,8,2x4 #2,0.25,0,39.75,3.5,axis -58 / 36.3 / 4.085000000000001 to -23 / 38.75 / -11 span 39.103
+F11,Neck,8,2x4 #1,0.25,0,44.75,3.5,axis -58 / 40.7 / 4.085000000000001 to -23 / 58 / -11 span 44.289
+F12,Post,8,4x6 #2,0.25,0,40,5.5,axis -21 / 0 / 17 to -21 / 36 / 11 span 37.413
+F13,Post,8,4x6 #2,40.375,0,40,5.5,axis 38 / 0 / 17 to 38 / 36 / 11 span 37.413
+F14,Chord,8,2x6 #3,0.25,0,63.5,5.5,axis -23 / 38.75 / 11 to 40 / 38.75 / 11 span 63.000
+F15,Chord,8,2x6 #4,0.25,0,63.5,5.5,axis -23 / 58 / 11 to 40 / 58 / 11 span 63.000
+F16,Upright,8,2x4 #11,14.625,0,14.25,3.5,axis -21 / 41.5 / 11 to -21 / 55.25 / 11 span 13.750
+F17,Upright,8,2x4 #11,29,0,14.25,3.5,axis 8 / 41.5 / 11 to 8 / 55.25 / 11 span 13.750
+F18,Upright,8,2x4 #11,43.375,0,14.25,3.5,axis 38 / 41.5 / 11 to 38 / 55.25 / 11 span 13.750
+F19,Brace,8,2x4 #6,0.25,0,29,3.5,axis -19.25 / 43.775 / 11 to 6.25 / 52.975 / 11 span 28.372
+F20,Brace,8,2x4 #5,30.125,0,29.75,3.5,axis 9.75 / 52.975 / 11 to 36.25 / 43.775 / 11 span 29.267
+F21,Neck,8,2x4 #2,40.125,0,36,3.5,axis -58 / 36.3 / 12.085 to -23 / 38.75 / 11 span 35.394
+F22,Neck,8,2x4 #1,45.125,0,41.5,3.5,axis -58 / 40.7 / 12.085 to -23 / 58 / 11 span 40.830
+F23,Tie,8,2x6 #1,63.875,0,21,5.5,axis -21 / 38.75 / -10.25 to -21 / 38.75 / 10.25 span 20.500
+F24,Tie,8,2x6 #2,63.875,0,21,5.5,axis -21 / 58 / -10.25 to -21 / 58 / 10.25 span 20.500
+F25,Tie,8,2x6 #3,63.875,0,21,5.5,axis 8 / 38.75 / -10.25 to 8 / 38.75 / 10.25 span 20.500
+F26,Tie,8,2x6 #4,63.875,0,21,5.5,axis 8 / 58 / -10.25 to 8 / 58 / 10.25 span 20.500
+F27,Tie,8,2x6 #5,0.25,0,21,5.5,axis 38 / 38.75 / -10.25 to 38 / 38.75 / 10.25 span 20.500
+F28,Tie,8,2x6 #5,21.375,0,21,5.5,axis 38 / 58 / -10.25 to 38 / 58 / 10.25 span 20.500
+F29,Knee,8,2x4 #2,76.25,0,18.5,3.5,axis -21 / 20 / -13.667 to -21 / 36 / -2.6 span 17.925
+F30,Knee,8,2x4 #7,57.5,0,18.5,3.5,axis -21 / 20 / 13.667 to -21 / 36 / 2.6 span 17.925
+F31,Knee,8,2x4 #7,76.125,0,18.5,3.5,axis 38 / 20 / -13.667 to 38 / 36 / -2.6 span 17.925
+F32,Knee,8,2x4 #8,0.25,0,18.5,3.5,axis 38 / 20 / 13.667 to 38 / 36 / 2.6 span 17.925
+F33,Tie,12,2x10 #1,0.25,0,10.5,9.25,axis -58.75 / 38.42 / 3 to -58.75 / 38.42 / 13 span 10.000
+F34,Muzzle,8,2x4 #14,11.875,0,11.25,3.5,axis -68 / 35 / 10 to -59.5 / 38.42 / 8 span 10.735
+F35,Cross brace,8,2x4 #3,69.5,0,24.25,3.5,axis -21 / 41.5 / -7.25 to -21 / 55.25 / 7.25 span 23.674
+F36,Cross brace,8,2x4 #4,68,0,24.25,3.5,axis 38 / 41.5 / -7.25 to 38 / 55.25 / 7.25 span 23.674
+F37,Plan brace,8,2x4 #4,0.25,0,33.75,3.5,axis -20.25 / 38.75 / -7.5 to 7.25 / 38.75 / 7.5 span 33.234
+F38,Plan brace,8,2x4 #3,0.25,0,34.5,3.5,axis 8.75 / 38.75 / -7.5 to 37.25 / 38.75 / 7.5 span 34.048
+F39,Plan brace,8,2x4 #4,34.125,0,33.75,3.5,axis -20.25 / 58 / -7.5 to 7.25 / 58 / 7.5 span 33.234
+F40,Plan brace,8,2x4 #3,34.875,0,34.5,3.5,axis 8.75 / 58 / -7.5 to 37.25 / 58 / 7.5 span 34.048
+F41,Long knee,8,2x4 #6,29.375,0,28.5,3.5,axis -19.25 / 18 / -14 to -3.25 / 36 / -11 span 28.008
+F42,Long knee,8,2x4 #6,58,0,28.5,3.5,axis 36.25 / 18 / -14 to 20.25 / 36 / -11 span 28.008
+F43,Long knee,8,2x4 #7,0.25,0,28.5,3.5,axis -19.25 / 18 / 14 to -3.25 / 36 / 11 span 28.008
+F44,Long knee,8,2x4 #7,28.875,0,28.5,3.5,axis 36.25 / 18 / 14 to 20.25 / 36 / 11 span 28.008
+S1,Shell 1,8,1x6 #22,0.25,0,20.25,2.375,flat face in inches from blank origin,0.165,0.000,19.742,0.000,19.419,2.219,0.000,1.329
+S2,Shell 1,8,1x6 #22,0.25,2.5,20.25,2.375,flat face in inches from blank origin,0.288,0.000,19.705,0.000,19.084,2.213,0.000,1.296
+S3,Shell 1,8,1x6 #22,61.375,0,20,2.375,flat face in inches from blank origin,0.395,0.000,19.462,0.000,18.584,2.224,0.000,1.245
+S4,Shell 1,8,1x6 #23,20.375,2.5625,19.5,2.375,flat face in inches from blank origin,0.479,0.000,19.037,0.000,17.965,2.256,0.000,1.187
+S5,Shell 1,8,1x6 #24,39.5,2.625,19,2.4375,flat face in inches from blank origin,0.531,0.000,18.469,0.000,17.284,2.307,0.000,1.137
+S6,Shell 1,8,1x6 #15,76.625,2.6875,18.5,2.5,flat face in inches from blank origin,0.548,0.000,17.811,0.000,16.606,2.369,0.000,1.110
+S7,Shell 1,8,1x6 #25,37.5,2.6875,17.75,2.5625,flat face in inches from blank origin,0.529,0.000,17.124,0.000,15.990,2.427,0.000,1.111
+S8,Shell 1,8,1x6 #24,77.75,2.6875,17,2.5625,flat face in inches from blank origin,0.475,0.000,16.469,0.000,15.482,2.462,0.000,1.139
+S9,Shell 1,8,1x6 #14,78.625,2.6875,16.5,2.5625,flat face in inches from blank origin,0.395,0.000,15.894,0.000,15.109,2.461,0.000,1.184
+S10,Shell 1,8,1x6 #23,79.5,0,16,2.5625,flat face in inches from blank origin,0.298,0.000,15.434,0.000,14.872,2.420,0.000,1.236
+S11,Shell 1,8,1x6 #23,79.5,2.6875,15.75,2.5,flat face in inches from blank origin,0.194,0.000,15.098,0.000,14.753,2.353,0.000,1.284
+S12,Shell 1,8,1x6 #33,0.25,2.5,15.5,2.4375,flat face in inches from blank origin,0.093,0.000,14.878,0.000,14.723,2.284,0.000,1.319
+S13,Shell 1,8,1x6 #33,16.125,0,15.5,2.375,flat face in inches from blank origin,14.870,1.335,0.142,2.235,0.000,0.000,14.786,0.000
+S14,Shell 1,8,1x6 #33,16.125,2.5,15.5,2.375,flat face in inches from blank origin,15.043,1.329,0.279,2.225,0.000,0.000,14.875,0.000
+S15,Shell 1,8,1x6 #33,0.25,0,15.75,2.375,flat face in inches from blank origin,15.273,1.303,0.419,2.259,0.000,0.000,15.022,0.000
+S16,Shell 1,8,1x6 #32,17.125,2.625,16.25,2.4375,flat face in inches from blank origin,15.573,1.263,0.571,2.321,0.000,0.000,15.243,0.000
+S17,Shell 1,8,1x6 #32,17.125,0,16.5,2.5,flat face in inches from blank origin,15.956,1.214,0.734,2.387,0.000,0.000,15.554,0.000
+S18,Shell 1,8,1x6 #14,78.625,0,17,2.5625,flat face in inches from blank origin,16.429,1.167,0.894,2.434,0.000,0.000,15.967,0.000
+S19,Shell 1,8,1x6 #24,77.75,0,17.5,2.5625,flat face in inches from blank origin,16.982,1.131,1.027,2.452,0.000,0.000,16.480,0.000
+S20,Shell 1,8,1x6 #25,37.5,0,18.25,2.5625,flat face in inches from blank origin,17.587,1.116,1.110,2.439,0.000,0.000,17.070,0.000
+S21,Shell 1,8,1x6 #15,76.625,0,18.75,2.5625,flat face in inches from blank origin,18.199,1.128,1.121,2.404,0.000,0.000,17.697,0.000
+S22,Shell 1,8,1x6 #24,39.5,0,19.25,2.5,flat face in inches from blank origin,18.765,1.163,1.052,2.360,0.000,0.000,18.310,0.000
+S23,Shell 1,8,1x6 #23,20.375,0,19.75,2.4375,flat face in inches from blank origin,19.230,1.215,0.901,2.316,0.000,0.000,18.852,0.000
+S24,Shell 1,8,1x6 #22,61.375,2.5,20,2.4375,flat face in inches from blank origin,19.547,1.270,0.678,2.280,0.000,0.000,19.271,0.000
+S25,Shell 1,8,1x6 #22,20.625,0,20.25,2.375,flat face in inches from blank origin,19.680,1.314,0.402,2.254,0.000,0.000,19.523,0.000
+S26,Shell 1,8,1x6 #22,20.625,2.5,20.25,2.375,flat face in inches from blank origin,19.609,1.338,0.093,2.237,0.000,0.000,19.582,0.000
+S27,Shell 2,8,1x6 #18,46,0,22.5,3.1875,flat face in inches from blank origin,0.340,0.000,21.836,0.000,21.117,3.035,0.000,2.216
+S28,Shell 2,8,1x6 #19,45.5,0,22.25,3.125,flat face in inches from blank origin,0.710,0.000,21.794,0.000,20.449,3.004,0.000,2.187
+S29,Shell 2,8,1x6 #20,0.25,0,22,3.125,flat face in inches from blank origin,1.044,0.000,21.437,0.000,19.548,3.013,0.000,2.153
+S30,Shell 2,8,1x6 #20,66.375,0,21.25,3.1875,flat face in inches from blank origin,1.314,0.000,20.791,0.000,18.480,3.070,0.000,2.126
+S31,Shell 2,8,1x6 #21,63.375,0,20.5,3.3125,flat face in inches from blank origin,1.497,0.000,19.901,0.000,17.326,3.172,0.000,2.119
+S32,Shell 2,8,1x6 #23,40.25,0,19.5,3.4375,flat face in inches from blank origin,1.577,0.000,18.831,0.000,16.172,3.305,0.000,2.141
+S33,Shell 2,8,1x6 #25,55.875,0,18.25,3.5625,flat face in inches from blank origin,1.545,0.000,17.658,0.000,15.102,3.442,0.000,2.189
+S34,Shell 2,8,1x6 #29,17.625,0,17,3.6875,flat face in inches from blank origin,1.406,0.000,16.470,0.000,14.188,3.544,0.000,2.249
+S35,Shell 2,8,1x6 #32,50.125,0,16,3.6875,flat face in inches from blank origin,1.179,0.000,15.353,0.000,13.478,3.578,0.000,2.299
+S36,Shell 2,8,1x6 #33,62.75,0,15,3.625,flat face in inches from blank origin,0.897,0.000,14.382,0.000,12.991,3.522,0.000,2.317
+S37,Shell 2,8,1x6 #34,0.25,0,14.25,3.5,flat face in inches from blank origin,0.597,0.000,13.609,0.000,12.717,3.392,0.000,2.303
+S38,Shell 2,8,1x6 #34,14.625,0,13.75,3.375,flat face in inches from blank origin,0.310,0.000,13.058,0.000,12.633,3.236,0.000,2.268
+S39,Shell 2,8,1x6 #34,42.375,0,13.5,3.25,flat face in inches from blank origin,12.853,2.237,0.213,3.117,0.000,0.000,12.748,0.000
+S40,Shell 2,8,1x6 #22,81.5,0,14,3.1875,flat face in inches from blank origin,13.323,2.218,0.589,3.081,0.000,0.000,12.991,0.000
+S41,Shell 2,8,1x6 #33,77.875,0,14.5,3.25,flat face in inches from blank origin,13.964,2.229,0.976,3.150,0.000,0.000,13.406,0.000
+S42,Shell 2,8,1x6 #33,47.375,0,15.25,3.4375,flat face in inches from blank origin,14.790,2.258,1.377,3.278,0.000,0.000,14.004,0.000
+S43,Shell 2,8,1x6 #32,33.75,0,16.25,3.5625,flat face in inches from blank origin,15.795,2.285,1.773,3.408,0.000,0.000,14.789,0.000
+S44,Shell 2,8,1x6 #26,36.5,0,17.5,3.625,flat face in inches from blank origin,16.940,2.299,2.120,3.498,0.000,0.000,15.741,0.000
+S45,Shell 2,8,1x6 #24,58.875,0,18.75,3.6875,flat face in inches from blank origin,18.157,2.294,2.372,3.532,0.000,0.000,16.815,0.000
+S46,Shell 2,8,1x6 #23,0.25,0,20,3.625,flat face in inches from blank origin,19.356,2.276,2.486,3.517,0.000,0.000,17.943,0.000
+S47,Shell 2,8,1x6 #16,74.625,0,21,3.625,flat face in inches from blank origin,20.442,2.254,2.437,3.465,0.000,0.000,19.042,0.000
+S48,Shell 2,8,1x6 #20,22.375,0,22,3.5,flat face in inches from blank origin,21.322,2.237,2.220,3.393,0.000,0.000,20.027,0.000
+S49,Shell 2,8,1x6 #18,68.625,0,22.5,3.4375,flat face in inches from blank origin,21.921,2.228,1.843,3.313,0.000,0.000,20.819,0.000
+S50,Shell 2,8,1x6 #18,0.25,0,22.75,3.375,flat face in inches from blank origin,22.188,2.229,1.334,3.233,0.000,0.000,21.356,0.000
+S51,Shell 2,8,1x6 #18,23.125,0,22.75,3.3125,flat face in inches from blank origin,22.096,2.233,0.726,3.160,0.000,0.000,21.595,0.000
+S52,Shell 2,8,1x6 #19,67.875,0,22.25,3.25,flat face in inches from blank origin,21.650,2.234,0.065,3.100,0.000,0.000,21.519,0.000
+S53,Shell 3,8,1x6 #15,25.875,0,25.25,3.8125,flat face in inches from blank origin,0.192,0.000,24.729,0.000,23.949,3.678,0.000,3.113
+S54,Shell 3,8,1x6 #16,0.25,0,25,3.8125,flat face in inches from blank origin,0.500,0.000,24.378,0.000,22.898,3.693,0.000,3.251
+S55,Shell 3,8,1x6 #17,24.875,0,24.25,3.9375,flat face in inches from blank origin,0.790,0.000,23.577,0.000,21.455,3.786,0.000,3.466
+S56,Shell 3,8,1x6 #17,72.625,0,23,4.0625,flat face in inches from blank origin,1.050,0.000,22.360,0.000,19.692,3.918,0.000,3.695
+S57,Shell 3,8,1x6 #21,0.25,0,21.25,4.1875,flat face in inches from blank origin,1.268,0.000,20.790,0.000,17.706,4.048,0.000,3.883
+S58,Shell 3,8,1x6 #23,59.875,0,19.5,4.25,flat face in inches from blank origin,1.431,0.000,18.952,0.000,15.618,4.148,0.000,3.993
+S59,Shell 3,8,1x6 #26,54.125,0,17.5,4.3125,flat face in inches from blank origin,1.518,0.000,16.948,0.000,13.562,4.211,0.000,4.009
+S60,Shell 3,8,1x6 #33,31.75,0,15.5,4.375,flat face in inches from blank origin,1.502,0.000,14.887,0.000,11.682,4.247,0.000,3.937
+S61,Shell 3,8,1x6 #34,56,0,13.5,4.5625,flat face in inches from blank origin,1.349,0.000,12.880,0.000,10.348,4.425,0.000,3.808
+S62,Shell 3,8,1x6 #32,82.375,0,11.75,4.4375,flat face in inches from blank origin,1.019,0.000,11.289,0.000,9.411,4.305,0.000,3.647
+S63,Shell 3,8,1x6 #21,84,0,10.5,4.25,flat face in inches from blank origin,0.652,0.000,10.019,0.000,8.815,4.088,0.000,3.447
+S64,Shell 3,8,1x6 #30,85.875,0,9.75,4,flat face in inches from blank origin,0.293,0.000,9.096,0.000,8.598,3.867,0.000,3.251
+S65,Shell 3,8,1x6 #35,20.5,0,9.75,3.8125,flat face in inches from blank origin,9.072,3.115,0.471,3.695,0.000,0.000,8.823,0.000
+S66,Shell 3,8,1x6 #31,85.125,0,10.5,3.75,flat face in inches from blank origin,10.017,3.091,1.171,3.639,0.000,0.000,9.482,0.000
+S67,Shell 3,8,1x6 #13,83.625,0,12,3.875,flat face in inches from blank origin,11.419,3.198,1.870,3.733,0.000,0.000,10.613,0.000
+S68,Shell 3,8,1x6 #34,28.5,0,13.75,4.0625,flat face in inches from blank origin,13.257,3.393,2.533,3.930,0.000,0.000,12.194,0.000
+S69,Shell 3,8,1x6 #32,66.25,0,16,4.3125,flat face in inches from blank origin,15.449,3.619,3.104,4.165,0.000,0.000,14.161,0.000
+S70,Shell 3,8,1x6 #25,74.25,0,18.25,4.4375,flat face in inches from blank origin,17.765,3.824,3.421,4.329,0.000,0.000,16.319,0.000
+S71,Shell 3,8,1x6 #22,41,0,20.25,4.4375,flat face in inches from blank origin,19.593,3.981,3.116,4.304,0.000,0.000,18.119,0.000
+S72,Shell 3,8,1x6 #20,44.5,0,21.75,4.625,flat face in inches from blank origin,21.299,4.043,3.025,4.467,0.000,0.000,19.844,0.000
+S73,Shell 3,8,1x6 #17,49.25,0,23.25,4.625,flat face in inches from blank origin,22.794,3.995,2.808,4.512,0.000,0.000,21.413,0.000
+S74,Shell 3,8,1x6 #16,25.375,0,24.5,4.5625,flat face in inches from blank origin,23.998,3.851,2.461,4.447,0.000,0.000,22.752,0.000
+S75,Shell 3,8,1x6 #15,0.25,0,25.5,4.4375,flat face in inches from blank origin,24.843,3.638,1.992,4.298,0.000,0.000,23.792,0.000
+S76,Shell 3,8,1x6 #14,26.875,0,25.75,4.25,flat face in inches from blank origin,25.275,3.402,1.416,4.102,0.000,0.000,24.472,0.000
+S77,Shell 3,8,1x6 #14,52.75,0,25.75,4.0625,flat face in inches from blank origin,25.259,3.201,0.756,3.907,0.000,0.000,24.743,0.000
+S78,Shell 3,8,1x6 #15,51.25,0,25.25,3.875,flat face in inches from blank origin,0.000,0.000,24.746,0.000,24.686,3.760,0.120,3.099
+S79,Shell 4,8,1x6 #11,87.625,0,8,4.125,flat face in inches from blank origin,0.340,0.000,7.411,0.000,7.068,3.965,0.000,3.745
+S80,Shell 4,8,1x6 #27,87.125,0,8.5,4.25,flat face in inches from blank origin,0.887,0.000,7.958,0.000,7.068,4.099,0.000,3.880
+S81,Shell 4,8,1x6 #38,86.625,0,9,4.4375,flat face in inches from blank origin,1.377,0.000,8.449,0.000,7.068,4.336,0.000,4.117
+S82,Shell 4,8,1x6 #29,86.125,0,9.5,4.75,flat face in inches from blank origin,1.779,0.000,8.850,0.000,7.068,4.614,0.000,4.395
+S83,Shell 4,8,1x6 #35,30.375,0,9.75,5,flat face in inches from blank origin,2.066,0.000,9.137,0.000,7.068,4.870,0.000,4.651
+S84,Shell 4,8,1x6 #35,40.25,0,9.75,5.1875,flat face in inches from blank origin,2.224,0.000,9.296,0.000,7.068,5.054,0.000,4.835
+S85,Shell 4,8,1x6 #34,69.625,0,10,5.25,flat face in inches from blank origin,2.249,0.000,9.320,0.000,7.068,5.132,0.000,4.913
+S86,Shell 4,8,1x6 #35,50.125,0,9.75,5.25,flat face in inches from blank origin,2.146,0.000,9.217,0.000,7.068,5.088,0.000,4.871
+S87,Shell 4,8,1x6 #38,77.25,0,9.25,5.0625,flat face in inches from blank origin,1.556,0.000,8.624,0.000,6.700,4.924,0.000,4.850
+S88,Shell 4,8,1x6 #28,87.125,0,8.5,4.8125,flat face in inches from blank origin,1.370,0.000,8.034,0.000,6.415,4.666,0.000,4.486
+S89,Shell 4,8,1x6 #12,87.625,0,8,4.5625,flat face in inches from blank origin,1.033,0.000,7.440,0.000,6.380,4.421,0.000,4.130
+S90,Shell 4,8,1x6 #37,87.875,0,7.5,4.3125,flat face in inches from blank origin,0.478,0.000,6.875,0.000,6.553,4.181,0.000,3.868
+S91,Shell 4,8,1x6 #20,87.75,0,7.75,4.0625,flat face in inches from blank origin,7.156,3.712,0.576,3.937,0.000,0.000,6.846,0.000
+S92,Shell 4,8,1x6 #39,37.5,0,8.5,3.9375,flat face in inches from blank origin,8.027,3.718,1.155,3.808,0.000,0.000,7.138,0.000
+S93,Shell 4,8,1x6 #39,0.25,0,9.25,4.0625,flat face in inches from blank origin,0.000,0.000,7.161,0.000,8.764,3.876,1.419,3.927
+S94,Shell 4,8,1x6 #35,60,0,9.75,4.4375,flat face in inches from blank origin,0.000,0.000,7.357,0.000,9.274,4.127,1.875,4.285
+S95,Shell 4,8,1x6 #34,79.75,0,10,4.875,flat face in inches from blank origin,0.000,0.000,7.397,0.000,9.454,4.498,2.173,4.719
+S96,Shell 4,8,1x6 #35,0.25,0,10,5.1875,flat face in inches from blank origin,0.000,0.000,7.265,0.000,9.307,4.881,2.238,5.044
+S97,Shell 4,8,1x6 #35,69.875,0,9.75,5.25,flat face in inches from blank origin,9.217,4.871,2.149,5.088,0.000,0.000,7.071,0.000
+S98,Shell 4,8,1x6 #35,10.375,0,10,5.25,flat face in inches from blank origin,9.320,4.913,2.253,5.132,0.000,0.000,7.071,0.000
+S99,Shell 4,8,1x6 #35,79.75,0,9.75,5.1875,flat face in inches from blank origin,9.296,4.835,2.228,5.054,0.000,0.000,7.071,0.000
+S100,Shell 4,8,1x6 #36,0.25,0,9.75,5,flat face in inches from blank origin,9.137,4.651,2.070,4.870,0.000,0.000,7.071,0.000
+S101,Shell 4,8,1x6 #37,39.75,0,9.5,4.75,flat face in inches from blank origin,8.850,4.395,1.782,4.614,0.000,0.000,7.071,0.000
+S102,Shell 4,8,1x6 #39,28.375,0,9,4.4375,flat face in inches from blank origin,8.449,4.117,1.381,4.336,0.000,0.000,7.071,0.000
+S103,Shell 4,8,1x6 #39,46.125,0,8.5,4.25,flat face in inches from blank origin,7.958,3.880,0.890,4.099,0.000,0.000,7.071,0.000
+S104,Shell 4,8,1x6 #39,54.75,0,8,4.125,flat face in inches from blank origin,7.411,3.745,0.344,3.965,0.000,0.000,7.071,0.000
+S105,Shell 5,8,1x6 #26,0.25,0,18,4.5,flat face in inches from blank origin,17.228,3.978,0.115,4.395,0.000,0.000,17.316,0.000
+S106,Shell 5,8,1x6 #25,0.25,0,18.5,4.5625,flat face in inches from blank origin,17.541,4.173,0.189,4.444,0.000,0.000,17.938,0.000
+S107,Shell 5,8,1x6 #24,0.25,0,19.5,4.6875,flat face in inches from blank origin,18.188,4.482,0.174,4.538,0.000,0.000,18.947,0.000
+S108,Shell 5,8,1x6 #21,21.625,0,20.75,4.9375,flat face in inches from blank origin,19.123,4.804,0.068,4.655,0.000,0.000,20.284,0.000
+S109,Shell 5,8,1x6 #19,0.25,0,22.5,5.1875,flat face in inches from blank origin,20.416,5.056,0.000,4.759,0.106,0.000,21.974,0.000
+S110,Shell 5,8,1x6 #16,50,0,24.5,5.3125,flat face in inches from blank origin,22.018,5.188,0.000,4.824,0.304,0.000,23.913,0.000
+S111,Shell 5,8,1x6 #13,57,0,26.5,5.3125,flat face in inches from blank origin,23.767,5.188,0.000,4.835,0.483,0.000,25.886,0.000
+S112,Shell 5,8,1x6 #13,0.25,0,28.25,5.1875,flat face in inches from blank origin,25.562,5.068,0.000,4.793,0.608,0.000,27.755,0.000
+S113,Shell 5,8,1x6 #8,30.625,0,30,5,flat face in inches from blank origin,27.298,4.854,0.000,4.713,0.654,0.000,29.397,0.000
+S114,Shell 5,8,1x6 #4,0.25,0,31.25,4.75,flat face in inches from blank origin,1.839,0.000,30.714,0.000,30.095,4.613,0.000,4.587
+S115,Shell 5,8,1x6 #3,0.25,0,32.25,4.625,flat face in inches from blank origin,1.449,0.000,31.651,0.000,31.127,4.512,0.000,4.310
+S116,Shell 5,8,1x6 #1,0.25,0,32.75,4.5625,flat face in inches from blank origin,0.935,0.000,32.138,0.000,31.778,4.435,0.000,4.087
+S117,Shell 5,8,1x6 #1,33.125,0,32.75,4.5,flat face in inches from blank origin,0.340,0.000,32.159,0.000,32.012,4.394,0.000,3.965
+S118,Shell 5,8,1x6 #2,0.25,0,32.75,4.5,flat face in inches from blank origin,32.159,3.965,0.146,4.394,0.000,0.000,31.819,0.000
+S119,Shell 5,8,1x6 #2,33.125,0,32.75,4.5625,flat face in inches from blank origin,32.138,4.087,0.359,4.435,0.000,0.000,31.203,0.000
+S120,Shell 5,8,1x6 #3,32.625,0,32.25,4.625,flat face in inches from blank origin,31.651,4.310,0.524,4.512,0.000,0.000,30.202,0.000
+S121,Shell 5,8,1x6 #4,31.625,0,31.25,4.75,flat face in inches from blank origin,30.714,4.587,0.619,4.613,0.000,0.000,28.875,0.000
+S122,Shell 5,8,1x6 #8,60.75,0,30,5,flat face in inches from blank origin,0.000,0.000,28.742,0.000,29.397,4.713,2.098,4.854
+S123,Shell 5,8,1x6 #13,28.625,0,28.25,5.1875,flat face in inches from blank origin,0.000,0.000,27.148,0.000,27.755,4.793,2.194,5.068
+S124,Shell 5,8,1x6 #14,0.25,0,26.5,5.3125,flat face in inches from blank origin,0.000,0.000,25.403,0.000,25.886,4.835,2.120,5.188
+S125,Shell 5,8,1x6 #17,0.25,0,24.5,5.3125,flat face in inches from blank origin,0.000,0.000,23.609,0.000,23.913,4.824,1.895,5.188
+S126,Shell 5,8,1x6 #19,22.875,0,22.5,5.1875,flat face in inches from blank origin,0.000,0.000,21.869,0.000,21.974,4.759,1.558,5.056
+S127,Shell 5,8,1x6 #21,42.5,0,20.75,4.9375,flat face in inches from blank origin,0.000,0.000,20.284,0.000,20.216,4.655,1.161,4.804
+S128,Shell 5,8,1x6 #24,19.875,0,19.5,4.6875,flat face in inches from blank origin,0.000,0.000,18.947,0.000,18.773,4.538,0.760,4.482
+S129,Shell 5,8,1x6 #25,18.875,0,18.5,4.5625,flat face in inches from blank origin,0.000,0.000,17.938,0.000,17.750,4.444,0.397,4.173
+S130,Shell 5,8,1x6 #26,18.375,0,18,4.5,flat face in inches from blank origin,0.000,0.000,17.316,0.000,17.201,4.395,0.089,3.978
+S131,Shell 6,8,1x6 #11,0.25,0,29,4.5,flat face in inches from blank origin,28.283,4.396,0.000,4.168,0.005,0.000,28.304,0.000
+S132,Shell 6,8,1x6 #11,29.375,0,29,4.5625,flat face in inches from blank origin,28.305,4.450,0.005,4.157,0.000,0.000,28.345,0.000
+S133,Shell 6,8,1x6 #11,58.5,0,29,4.6875,flat face in inches from blank origin,28.348,4.544,0.000,4.137,0.010,0.000,28.436,0.000
+S134,Shell 6,8,1x6 #10,30.125,0,29.25,4.8125,flat face in inches from blank origin,28.430,4.653,0.000,4.114,0.057,0.000,28.603,0.000
+S135,Shell 6,8,1x6 #1,66,0,29.5,4.875,flat face in inches from blank origin,28.551,4.752,0.000,4.091,0.132,0.000,28.837,0.000
+S136,Shell 6,8,1x6 #9,60.5,0,29.75,4.9375,flat face in inches from blank origin,28.712,4.816,0.000,4.072,0.223,0.000,29.124,0.000
+S137,Shell 6,8,1x6 #9,0.25,0,30,4.9375,flat face in inches from blank origin,28.911,4.830,0.000,4.061,0.313,0.000,29.440,0.000
+S138,Shell 6,8,1x6 #7,61.75,0,30.25,4.9375,flat face in inches from blank origin,29.139,4.795,0.000,4.061,0.382,0.000,29.750,0.000
+S139,Shell 6,8,1x6 #3,65,0,30.5,4.875,flat face in inches from blank origin,29.382,4.718,0.000,4.072,0.414,0.000,30.020,0.000
+S140,Shell 6,8,1x6 #6,0.25,0,30.75,4.75,flat face in inches from blank origin,29.622,4.618,0.000,4.095,0.397,0.000,30.220,0.000
+S141,Shell 6,8,1x6 #4,63,0,31,4.625,flat face in inches from blank origin,29.837,4.518,0.000,4.124,0.331,0.000,30.326,0.000
+S142,Shell 6,8,1x6 #5,0.25,0,31,4.5625,flat face in inches from blank origin,30.007,4.439,0.000,4.151,0.222,0.000,30.330,0.000
+S143,Shell 6,8,1x6 #6,31.125,0,30.75,4.5,flat face in inches from blank origin,30.114,4.395,0.000,4.168,0.087,0.000,30.236,0.000
+S144,Shell 6,8,1x6 #6,62,0,30.75,4.5,flat face in inches from blank origin,0.000,0.000,30.150,0.000,30.236,4.168,0.122,4.395
+S145,Shell 6,8,1x6 #5,31.375,0,31,4.5625,flat face in inches from blank origin,0.000,0.000,30.108,0.000,30.330,4.151,0.324,4.439
+S146,Shell 6,8,1x6 #5,62.5,0,31,4.625,flat face in inches from blank origin,0.000,0.000,29.995,0.000,30.326,4.124,0.489,4.518
+S147,Shell 6,8,1x6 #7,0.25,0,30.75,4.75,flat face in inches from blank origin,0.000,0.000,29.822,0.000,30.220,4.095,0.597,4.618
+S148,Shell 6,8,1x6 #7,31.125,0,30.5,4.875,flat face in inches from blank origin,0.000,0.000,29.606,0.000,30.020,4.072,0.638,4.718
+S149,Shell 6,8,1x6 #8,0.25,0,30.25,4.9375,flat face in inches from blank origin,0.000,0.000,29.368,0.000,29.750,4.061,0.611,4.795
+S150,Shell 6,8,1x6 #9,30.375,0,30,4.9375,flat face in inches from blank origin,0.000,0.000,29.127,0.000,29.440,4.061,0.529,4.830
+S151,Shell 6,8,1x6 #10,0.25,0,29.75,4.9375,flat face in inches from blank origin,0.000,0.000,28.902,0.000,29.124,4.072,0.412,4.816
+S152,Shell 6,8,1x6 #2,66,0,29.5,4.875,flat face in inches from blank origin,0.000,0.000,28.705,0.000,28.837,4.091,0.286,4.752
+S153,Shell 6,8,1x6 #10,59.5,0,29.25,4.8125,flat face in inches from blank origin,0.000,0.000,28.546,0.000,28.603,4.114,0.173,4.653
+S154,Shell 6,8,1x6 #12,0.25,0,29,4.6875,flat face in inches from blank origin,0.000,0.000,28.426,0.000,28.436,4.137,0.089,4.544
+S155,Shell 6,8,1x6 #12,29.375,0,29,4.5625,flat face in inches from blank origin,0.000,0.000,28.345,0.000,28.340,4.157,0.040,4.450
+S156,Shell 6,8,1x6 #12,58.5,0,29,4.5,flat face in inches from blank origin,0.000,0.000,28.298,0.000,28.304,4.168,0.020,4.396
+S157,Shell 7,8,1x6 #26,71.75,0,17.25,4.3125,flat face in inches from blank origin,0.000,0.000,16.553,0.000,16.666,3.284,0.160,4.165
+S158,Shell 7,8,1x6 #27,0.25,0,17.25,4.25,flat face in inches from blank origin,0.000,0.000,16.524,0.000,16.686,3.236,0.253,4.150
+S159,Shell 7,8,1x6 #27,17.625,0,17.25,4.25,flat face in inches from blank origin,0.000,0.000,16.450,0.000,16.649,3.152,0.322,4.126
+S160,Shell 7,8,1x6 #27,35,0,17.25,4.25,flat face in inches from blank origin,0.000,0.000,16.346,0.000,16.565,3.049,0.354,4.100
+S161,Shell 7,8,1x6 #29,34.75,0,17,4.1875,flat face in inches from blank origin,0.000,0.000,16.235,0.000,16.453,2.951,0.343,4.079
+S162,Shell 7,8,1x6 #29,51.875,0,17,4.1875,flat face in inches from blank origin,0.000,0.000,16.142,0.000,16.339,2.881,0.293,4.068
+S163,Shell 7,8,1x6 #31,34.5,0,16.75,4.1875,flat face in inches from blank origin,0.000,0.000,16.087,0.000,16.249,2.857,0.215,4.068
+S164,Shell 7,8,1x6 #31,51.375,0,16.75,4.1875,flat face in inches from blank origin,16.038,4.075,0.000,2.886,0.092,0.000,16.212,0.000
+S165,Shell 7,8,1x6 #29,69,0,17,4.1875,flat face in inches from blank origin,16.087,4.087,0.000,2.956,0.122,0.000,16.323,0.000
+S166,Shell 7,8,1x6 #30,0.25,0,17,4.25,flat face in inches from blank origin,16.175,4.107,0.000,3.054,0.139,0.000,16.439,0.000
+S167,Shell 7,8,1x6 #30,17.375,0,17,4.25,flat face in inches from blank origin,16.281,4.130,0.000,3.155,0.139,0.000,16.535,0.000
+S168,Shell 7,8,1x6 #27,52.375,0,17.25,4.3125,flat face in inches from blank origin,16.379,4.152,0.000,3.238,0.124,0.000,16.590,0.000
+S169,Shell 7,8,1x6 #27,69.75,0,17.25,4.3125,flat face in inches from blank origin,16.447,4.166,0.000,3.285,0.100,0.000,16.593,0.000
+S170,Shell 7,8,1x6 #28,0.25,0,17.25,4.3125,flat face in inches from blank origin,0.000,0.000,16.492,0.000,16.593,3.285,0.146,4.166
+S171,Shell 7,8,1x6 #28,17.625,0,17.25,4.3125,flat face in inches from blank origin,0.000,0.000,16.466,0.000,16.590,3.238,0.211,4.152
+S172,Shell 7,8,1x6 #30,34.5,0,17,4.25,flat face in inches from blank origin,0.000,0.000,16.397,0.000,16.535,3.155,0.254,4.130
+S173,Shell 7,8,1x6 #30,51.625,0,17,4.25,flat face in inches from blank origin,0.000,0.000,16.301,0.000,16.439,3.054,0.264,4.107
+S174,Shell 7,8,1x6 #30,68.75,0,17,4.1875,flat face in inches from blank origin,0.000,0.000,16.201,0.000,16.323,2.956,0.236,4.087
+S175,Shell 7,8,1x6 #31,68.25,0,16.75,4.1875,flat face in inches from blank origin,0.000,0.000,16.121,0.000,16.212,2.886,0.175,4.075
+S176,Shell 7,8,1x6 #32,0.25,0,16.75,4.1875,flat face in inches from blank origin,16.034,4.068,0.000,2.857,0.162,0.000,16.249,0.000
+S177,Shell 7,8,1x6 #31,0.25,0,17,4.1875,flat face in inches from blank origin,16.046,4.068,0.000,2.881,0.197,0.000,16.339,0.000
+S178,Shell 7,8,1x6 #31,17.375,0,17,4.1875,flat face in inches from blank origin,16.109,4.079,0.000,2.951,0.218,0.000,16.453,0.000
+S179,Shell 7,8,1x6 #28,35,0,17.25,4.25,flat face in inches from blank origin,16.211,4.100,0.000,3.049,0.219,0.000,16.565,0.000
+S180,Shell 7,8,1x6 #28,52.375,0,17.25,4.25,flat face in inches from blank origin,16.327,4.126,0.000,3.152,0.199,0.000,16.649,0.000
+S181,Shell 7,8,1x6 #28,69.75,0,17.25,4.25,flat face in inches from blank origin,16.433,4.150,0.000,3.236,0.161,0.000,16.686,0.000
+S182,Shell 7,8,1x6 #29,0.25,0,17.25,4.3125,flat face in inches from blank origin,16.506,4.165,0.000,3.284,0.113,0.000,16.666,0.000
+S183,Shell 8,8,1x6 #37,49.375,0,9.5,3.375,flat face in inches from blank origin,8.466,3.267,0.000,1.741,0.195,0.000,8.816,0.000
+S184,Shell 8,8,1x6 #37,59,0,9.5,3.3125,flat face in inches from blank origin,8.490,3.211,0.000,1.699,0.259,0.000,8.933,0.000
+S185,Shell 8,8,1x6 #37,68.625,0,9.5,3.25,flat face in inches from blank origin,8.551,3.121,0.000,1.632,0.292,0.000,9.041,0.000
+S186,Shell 8,8,1x6 #36,10.125,0,9.75,3.125,flat face in inches from blank origin,8.633,3.020,0.000,1.555,0.289,0.000,9.115,0.000
+S187,Shell 8,8,1x6 #36,20,0,9.75,3.0625,flat face in inches from blank origin,8.715,2.929,0.000,1.486,0.249,0.000,9.137,0.000
+S188,Shell 8,8,1x6 #36,29.875,0,9.75,3,flat face in inches from blank origin,8.777,2.870,0.000,1.440,0.182,0.000,9.099,0.000
+S189,Shell 8,8,1x6 #37,78.25,0,9.5,3,flat face in inches from blank origin,0.000,0.000,8.918,0.000,9.045,1.425,0.254,2.850
+S190,Shell 8,8,1x6 #36,39.75,0,9.75,3,flat face in inches from blank origin,0.000,0.000,8.903,0.000,9.109,1.437,0.371,2.864
+S191,Shell 8,8,1x6 #36,49.625,0,9.75,3.0625,flat face in inches from blank origin,0.000,0.000,8.847,0.000,9.119,1.482,0.468,2.923
+S192,Shell 8,8,1x6 #36,59.5,0,9.75,3.125,flat face in inches from blank origin,0.000,0.000,8.761,0.000,9.071,1.551,0.524,3.013
+S193,Shell 8,8,1x6 #38,0.25,0,9.5,3.25,flat face in inches from blank origin,0.000,0.000,8.662,0.000,8.972,1.629,0.524,3.116
+S194,Shell 8,8,1x6 #38,9.875,0,9.5,3.3125,flat face in inches from blank origin,0.000,0.000,8.571,0.000,8.842,1.697,0.466,3.207
+S195,Shell 8,8,1x6 #39,9.625,0,9.25,3.375,flat face in inches from blank origin,0.000,0.000,8.507,0.000,8.708,1.740,0.361,3.266
+S196,Shell 8,8,1x6 #39,19,0,9.25,3.375,flat face in inches from blank origin,8.347,3.266,0.000,1.740,0.201,0.000,8.708,0.000
+S197,Shell 8,8,1x6 #38,19.5,0,9.5,3.3125,flat face in inches from blank origin,8.376,3.207,0.000,1.697,0.271,0.000,8.842,0.000
+S198,Shell 8,8,1x6 #38,29.125,0,9.5,3.25,flat face in inches from blank origin,8.448,3.116,0.000,1.629,0.310,0.000,8.972,0.000
+S199,Shell 8,8,1x6 #36,69.375,0,9.75,3.125,flat face in inches from blank origin,8.547,3.013,0.000,1.551,0.309,0.000,9.071,0.000
+S200,Shell 8,8,1x6 #36,79.25,0,9.75,3.0625,flat face in inches from blank origin,8.651,2.923,0.000,1.482,0.272,0.000,9.119,0.000
+S201,Shell 8,8,1x6 #37,0.25,0,9.75,3,flat face in inches from blank origin,8.738,2.864,0.000,1.437,0.206,0.000,9.109,0.000
+S202,Shell 8,8,1x6 #38,38.75,0,9.5,3,flat face in inches from blank origin,8.791,2.850,0.000,1.425,0.127,0.000,9.045,0.000
+S203,Shell 8,8,1x6 #37,10.125,0,9.75,3,flat face in inches from blank origin,0.000,0.000,8.917,0.000,9.099,1.440,0.322,2.870
+S204,Shell 8,8,1x6 #37,20,0,9.75,3.0625,flat face in inches from blank origin,0.000,0.000,8.888,0.000,9.137,1.486,0.422,2.929
+S205,Shell 8,8,1x6 #37,29.875,0,9.75,3.125,flat face in inches from blank origin,0.000,0.000,8.827,0.000,9.115,1.555,0.483,3.020
+S206,Shell 8,8,1x6 #38,48.375,0,9.5,3.25,flat face in inches from blank origin,0.000,0.000,8.749,0.000,9.041,1.632,0.490,3.121
+S207,Shell 8,8,1x6 #38,58,0,9.5,3.3125,flat face in inches from blank origin,0.000,0.000,8.674,0.000,8.933,1.699,0.442,3.211
+S208,Shell 8,8,1x6 #38,67.625,0,9.5,3.375,flat face in inches from blank origin,0.000,0.000,8.621,0.000,8.816,1.741,0.350,3.267
+S209,Shell 9,8,1x6 #33,77.875,3.375,5.75,1.8125,flat face in inches from blank origin,4.876,1.710,0.000,0.219,0.032,0.000,5.253,0.000
+S210,Shell 9,8,1x6 #26,36.5,3.75,6.25,1.75,flat face in inches from blank origin,5.055,1.630,0.000,0.234,0.031,0.000,5.596,0.000
+S211,Shell 9,8,1x6 #23,0.25,3.75,6.75,1.6875,flat face in inches from blank origin,5.454,1.544,0.000,0.260,0.031,0.000,6.055,0.000
+S212,Shell 9,8,1x6 #20,22.375,3.625,7,1.625,flat face in inches from blank origin,5.950,1.477,0.000,0.288,0.032,0.000,6.513,0.000
+S213,Shell 9,8,1x6 #18,23.125,3.4375,7.5,1.5625,flat face in inches from blank origin,6.422,1.435,0.000,0.314,0.034,0.000,6.876,0.000
+S214,Shell 9,8,1x6 #15,25.875,3.9375,7.75,1.5625,flat face in inches from blank origin,6.780,1.418,0.000,0.331,0.038,0.000,7.079,0.000
+S215,Shell 9,8,1x6 #16,0.25,3.9375,7.75,1.5625,flat face in inches from blank origin,6.966,1.424,0.000,0.338,0.042,0.000,7.092,0.000
+S216,Shell 9,8,1x6 #18,46,3.3125,7.5,1.5625,flat face in inches from blank origin,0.000,0.000,7.041,0.000,7.049,0.335,0.269,1.425
+S217,Shell 9,8,1x6 #18,68.625,3.5625,7.5,1.5625,flat face in inches from blank origin,0.000,0.000,6.841,0.000,6.847,0.319,0.426,1.444
+S218,Shell 9,8,1x6 #20,66.375,3.3125,7,1.625,flat face in inches from blank origin,0.000,0.000,6.481,0.000,6.488,0.294,0.539,1.487
+S219,Shell 9,8,1x6 #24,58.875,3.8125,6.5,1.6875,flat face in inches from blank origin,0.000,0.000,6.024,0.000,6.034,0.265,0.581,1.552
+S220,Shell 9,8,1x6 #32,33.75,3.6875,6.25,1.75,flat face in inches from blank origin,0.000,0.000,5.565,0.000,5.582,0.238,0.528,1.635
+S221,Shell 9,8,1x6 #34,0.25,3.625,5.75,1.8125,flat face in inches from blank origin,0.000,0.000,5.221,0.000,5.248,0.220,0.372,1.712
+S222,Shell 9,8,1x6 #34,14.625,3.5,5.75,1.8125,flat face in inches from blank origin,4.876,1.712,0.000,0.220,0.027,0.000,5.248,0.000
+S223,Shell 9,8,1x6 #33,47.375,3.5625,6.25,1.75,flat face in inches from blank origin,5.054,1.635,0.000,0.238,0.017,0.000,5.582,0.000
+S224,Shell 9,8,1x6 #25,55.875,3.6875,6.5,1.6875,flat face in inches from blank origin,5.454,1.552,0.000,0.265,0.010,0.000,6.034,0.000
+S225,Shell 9,8,1x6 #21,63.375,3.4375,7,1.625,flat face in inches from blank origin,5.949,1.487,0.000,0.294,0.006,0.000,6.488,0.000
+S226,Shell 9,8,1x6 #19,45.5,3.25,7.5,1.5625,flat face in inches from blank origin,6.421,1.444,0.000,0.319,0.006,0.000,6.847,0.000
+S227,Shell 9,8,1x6 #19,67.875,3.375,7.5,1.5625,flat face in inches from blank origin,6.780,1.425,0.000,0.335,0.007,0.000,7.049,0.000
+S228,Shell 9,8,1x6 #16,74.625,3.75,7.75,1.5625,flat face in inches from blank origin,0.000,0.000,7.050,0.000,7.092,0.338,0.126,1.424
+S229,Shell 9,8,1x6 #18,0.25,3.5,7.75,1.5625,flat face in inches from blank origin,0.000,0.000,7.041,0.000,7.079,0.331,0.299,1.418
+S230,Shell 9,8,1x6 #20,0.25,3.25,7.5,1.5625,flat face in inches from blank origin,0.000,0.000,6.841,0.000,6.876,0.314,0.454,1.435
+S231,Shell 9,8,1x6 #22,81.5,3.3125,7,1.625,flat face in inches from blank origin,0.000,0.000,6.481,0.000,6.513,0.288,0.564,1.477
+S232,Shell 9,8,1x6 #23,40.25,3.5625,6.75,1.6875,flat face in inches from blank origin,0.000,0.000,6.024,0.000,6.055,0.260,0.601,1.544
+S233,Shell 9,8,1x6 #33,62.75,3.75,6.25,1.75,flat face in inches from blank origin,0.000,0.000,5.565,0.000,5.596,0.234,0.542,1.630
+S234,Shell 9,8,1x6 #34,42.375,3.375,5.75,1.8125,flat face in inches from blank origin,0.000,0.000,5.221,0.000,5.253,0.219,0.377,1.710
+M1,Crest,8,2x4 #13,37.625,0,12,3.5,target 11.345
+M2,Crest,8,2x4 #12,28.5,0,13.25,3.5,target 12.779
+M3,Crest,8,2x4 #11,57.75,0,14.25,3.5,target 13.641
+M4,Crest,8,2x4 #10,0.25,0,15.25,3.5,target 14.768
+M5,Crest,8,2x4 #9,49.375,0,15.75,3.5,target 15.239
+M6,Crest,8,2x4 #8,18.875,0,17,3.5,target 16.511
+M7,Crest,8,2x4 #10,15.625,0,15.25,3.5,target 14.566
+M8,Crest,8,2x4 #12,0.25,0,14,3.5,target 13.405
+M9,Crest,8,2x4 #12,81.25,0,12.5,3.5,target 11.931
+M10,Crest,8,2x4 #13,61.875,0,11.5,3.5,target 11.050
+M11,Crest,8,2x4 #14,57.375,0,11,3.5,target 10.395
+M12,Crest,8,2x4 #15,44,0,10.25,3.5,target 9.773
+M13,Crest,8,2x4 #15,54.375,0,10.25,3.5,target 9.710
+M14,Crest,8,2x4 #13,85.125,0,10.5,3.5,target 9.861
+M15,Crest,8,2x4 #14,68.5,0,11,3.5,target 10.474
+M16,Crest,8,2x4 #13,73.5,0,11.5,3.5,target 11.044
+M17,Crest,8,2x4 #12,55.25,0,13,3.5,target 12.317
+M18,Crest,8,2x4 #10,46.375,0,15,3.5,target 14.507
+M19,Crest,8,2x4 #8,70.25,0,16.25,3.5,target 15.595
+M20,Crest,8,2x4 #8,36,0,17,3.5,target 16.307
+M21,Crest,8,2x4 #9,0.25,0,16.25,3.5,target 15.676
+M22,Crest,8,2x4 #10,31,0,15.25,3.5,target 14.707
+M23,Crest,8,2x4 #9,80.875,0,14.5,3.5,target 13.851
+M24,Crest,8,2x4 #12,41.875,0,13.25,3.5,target 12.558
+M25,Crest,8,2x4 #14,0.25,0,11.5,3.5,target 10.923
+M26,Crest,8,2x4 #13,49.75,0,12,3.5,target 11.412
+M27,Crest,8,2x4 #14,23.25,0,11.25,3.5,target 10.758
+M28,Crest,8,2x4 #14,79.625,0,11,3.5,target 10.437
+M29,Crest,8,2x4 #14,34.625,0,11.25,3.5,target 10.579
+M30,Crest,8,2x4 #15,33.375,0,10.5,3.5,target 10.007
+M31,Crest,8,2x4 #13,12.875,0,12.25,3.5,target 11.707
+M32,Crest,8,2x4 #13,0.25,0,12.5,3.5,target 11.930
+M33,Crest,8,2x4 #12,14.375,0,14,3.5,target 13.314
+M34,Crest,8,2x4 #9,65.25,0,15.5,3.5,target 14.940
+M35,Crest,8,2x4 #9,16.625,0,16.25,3.5,target 15.555
+M36,Crest,8,2x4 #8,53.125,0,17,3.5,target 16.486
+M37,Crest,8,2x4 #9,33,0,16.25,3.5,target 15.772
+M38,Crest,8,2x4 #11,72.125,0,14.25,3.5,target 13.682
+M39,Crest,8,2x4 #12,68.375,0,12.75,3.5,target 12.110
+M40,Crest,8,2x4 #13,25.25,0,12.25,3.5,target 11.791
+M41,Crest,8,2x4 #14,46,0,11.25,3.5,target 10.644
+M42,Crest,8,2x4 #15,0.25,0,11,3.5,target 10.358
+M43,Crest,8,2x4 #15,22.5,0,10.75,3.5,target 10.291
+M44,Crest,8,2x4 #15,64.75,0,10.25,3.5,target 9.754
+M45,Crest,8,2x4 #15,11.375,0,11,3.5,target 10.349

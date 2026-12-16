@@ -59,7 +59,7 @@ def node_local_matrix(node: dict) -> np.ndarray:
     return m
 
 
-def load_transformed_primitives(glb_path: Path) -> list[dict]:
+def load_transformed_primitives(glb_path: Path, *, center=True) -> list[dict]:
     gltf_json, _bin_bytes, raw_prims = read_glb(glb_path)
     nodes = gltf_json.get("nodes", [])
     meshes = gltf_json.get("meshes", [])
@@ -108,7 +108,7 @@ def load_transformed_primitives(glb_path: Path) -> list[dict]:
             all_min = np.minimum(all_min, p["positions"].min(axis=0))
             all_max = np.maximum(all_max, p["positions"].max(axis=0))
 
-    if np.all(np.isfinite(all_min)):
+    if center and np.all(np.isfinite(all_min)):
         cx = float((all_min[0] + all_max[0]) * 0.5)
         cz = float((all_min[2] + all_max[2]) * 0.5)
         my = float(all_min[1])

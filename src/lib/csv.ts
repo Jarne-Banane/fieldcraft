@@ -63,7 +63,7 @@ function toNumber(value: string | undefined): number {
 function normalizeLayer(rawLayer: string, fallbackCategory: string): LayerId {
   const s = (rawLayer || fallbackCategory || "framing").toLowerCase();
   if (s.includes("found") || s.includes("pier") || s.includes("pad") || s.includes("concrete")) return "foundation";
-  if (s.includes("steel") || s.includes("chassis") || s.includes("ring")) return "steel";
+  if (s.includes("steel") || s.includes("chassis") || /\bring(s)?\b/.test(s)) return "steel";
   if (s.includes("fram") || s.includes("stud") || s.includes("rafter") || s.includes("joist") || s.includes("diagrid")) return "framing";
   if (s.includes("sheath") || s.includes("subfloor") || s.includes("deck")) return "sheathing";
   if (s.includes("sid") || s.includes("envelope") || s.includes("cladd") || s.includes("stucco")) return "siding";
@@ -72,6 +72,7 @@ function normalizeLayer(rawLayer: string, fallbackCategory: string): LayerId {
   if (s.includes("solar") || s.includes("pv")) return "solar";
   if (s.includes("elec") || s.includes("power") || s.includes("battery") || s.includes("inverter")) return "electrical";
   if (s.includes("plumb") || s.includes("water") || s.includes("dwv") || s.includes("cistern") || s.includes("hvac")) return "plumbing";
+  if (s.includes("furnish")) return "furnishings";
   if (s.includes("inter") || s.includes("insul") || s.includes("finish") || s.includes("bunk")) return "interior";
   return s.replace(/^\d+_/, "") as LayerId;
 }
@@ -97,6 +98,7 @@ export function parseBomCsv(raw: string): BomItem[] {
 
   const idxPartId = firstIdx("part_id", "line_id", "id");
   const idxLayer = firstIdx("layer");
+  const idxGroup = firstIdx("group", "tier");
   const idxCategory = firstIdx("category", "group", "tier");
   const idxItemName = firstIdx("item_name", "product_name", "name", "item", "description");
   const idxMaterial = firstIdx("material", "supplier", "stock_tier");
@@ -106,13 +108,14 @@ export function parseBomCsv(raw: string): BomItem[] {
   const idxQty = firstIdx("qty", "quantity");
   const idxUnit = firstIdx("unit");
   const idxSku = firstIdx("sku");
-  const idxSupplier = firstIdx("supplier", "price_source", "stock_tier");
+  const idxSupplier = firstIdx("supplier", "vendor", "price_source", "stock_tier");
   const idxWeight = firstIdx("weight_lb", "piece_weight_lb");
   const idxUnitCost = firstIdx("unit_cost_usd", "unit_price_usd", "unit_cost");
-  const idxTotalCost = firstIdx("total_cost_usd", "total_price_usd", "extended_usd", "total");
+  const idxTotalCost = firstIdx("total_cost_usd", "total_price_usd", "extended_usd", "ext_price_usd", "total");
   const idxNotes = firstIdx("notes", "field_note", "availability", "normalized_rate");
 
   const items: BomItem[] = [];
+  const seen = new Set<string>();
 
   for (let r = 1; r < rows.length; r++) {
     const cols = rows[r];
@@ -133,24 +136,28 @@ export function parseBomCsv(raw: string): BomItem[] {
       continue;
     }
 
-    const qty = toNumber(get(idxQty));
+    const qty = get(idxQty) === "" ? 1 : toNumber(get(idxQty));
     const unitCost = toNumber(get(idxUnitCost));
     const parsedTotal = toNumber(get(idxTotalCost));
-    const totalCost = parsedTotal > 0 ? parsedTotal : Number((qty * unitCost).toFixed(2));
+    const totalCost = get(idxTotalCost).trim() !== "" ? parsedTotal : Number((qty * unitCost).toFixed(2));
     const category = get(idxCategory) || get(idxLayer) || "General";
     const layer = normalizeLayer(get(idxLayer), category);
-    const partId = rawPartId || (sku ? sku : `${layer.slice(0, 3).toUpperCase()}-${String(r).padStart(2, "0")}`);
+    const baseId = rawPartId || (sku ? sku : `${layer.slice(0, 3).toUpperCase()}-${String(r).padStart(2, "0")}`);
 
+    let partId = baseId;
+    for (let suffix = 2; seen.has(partId); suffix++) partId = baseId + "-" + suffix;
+    seen.add(partId);
     items.push({
+      group: get(idxGroup) || undefined,
       part_id: partId,
       layer,
       category,
       item_name: itemName || sku || partId,
       material: get(idxMaterial) || get(idxSupplier) || category,
       nominal_size: get(idxNominal) || get(idxUnit) || "ea",
-      cut_length_in: get(idxCutLen),
+      cut_length_in: headers[idxCutLen] === "cut_length_ft" && get(idxCutLen) ? String(toNumber(get(idxCutLen)) * 12) : get(idxCutLen),
       miter_angles: get(idxMiter),
-      qty: qty || 1,
+      qty: get(idxQty) === "" ? 1 : qty,
       unit: get(idxUnit) || "ea",
       sku: sku || undefined,
       supplier: get(idxSupplier) || undefined,

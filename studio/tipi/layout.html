@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terlingua • The 20-foot timber teepee | Fieldcraft</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}body{margin:0;background:#f8f5ee;color:#262a25;font:15px/1.55 system-ui,sans-serif;--red:#9c4128;--rule:#d8d0c0;--forest:#183d37;--muted:#675f54}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3,.big{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+button,a,input,select{touch-action:manipulation;color:inherit;font:inherit;cursor:pointer;accent-color:var(--red)}button,a{text-decoration:none}button{border:none;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #eb803e;outline-offset:3px}
+.wrap{width:min(93%,1440px);margin-inline:auto}
+.brand,.between,nav,.row,.seg,.dims,.panelHead,.camera,.choice,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between,.brand,.panelHead{justify-content:space-between}
+.brand{height:68px}.brand svg{width:38px;height:28px}.brand b{font-size:19px;letter-spacing:-.05em}
+nav{font-weight:550;gap:22px;font-size:13px}nav a:hover{color:var(--red)}
+.eyebrow,.micro,figcaption,.no{font:600 11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.105em;text-transform:uppercase}
+.eyebrow{color:var(--red)}.micro,figcaption{font-size:10px;color:var(--muted)}
+.hero{position:relative;isolation:isolate;background:#271f1b;min-height:clamp(430px,44vw,650px);color:#fff6de;display:grid;align-items:center;overflow:hidden}
+.hero img,.hero:after{position:absolute;inset:0 0 0 auto;height:100%;width:72%;object-fit:cover;z-index:-2}
+.hero:after{content:"";background:linear-gradient(90deg,#271f1b 1%,#271f1bad 13%,transparent 43%),linear-gradient(transparent 78%,#24180c88);z-index:-1}
+.hero .wrap{padding:46px 0 58px}.hero .eyebrow{color:#ffbd87}.hero h1{font-size:clamp(64px,7.75vw,126px);line-height:.88;margin:23px 0 24px}
+h1 i{font-weight:400;color:#efbb85}.hero p{max-width:min(36%,420px);color:#f2e3cd;font-size:clamp(15px,1.3vw,19px)}
+.hero small{position:absolute;right:3%;bottom:20px;color:#fff5db}
+.cta,.outline{display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:13px 20px;border-radius:36px;font-size:14px;font-weight:650;min-height:43px}
+.cta{background:var(--forest);color:#fff9ef}.hero .cta{background:#f7cc97;color:#291c10;margin-top:26px}.cta:hover{filter:brightness(1.09)}.outline{border:1px solid #b3a994}
+.dims{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule);padding:27px 0;gap:0}
+.dims div{padding-inline:8%;border-left:1px solid var(--rule)}.dims div:first-child{padding-left:0;border:none}
+.big{display:block;font-size:clamp(28px,3.6vw,51px);margin-bottom:7px;font-variant-numeric:lining-nums}
+section{padding:54px 0}h2{font-size:clamp(36px,4.7vw,68px);margin:9px 0 12px}h3{font-size:clamp(24px,2.3vw,35px)}
+.lead{color:var(--muted);font-size:16px;max-width:68ch}
+.seg{gap:3px;padding:4px;border:1px solid var(--rule);border-radius:50px;width:max-content;max-width:100%}
+.seg button,.camera button,.choice button{font-size:13px;padding:10px 15px;border-radius:30px;font-weight:580;white-space:nowrap}
+button:hover,.outline:hover{background:#ede5d4;color:#30271b}
+button[aria-pressed=true]{background:var(--forest);color:#fff9ea}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 336px;margin:26px 0 14px;border-radius:18px;border:1px solid var(--rule);overflow:hidden;background:#fffcf6}
+.stage{background:radial-gradient(ellipse at 50% 30%,#fffef6,#e6dfcd);min-width:0;position:relative;height:100%;min-height:535px;isolation:isolate;overflow:hidden}
+#mount{position:absolute;inset:0}#mount canvas{display:block;touch-action:none;width:100%;height:100%;cursor:grab}#mount canvas:active{cursor:grabbing}
+.camera{position:absolute;top:14px;left:14px;gap:2px;background:#fffdf2e0;border-radius:30px;padding:3px;box-shadow:0 2px 12px #4528070a}
+.camera button{padding:9px 13px}.camera button[aria-pressed=true]{background:#443e33}
+.floats{position:absolute;right:15px;top:15px;display:grid;gap:7px}
+.floats button{width:39px;height:39px;border-radius:100%;background:#fffdf4e6;font-size:20px;box-shadow:0 1px 8px #6341211a}
+.floats button:hover{background:#fff}.floats button[aria-pressed=true]{background:var(--forest)}
+#caption{position:absolute;bottom:15px;left:16px;right:16px;pointer-events:none;text-align:center;font:550 12px/1.5 system-ui;color:#373326}
+#caption span{display:inline-block;border-radius:12px;padding:7px 12px;background:#fffdf2dc}
+.side{padding:24px 22px;display:flex;flex-direction:column;gap:19px;border-left:1px solid var(--rule)}
+.side .seg{width:100%;padding:3px;gap:1px}.side .seg button{flex:1;padding:8px 5px;font-size:12px}
+.side .between{font-size:13px;font-weight:600}.side input[type=range]{width:100%;margin:10px 0 0}
+.choice{gap:6px}.choice button{font-size:12px;border:1px solid var(--rule);border-radius:7px;padding:7px 10px}
+#key button{display:flex;align-items:center;gap:5px}#key i{height:10px;width:10px;border-radius:50%}
+.rule{border-top:1px solid var(--rule);padding-top:16px}.side p,.cards p,.notes p,.right p{color:var(--muted);font-size:14px;margin-top:8px}
+.side .cta{width:100%;margin-top:auto}.fine{font-size:13px;color:var(--muted);max-width:92ch}
+#stepTitle{font-size:27px;margin-top:6px}.steps{margin-top:13px}.steps{gap:3px}.steps button{flex:1;padding:7px 2px;border-radius:6px}
+.pair{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5.5vw,88px);align-items:center}
+.pair img{display:block;width:100%;border-radius:14px}.pair figcaption{margin-top:10px}
+.notes{background:#ece5d6}.notes article{display:grid;grid-template-columns:32px 1fr;gap:13px;border-top:1px solid #d2c6b0;margin-top:17px;padding-top:17px}
+.notes b{font-size:16px}.notes .no{border-radius:50%;color:#fff;display:grid;place-items:center;width:31px;height:31px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}
+.card{text-align:left;border:1px solid var(--rule);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.card[aria-pressed=true]{background:#ecf0e8;color:var(--forest);border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+.card svg{width:100%;height:178px;display:block;margin-bottom:20px}
+.card h3{margin-bottom:8px}.card .micro{margin-bottom:12px}.card .between{margin-top:auto;padding-top:20px;width:100%;font-size:13px;font-weight:600}
+#cloth{background:#193832;color:#f9efd9}#cloth .eyebrow{color:#f5b57f}
+#cloth .right p,#cloth .micro{color:#e4decd}#cloth .right p{font-size:15px;margin:14px 0}
+#cloth figure{background:#fffaed;border-radius:14px;color:#27271d;padding:20px}
+#net{width:100%;display:block}#cloth input{width:min(100%,340px);accent-color:#dd945f}
+#cloth .outline{color:#fff6e9}#cloth .outline:hover{color:#142a25}
+#cloth button[aria-pressed=true]{color:#193832;background:#ffe1a8}#cloth strong{color:#ffe1a8}.warning{padding:18px 22px;background:#f0e3d2;border-left:3px solid var(--red);font-size:14px;margin-top:22px}
+footer{padding:30px 0 40px}.links{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:970px){.workspace{grid-template-columns:minmax(0,1fr) 292px}.side{padding:20px 15px}.hero h1{font-size:7.9vw}.camera button{padding:8px 9px}.hero p{max-width:42%}}
+@media(max-width:760px){
+.brand{height:54px}.brand nav{gap:14px;font-size:12px}.brand nav a:last-child{display:none}
+.hero{display:block}.hero img,.hero:after{width:100%;height:68vw;inset:0}.hero:after{background:linear-gradient(transparent 65%,#271f1b 100%)}
+.hero .wrap{padding:58vw 0 28px}.hero h1{font-size:clamp(43px,10vw,76px);line-height:.96;margin:12px 0}
+.hero h1 br{display:none}.hero small{display:none}.hero p{max-width:100%}.hero .cta{margin-top:16px}
+.dims{grid-template-columns:1fr 1fr;row-gap:20px}.dims div:nth-child(3){padding-left:0;border:0}
+.workspace,.pair,.cards{grid-template-columns:1fr}.cards{gap:10px}.card{display:grid;grid-template-columns:100px 1fr;gap:6px 14px;padding:15px}.card svg{grid-row:1/5;height:105px}.card .between{padding-top:6px}.card p,.card h3,.card .micro{margin:0}
+.stage{height:clamp(380px,108vw,530px);min-height:0}.side{gap:14px;border-left:0;border-top:1px solid var(--rule)}section{padding:34px 0}
+.camera{left:8px;top:9px}.camera button{font-size:12px;padding:8px 10px}.floats{right:9px;top:62px}.floats button{width:34px;height:34px}.workspace{margin-top:18px}
+.wrap{width:92%}.micro{font-size:9px}.seg button{font-size:12px;padding:9px 12px}#caption{left:6px;right:6px;bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="wrap brand"><div class="row"><svg viewBox="0 0 42 29" fill="none" stroke="#9c4128" stroke-width="2"><path d="M1 27 20 2l20 25ZM10 27 20 2l10 25M20 2v25"/></svg><b>Fieldcraft</b></div><nav><a href="#studio">Model</a><a href="#join">Peak</a><a href="#compare">Forms</a><a href="#cloth">Canvas</a></nav></header>
+<div class="hero"><img src="@hero@" alt="An ivory canvas teepee with a rust-colored hem and an open doorway in a desert landscape"><div class="wrap">
+<div class="eyebrow">Terlingua &nbsp; / &nbsp; Timber study 01</div><h1>One peak.<br> <i>Eight ribs.</i></h1>
+<p>Two timbers meet at the top. The next pair lands on plywood cheeks. Four shorter rafters meet a collar just below.</p>
+<a class="cta" href="#studio">Explore in 3D <span>↓</span></a></div><small class="micro">Octagon &nbsp; / &nbsp; Concept rendering</small></div>
+<div class="wrap dims"><div><span class="big">20′</span><span class="micro">A rafter · outer edge</span></div><div><span class="big">55°</span><span class="micro">Corner slope</span></div><div><span class="big">16′ 5″</span><span class="micro">Peak above floor</span></div><div><span class="big">22′ 11″</span><span class="micro">Corner to corner</span></div></div>
+<main>
+<section class="wrap" id="studio"><div class="between"><div><div class="eyebrow">01 &nbsp; / &nbsp; Three.js model</div><h2>Inside the frame</h2></div>
+<div class="seg" id="forms" aria-label="Footprint"><button data-n="4">Square</button><button data-n="8" aria-pressed="true">Octagon</button><button data-n="16">16 sides</button></div></div>
+<p class="lead">Drag to orbit. Select a timber to identify its role, or go straight to the peak and separate the parts.</p>
+<div class="workspace"><div class="stage"><div id="mount"></div>
+<div class="camera" aria-label="Camera"><button data-view="whole">Whole</button><button data-view="peak">Peak</button><button data-view="plan">Plan</button><button data-view="inside">Inside</button></div>
+<div class="floats"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="spin" title="Turntable" aria-label="Rotate automatically" aria-pressed="false">↻</button><button id="reset" title="Reset view" aria-label="Reset view">⌂</button></div>
+<div id="caption"><span>Drag to orbit · Pinch or scroll to zoom</span></div></div>
+<aside class="side"><div><div class="panelHead"><span class="micro">Cover</span><label style="font-size:12px"><input id="color" type="checkbox" checked> Color key</label></div>
+<div class="seg" id="cover" style="margin-top:9px"><button data-mode="frame">Bare</button><button data-mode="open">Cutaway</button><button data-mode="veil">Sheer</button><button data-mode="closed">Canvas</button></div></div>
+<div class="rule"><div class="between"><label for="explode">Separate parts</label><output id="amount">0%</output></div><input id="explode" type="range" min="0" max="100" value="0"></div>
+<div><div class="choice" id="key"></div></div>
+<div class="rule"><div class="between"><span class="micro">Layer study</span><span class="micro" id="current"></span></div><div class="choice steps" id="steps"></div>
+<div aria-live="polite"><h3 id="stepTitle"></h3><p id="explain"></p></div></div>
+<button class="cta" id="save">Download this model ↓</button></aside></div>
+<div class="between"><p class="fine">Concept geometry only. Rafter ends, gusset sizes and receiving blocks are illustrative. The model shows how parts relate. Lifting, temporary bracing, hardware, anchors and structural capacity are unresolved.</p><button id="still" class="outline">Save image ↓</button></div>
+<noscript>This interactive model needs JavaScript.</noscript>
+</section>
+<section class="notes" id="join"><div class="wrap pair">
+<figure><img src="@peak@" alt="Close view of the paired crown, plywood gussets and the four diagonal receivers"><figcaption>Octagon &nbsp; / &nbsp; Joint study · cover removed</figcaption></figure>
+<div><div class="eyebrow">02 &nbsp; / &nbsp; The connection</div><h2>A quiet point</h2>
+<p class="lead">Only two rafters have to share the very top. Each new group finishes a little lower.</p>
+<article><span class="no" style="background:#b84c2a">A</span><div><b>One plane at the peak</b><p>Opposite rafters meet on a vertical face. A plywood gusset covers each broad side of the pair. The concept starts with this flat assembly.</p></div></article>
+<article><span class="no" style="background:#166e69">B</span><div><b>A quarter turn</b><p>Each B end meets the outer face of one gusset below the tip. That vertical contact alone does not provide a shelf. The load transfer needs a designed connection.</p></div></article>
+<article><span class="no" style="background:#45618f">C</span><div><b>Four seats around the collar</b><p>Four braces connect adjacent A and B members. Each midpoint receives one C end. The receiver and its connection to the brace need a bearing and bending check.</p></div></article>
+<button id="inspect" class="outline" style="margin-top:20px">Separate the peak ↑</button></div></div></section>
+<section class="wrap" id="compare"><div class="eyebrow">03 &nbsp; / &nbsp; Footprint</div><h2>How round is enough?</h2>
+<p class="lead">The octagon is my pick. It gains 109 square feet over the square. Doubling the sides again gains just 31 and introduces another collar in this study.</p>
+<div class="cards" id="cards"></div><p class="fine">Choose a plan to load it above. Each outline uses the same corner radius. The inner shape shows ideal roof clearance at six feet, before allowing for rafter depth, drape or finishes. The original insulated glass-dormer design uses different geometry and pricing.</p></section>
+<section id="cloth"><div class="wrap pair"><div class="right">
+<div class="eyebrow">04 &nbsp; / &nbsp; Sunforger canvas</div><h2>One repeatable bay</h2>
+<p>Think of the cover as a fan of flat faces. One master pattern repeats around the roof. A larger wrap can be pieced from strips of canvas, with the folds laid out before you decide where to sew.</p>
+<div class="choice" id="clothforms"><button data-n="4">4 faces</button><button data-n="8">8 faces</button><button data-n="16">16 faces</button></div>
+<p id="fabric"></p><div class="choice" id="layout" style="margin:16px 0"><button data-layout="bay" aria-pressed="true">Repeat a bay</button><button data-layout="wrap" aria-pressed="false">Strip-built wrap</button></div><div class="between"><label for="bolt">Usable roll width</label><strong id="inches"></strong></div>
+<input type="range" min="30" max="84" id="bolt" value="60" step="1">
+<p id="yard"></p><p id="seamNote"></p><button class="outline" id="pattern">Save flat study ↓</button></div>
+<figure><svg id="net" viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unfolded triangular facets and a single bay with fabric strip widths"></svg><figcaption>Net geometry · no allowances · not a cutting pattern</figcaption></figure></div></section>
+<footer class="wrap"><h3>Before this goes full size</h3>
+<div class="warning"><b>Start with a scale mockup.</b> A third rafter on a ladder or a single temporary brace does not establish a safe lifting system. Neither does a fourth leg establish stability. Have a qualified structural engineer review the lift, temporary restraints, base spread, wind uplift and connections before raising a full-size frame.</div>
+<p class="fine" style="margin:18px 0">The roof skin is illustrative. Confirm the actual Sunforger grade, finished width and shrinkage with the supplier. Prototype the cap, seams, door, hem and tensioning with a tentmaker and water-test a sample. Loose overlaps alone leave wind-driven rain paths.</p>
+<div class="links"><a href="#studio">Return to model ↑</a><a href="https://periodfabric.com/sunforger-tent-canvas/" target="_blank" rel="noopener">Canvas grades</a><a href="https://www.osha.gov/sites/default/files/2023-07/2021_r_02.pdf" target="_blank" rel="noopener">Roof framing stability case study</a></div></footer>
+</main><script>@script@</script></body></html>

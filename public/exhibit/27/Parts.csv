@@ -1,0 +1,177 @@
+﻿ID,Group,Part,Material reference,Status,Blank length in,X extent in,Y extent in,Z extent in,Notes
+P-001,1,Central mast / 139 in design length,Steel-4in,Fit study,,4.5,4.5,139.0,Verify all interfaces and fasteners before detailing
+P-002,1,"Lighting chase, capped route allowance",PVC-1/2,Fit study,,0.84,0.798,105.0,Service envelope only. Ends below collar. Branches and fittings unresolved
+P-003,1,"1/2"" PVC Conduit Sub-Grade Sweep-Out",PVC-1/2,Fit study,,0.84,16.376,8.752,Service envelope only. Ends below collar. Branches and fittings unresolved
+P-004,1,Base screen envelope,Wire-Mesh,Fit study,,33.566,33.566,2.2,Verify all interfaces and fasteners before detailing
+P-005,1,"1/4"" Welded Pipe Tab (R1 Bottom Nailer (2"" Drip Gap), 0 deg)",Steel-Plate,Fit study,,3.6,0.25,3.0,Verify all interfaces and fasteners before detailing
+P-006,1,"1/4"" Welded Pipe Tab (R1 Bottom Nailer (2"" Drip Gap), 90 deg)",Steel-Plate,Fit study,,0.25,3.6,3.0,Verify all interfaces and fasteners before detailing
+P-007,1,"1/4"" Welded Pipe Tab (R1 Bottom Nailer (2"" Drip Gap), 180 deg)",Steel-Plate,Fit study,,3.6,0.25,3.0,Verify all interfaces and fasteners before detailing
+P-008,1,"1/4"" Welded Pipe Tab (R1 Bottom Nailer (2"" Drip Gap), 270 deg)",Steel-Plate,Fit study,,0.25,3.6,3.0,Verify all interfaces and fasteners before detailing
+P-009,1,"Internal Ring R1 Bottom Nailer (2"" Drip Gap) X-Tie",2x4,Fit study,,31.522,1.5,3.5,Verify all interfaces and fasteners before detailing
+P-010,1,"Internal Ring R1 Bottom Nailer (2"" Drip Gap) X-Tie",2x4,Fit study,,31.522,1.5,3.5,Verify all interfaces and fasteners before detailing
+P-011,1,"Internal Ring R1 Bottom Nailer (2"" Drip Gap) Y-Tie",2x4,Fit study,,1.5,31.522,3.5,Verify all interfaces and fasteners before detailing
+P-012,1,"Internal Ring R1 Bottom Nailer (2"" Drip Gap) Y-Tie",2x4,Fit study,,1.5,31.522,3.5,Verify all interfaces and fasteners before detailing
+P-013,1,"1/4"" Welded Pipe Tab (R2 Bench Zone Ring, 0 deg)",Steel-Plate,Fit study,,3.6,0.25,3.0,Verify all interfaces and fasteners before detailing
+P-014,1,"1/4"" Welded Pipe Tab (R2 Bench Zone Ring, 90 deg)",Steel-Plate,Fit study,,0.25,3.6,3.0,Verify all interfaces and fasteners before detailing
+P-015,1,"1/4"" Welded Pipe Tab (R2 Bench Zone Ring, 180 deg)",Steel-Plate,Fit study,,3.6,0.25,3.0,Verify all interfaces and fasteners before detailing
+P-016,1,"1/4"" Welded Pipe Tab (R2 Bench Zone Ring, 270 deg)",Steel-Plate,Fit study,,0.25,3.6,3.0,Verify all interfaces and fasteners before detailing
+P-017,1,Internal Ring R2 Bench Zone Ring X-Tie,2x4,Fit study,,30.65,1.5,3.5,Verify all interfaces and fasteners before detailing
+P-018,1,Internal Ring R2 Bench Zone Ring X-Tie,2x4,Fit study,,30.65,1.5,3.5,Verify all interfaces and fasteners before detailing
+P-019,1,Internal Ring R2 Bench Zone Ring Y-Tie,2x4,Fit study,,1.5,30.65,3.5,Verify all interfaces and fasteners before detailing
+P-020,1,Internal Ring R2 Bench Zone Ring Y-Tie,2x4,Fit study,,1.5,30.65,3.5,Verify all interfaces and fasteners before detailing
+P-021,1,"1/4"" Welded Pipe Tab (R3 Lower Steel Band Ring, 0 deg)",Steel-Plate,Fit study,,3.6,0.25,3.0,Verify all interfaces and fasteners before detailing
+P-022,1,"1/4"" Welded Pipe Tab (R3 Lower Steel Band Ring, 90 deg)",Steel-Plate,Fit study,,0.25,3.6,3.0,Verify all interfaces and fasteners before detailing
+P-023,1,"1/4"" Welded Pipe Tab (R3 Lower Steel Band Ring, 180 deg)",Steel-Plate,Fit study,,3.6,0.25,3.0,Verify all interfaces and fasteners before detailing
+P-024,1,"1/4"" Welded Pipe Tab (R3 Lower Steel Band Ring, 270 deg)",Steel-Plate,Fit study,,0.25,3.6,3.0,Verify all interfaces and fasteners before detailing
+P-025,1,Internal Ring R3 Lower Steel Band Ring X-Tie,2x4,Fit study,,27.9305,1.5,3.5,Verify all interfaces and fasteners before detailing
+P-026,1,Internal Ring R3 Lower Steel Band Ring X-Tie,2x4,Fit study,,27.9305,1.5,3.5,Verify all interfaces and fasteners before detailing
+P-027,1,Internal Ring R3 Lower Steel Band Ring Y-Tie,2x4,Fit study,,1.5,27.9305,3.5,Verify all interfaces and fasteners before detailing
+P-028,1,Internal Ring R3 Lower Steel Band Ring Y-Tie,2x4,Fit study,,1.5,27.9305,3.5,Verify all interfaces and fasteners before detailing
+P-029,1,"1/4"" Welded Pipe Tab (R4 Upper Steel Band Ring, 0 deg)",Steel-Plate,Fit study,,3.6,0.25,3.0,Verify all interfaces and fasteners before detailing
+P-030,1,"1/4"" Welded Pipe Tab (R4 Upper Steel Band Ring, 90 deg)",Steel-Plate,Fit study,,0.25,3.6,3.0,Verify all interfaces and fasteners before detailing
+P-031,1,"1/4"" Welded Pipe Tab (R4 Upper Steel Band Ring, 180 deg)",Steel-Plate,Fit study,,3.6,0.25,3.0,Verify all interfaces and fasteners before detailing
+P-032,1,"1/4"" Welded Pipe Tab (R4 Upper Steel Band Ring, 270 deg)",Steel-Plate,Fit study,,0.25,3.6,3.0,Verify all interfaces and fasteners before detailing
+P-033,1,Internal Ring R4 Upper Steel Band Ring X-Tie,2x4,Fit study,,26.1154,1.5,3.5,Verify all interfaces and fasteners before detailing
+P-034,1,Internal Ring R4 Upper Steel Band Ring X-Tie,2x4,Fit study,,26.1154,1.5,3.5,Verify all interfaces and fasteners before detailing
+P-035,1,Internal Ring R4 Upper Steel Band Ring Y-Tie,2x4,Fit study,,1.5,26.1154,3.5,Verify all interfaces and fasteners before detailing
+P-036,1,Internal Ring R4 Upper Steel Band Ring Y-Tie,2x4,Fit study,,1.5,26.1154,3.5,Verify all interfaces and fasteners before detailing
+P-037,1,Charred Column Stave F1-1,1x6,Blank,85,5.086,5.179,84.0,See stave layout. Check steel penetrations before final trim
+P-038,1,Charred Column Stave F1-2,1x6,Blank,85,4.474,5.179,84.0,See stave layout. Check steel penetrations before final trim
+P-039,1,Charred Column Stave F1-3,1x6,Blank,85,5.086,5.179,84.0,See stave layout. Check steel penetrations before final trim
+P-040,1,Charred Column Stave F2-1,1x6,Blank,85,5.528,7.258,84.0,See stave layout. Check steel penetrations before final trim
+P-041,1,Charred Column Stave F2-2,1x6,Blank,85,6.393,6.393,84.0,See stave layout. Check steel penetrations before final trim
+P-042,1,Charred Column Stave F2-3,1x6,Blank,85,7.258,5.528,84.0,See stave layout. Check steel penetrations before final trim
+P-043,1,Charred Column Stave F3-1,1x6,Blank,85,5.179,5.086,84.0,See stave layout. Check steel penetrations before final trim
+P-044,1,Charred Column Stave F3-2,1x6,Blank,85,5.179,4.474,84.0,See stave layout. Check steel penetrations before final trim
+P-045,1,Charred Column Stave F3-3,1x6,Blank,85,5.179,5.086,84.0,See stave layout. Check steel penetrations before final trim
+P-046,1,Charred Column Stave F4-1,1x6,Blank,85,7.258,5.528,84.0,See stave layout. Check steel penetrations before final trim
+P-047,1,Charred Column Stave F4-2,1x6,Blank,85,6.393,6.393,84.0,See stave layout. Check steel penetrations before final trim
+P-048,1,Charred Column Stave F4-3,1x6,Blank,85,5.528,7.258,84.0,See stave layout. Check steel penetrations before final trim
+P-049,1,Charred Column Stave F5-1,1x6,Blank,85,5.086,5.179,84.0,See stave layout. Check steel penetrations before final trim
+P-050,1,Charred Column Stave F5-2,1x6,Blank,85,4.474,5.179,84.0,See stave layout. Check steel penetrations before final trim
+P-051,1,Charred Column Stave F5-3,1x6,Blank,85,5.086,5.179,84.0,See stave layout. Check steel penetrations before final trim
+P-052,1,Charred Column Stave F6-1,1x6,Blank,85,5.528,7.258,84.0,See stave layout. Check steel penetrations before final trim
+P-053,1,Charred Column Stave F6-2,1x6,Blank,85,6.393,6.393,84.0,See stave layout. Check steel penetrations before final trim
+P-054,1,Charred Column Stave F6-3,1x6,Blank,85,7.258,5.528,84.0,See stave layout. Check steel penetrations before final trim
+P-055,1,Charred Column Stave F7-1,1x6,Blank,85,5.179,5.086,84.0,See stave layout. Check steel penetrations before final trim
+P-056,1,Charred Column Stave F7-2,1x6,Blank,85,5.179,4.474,84.0,See stave layout. Check steel penetrations before final trim
+P-057,1,Charred Column Stave F7-3,1x6,Blank,85,5.179,5.086,84.0,See stave layout. Check steel penetrations before final trim
+P-058,1,Charred Column Stave F8-1,1x6,Blank,85,7.258,5.528,84.0,See stave layout. Check steel penetrations before final trim
+P-059,1,Charred Column Stave F8-2,1x6,Blank,85,6.393,6.393,84.0,See stave layout. Check steel penetrations before final trim
+P-060,1,Charred Column Stave F8-3,1x6,Blank,85,5.528,7.258,84.0,See stave layout. Check steel penetrations before final trim
+P-061,2,"2""x2"" Internal Bench Gusset (Left)",Steel-2x2,Fit study,,2.0,14.48,12.536,Verify all interfaces and fasteners before detailing
+P-062,2,"2""x2"" Single-Slot Bench Arm (Left)",Steel-2x2,Fit study,,16.106,30.86,2.0,Verify all interfaces and fasteners before detailing
+P-063,2,"2""x2"" Internal Bench Gusset (Right)",Steel-2x2,Fit study,,2.0,14.48,12.536,Verify all interfaces and fasteners before detailing
+P-064,2,"2""x2"" Single-Slot Bench Arm (Right)",Steel-2x2,Fit study,,16.106,30.86,2.0,Verify all interfaces and fasteners before detailing
+P-065,2,"2""x2"" Internal Bench Cross-Beam (36"")",Steel-2x2,Fit study,,36.0,2.0,2.0,Verify all interfaces and fasteners before detailing
+P-066,2,Swept Steel Bracket — Seat Arm (Left),Steel-CFrame,Fit study,,0.65,17.6,2.4,Verify all interfaces and fasteners before detailing
+P-067,2,Swept Steel Bracket — Lower Haunch Gusset (Left),Steel-CFrame,Fit study,,0.75,16.308,11.786,Verify all interfaces and fasteners before detailing
+P-068,2,Swept Steel Bracket — Inner Gusset Web (Left),Steel-CFrame,Fit study,,0.42,8.39,7.406,Verify all interfaces and fasteners before detailing
+P-069,2,Swept Steel Bracket — Backrest Upright (Left),Steel-CFrame,Fit study,,0.65,3.89,15.978,Verify all interfaces and fasteners before detailing
+P-070,2,Swept Steel Bracket — Swept Elbow Gusset (Left),Steel-CFrame,Fit study,,0.55,7.03,8.758,Verify all interfaces and fasteners before detailing
+P-071,2,Swept Steel Bracket — Seat Arm (Right),Steel-CFrame,Fit study,,0.65,17.6,2.4,Verify all interfaces and fasteners before detailing
+P-072,2,Swept Steel Bracket — Lower Haunch Gusset (Right),Steel-CFrame,Fit study,,0.75,16.308,11.786,Verify all interfaces and fasteners before detailing
+P-073,2,Swept Steel Bracket — Inner Gusset Web (Right),Steel-CFrame,Fit study,,0.42,8.39,7.406,Verify all interfaces and fasteners before detailing
+P-074,2,Swept Steel Bracket — Backrest Upright (Right),Steel-CFrame,Fit study,,0.65,3.89,15.978,Verify all interfaces and fasteners before detailing
+P-075,2,Swept Steel Bracket — Swept Elbow Gusset (Right),Steel-CFrame,Fit study,,0.55,7.03,8.758,Verify all interfaces and fasteners before detailing
+P-076,2,Seat / rear,2x6,Blank,54,54.0,5.5,1.5,1.50 x 5.50 actual. Square ends. 0.25 gap / 0.22 top and 0.10 bottom edge chamfers
+P-077,2,Seat / middle,2x6,Blank,54,54.0,5.5,1.5,1.50 x 5.50 actual. Square ends. 0.25 gap / 0.22 top and 0.10 bottom edge chamfers
+P-078,2,Lower tapered back,2x6,Blank,44,44.0,2.0147,5.6174,1.50 x 5.50 actual. Inset each top end 1.50 from bottom ends. 0.25 gap
+P-079,2,Charred 15 deg Drip-Bevel Plinth #1,1.75 thick blank,Fit study,,16.03,1.975,7.0,Splayed plinth. Fit to actual base
+P-080,2,Charred 15 deg Drip-Bevel Plinth #2,1.75 thick blank,Fit study,,12.152,12.152,7.0,Splayed plinth. Fit to actual base
+P-081,2,Charred 15 deg Drip-Bevel Plinth #3,1.75 thick blank,Fit study,,1.975,16.03,7.0,Splayed plinth. Fit to actual base
+P-082,2,Charred 15 deg Drip-Bevel Plinth #4,1.75 thick blank,Fit study,,12.152,12.152,7.0,Splayed plinth. Fit to actual base
+P-083,2,Charred 15 deg Drip-Bevel Plinth #5,1.75 thick blank,Fit study,,16.03,1.975,7.0,Splayed plinth. Fit to actual base
+P-084,2,Charred 15 deg Drip-Bevel Plinth #6,1.75 thick blank,Fit study,,12.152,12.152,7.0,Splayed plinth. Fit to actual base
+P-085,2,Charred 15 deg Drip-Bevel Plinth #7,1.75 thick blank,Fit study,,1.975,16.03,7.0,Splayed plinth. Fit to actual base
+P-086,2,Charred 15 deg Drip-Bevel Plinth #8,1.75 thick blank,Fit study,,12.152,12.152,7.0,Splayed plinth. Fit to actual base
+P-087,2,"3""x1/4"" Blackened Steel Lower Band F1",Steel-Band,Fit study,,13.0831,0.4082,3.0,3 x 0.25 band envelope. Fit to taper
+P-088,2,"Visible Hex Lag Bolt (3""x1/4"" Blackened Steel Lower Band F1)",Bolt-5/8,Fit study,,0.95,0.55,0.95,Verify all interfaces and fasteners before detailing
+P-089,2,"Visible Hex Lag Bolt (3""x1/4"" Blackened Steel Lower Band F1)",Bolt-5/8,Fit study,,0.95,0.55,0.95,Verify all interfaces and fasteners before detailing
+P-090,2,"3""x1/4"" Blackened Steel Lower Band F2",Steel-Band,Fit study,,9.4202,9.4202,3.0,3 x 0.25 band envelope. Fit to taper
+P-091,2,"Visible Hex Lag Bolt (3""x1/4"" Blackened Steel Lower Band F2)",Bolt-5/8,Fit study,,1.061,1.061,0.95,Verify all interfaces and fasteners before detailing
+P-092,2,"Visible Hex Lag Bolt (3""x1/4"" Blackened Steel Lower Band F2)",Bolt-5/8,Fit study,,1.061,1.061,0.95,Verify all interfaces and fasteners before detailing
+P-093,2,"3""x1/4"" Blackened Steel Lower Band F3",Steel-Band,Fit study,,0.4082,13.0831,3.0,3 x 0.25 band envelope. Fit to taper
+P-094,2,"3""x1/4"" Blackened Steel Lower Band F4",Steel-Band,Fit study,,9.4202,9.4202,3.0,3 x 0.25 band envelope. Fit to taper
+P-095,2,"3""x1/4"" Blackened Steel Lower Band F5",Steel-Band,Fit study,,13.0831,0.4082,3.0,3 x 0.25 band envelope. Fit to taper
+P-096,2,"3""x1/4"" Blackened Steel Lower Band F6",Steel-Band,Fit study,,9.4202,9.4202,3.0,3 x 0.25 band envelope. Fit to taper
+P-097,2,"3""x1/4"" Blackened Steel Lower Band F7",Steel-Band,Fit study,,0.4082,13.0831,3.0,3 x 0.25 band envelope. Fit to taper
+P-098,2,"3""x1/4"" Blackened Steel Lower Band F8",Steel-Band,Fit study,,9.4202,9.4202,3.0,3 x 0.25 band envelope. Fit to taper
+P-099,2,"Visible Hex Lag Bolt (3""x1/4"" Blackened Steel Lower Band F8)",Bolt-5/8,Fit study,,1.061,1.061,0.95,Verify all interfaces and fasteners before detailing
+P-100,2,"Visible Hex Lag Bolt (3""x1/4"" Blackened Steel Lower Band F8)",Bolt-5/8,Fit study,,1.061,1.061,0.95,Verify all interfaces and fasteners before detailing
+P-101,2,"3""x1/4"" Blackened Steel Upper Band F1",Steel-Band,Fit study,,12.4279,0.4082,3.0,3 x 0.25 band envelope. Fit to taper
+P-102,2,"Visible Hex Lag Bolt (3""x1/4"" Blackened Steel Upper Band F1)",Bolt-5/8,Fit study,,0.95,0.55,0.95,Verify all interfaces and fasteners before detailing
+P-103,2,"Visible Hex Lag Bolt (3""x1/4"" Blackened Steel Upper Band F1)",Bolt-5/8,Fit study,,0.95,0.55,0.95,Verify all interfaces and fasteners before detailing
+P-104,2,"3""x1/4"" Blackened Steel Upper Band F2",Steel-Band,Fit study,,8.9569,8.9569,3.0,3 x 0.25 band envelope. Fit to taper
+P-105,2,"Visible Hex Lag Bolt (3""x1/4"" Blackened Steel Upper Band F2)",Bolt-5/8,Fit study,,1.06,1.061,0.95,Verify all interfaces and fasteners before detailing
+P-106,2,"Visible Hex Lag Bolt (3""x1/4"" Blackened Steel Upper Band F2)",Bolt-5/8,Fit study,,1.061,1.06,0.95,Verify all interfaces and fasteners before detailing
+P-107,2,"3""x1/4"" Blackened Steel Upper Band F3",Steel-Band,Fit study,,0.4082,12.4279,3.0,3 x 0.25 band envelope. Fit to taper
+P-108,2,"3""x1/4"" Blackened Steel Upper Band F4",Steel-Band,Fit study,,8.9569,8.9569,3.0,3 x 0.25 band envelope. Fit to taper
+P-109,2,"3""x1/4"" Blackened Steel Upper Band F5",Steel-Band,Fit study,,12.4279,0.4082,3.0,3 x 0.25 band envelope. Fit to taper
+P-110,2,"3""x1/4"" Blackened Steel Upper Band F6",Steel-Band,Fit study,,8.9569,8.9569,3.0,3 x 0.25 band envelope. Fit to taper
+P-111,2,"3""x1/4"" Blackened Steel Upper Band F7",Steel-Band,Fit study,,0.4082,12.4279,3.0,3 x 0.25 band envelope. Fit to taper
+P-112,2,"3""x1/4"" Blackened Steel Upper Band F8",Steel-Band,Fit study,,8.9569,8.9569,3.0,3 x 0.25 band envelope. Fit to taper
+P-113,2,"Visible Hex Lag Bolt (3""x1/4"" Blackened Steel Upper Band F8)",Bolt-5/8,Fit study,,1.061,1.06,0.95,Verify all interfaces and fasteners before detailing
+P-114,2,"Visible Hex Lag Bolt (3""x1/4"" Blackened Steel Upper Band F8)",Bolt-5/8,Fit study,,1.06,1.061,0.95,Verify all interfaces and fasteners before detailing
+P-115,2,Bronze cartouche,Plaque,Fit study,,5.6,0.25,2.2,Verify all interfaces and fasteners before detailing
+P-116,3,Removable collar / envelope,Steel-5in,Fit study,,5.56,5.56,16.5,Verify all interfaces and fasteners before detailing
+P-117,3,"Internal 1/4""x1"" Collar Shim (0 deg)",Steel-Shim,Fit study,,0.25,1.0,14.5,Verify all interfaces and fasteners before detailing
+P-118,3,"Internal 1/4""x1"" Collar Shim (90 deg)",Steel-Shim,Fit study,,1.0,0.25,14.5,Verify all interfaces and fasteners before detailing
+P-119,3,"Internal 1/4""x1"" Collar Shim (180 deg)",Steel-Shim,Fit study,,0.25,1.0,14.5,Verify all interfaces and fasteners before detailing
+P-120,3,"Internal 1/4""x1"" Collar Shim (270 deg)",Steel-Shim,Fit study,,1.0,0.25,14.5,Verify all interfaces and fasteners before detailing
+P-121,3,"Tapped 1/2"" Collar Set-Screw (45 deg)",Set screw reference,Fit study,,1.591,1.591,0.65,Verify all interfaces and fasteners before detailing
+P-122,3,"Tapped 1/2"" Collar Set-Screw (135 deg)",Set screw reference,Fit study,,1.591,1.591,0.65,Verify all interfaces and fasteners before detailing
+P-123,3,"Tapped 1/2"" Collar Set-Screw (225 deg)",Set screw reference,Fit study,,1.591,1.591,0.65,Verify all interfaces and fasteners before detailing
+P-124,3,"Tapped 1/2"" Collar Set-Screw (315 deg)",Set screw reference,Fit study,,1.591,1.591,0.65,Verify all interfaces and fasteners before detailing
+P-125,3,"5/8""x7"" Grade 8 Cross-Pinned Lock Bolt #1",Bolt-5/8,Fit study,,7.0,0.95,0.95,"Axis study only. Bolt head, nut, hole and tool access unresolved"
+P-126,3,"5/8""x7"" Grade 8 Cross-Pinned Lock Bolt #2",Bolt-5/8,Fit study,,0.95,7.0,0.95,"Axis study only. Bolt head, nut, hole and tool access unresolved"
+P-127,3,"1/4"" Welded Horn Saddle Gusset (Left)",Steel-Plate,Fit study,,4.8,6.8,4.2,Verify all interfaces and fasteners before detailing
+P-128,3,"1/4"" Welded Horn Saddle Gusset (Right)",Steel-Plate,Fit study,,4.8,6.8,4.2,Verify all interfaces and fasteners before detailing
+P-129,3,"2""x2"" Welded Head Cantilever Boom (on 5"" Sleeve)",Steel-2x2,Fit study,,2.0,18.176,4.48,Verify all interfaces and fasteners before detailing
+P-130,3,"2""x2"" Welded Head Cantilever Brace (on 5"" Sleeve)",Steel-2x2,Fit study,,2.0,12.752,5.422,Verify all interfaces and fasteners before detailing
+P-131,3,360° Carved Laminated 2x8 Cranium & Rear Neck,Carved volume,Fit study,,27.468,36.0,29.1,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-132,3,Faceted Neck/Shoulder Ridge — Warm Upper Crest,Carved volume,Fit study,,25.08,12.5106,11.2,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-133,3,Faceted Neck/Shoulder Ridge — Feathered Char Mid Zone,Carved volume,Fit study,,24.64,10.7903,9.0,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-134,3,"Faceted Neck/Shoulder Ridge — Charred 12"" Barrel Overlap Tail",Carved volume,Fit study,,19.58,8.4425,7.5,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-135,3,Continuous Tapered Forehead & Nose Bridge,Carved volume,Fit study,,5.5,10.1,14.7,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-136,3,Left Heavy Hooded Brow Arch,Carved volume,Fit study,,8.478,5.2,6.588,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-137,3,Left Charred Deep Hooded Eye Socket,Carved volume,Fit study,,4.68,2.2,2.4352,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-138,3,Left Carved Cheek Plane,Carved volume,Fit study,,11.02,11.7,11.8,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-139,3,Right Heavy Hooded Brow Arch,Carved volume,Fit study,,8.478,5.2,6.588,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-140,3,Right Charred Deep Hooded Eye Socket,Carved volume,Fit study,,4.68,2.2,2.4352,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-141,3,Right Carved Cheek Plane,Carved volume,Fit study,,11.02,11.7,11.8,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-142,3,Carved Laminated Muzzle Block,Carved volume,Fit study,,16.568,10.836,8.6,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-143,3,Left Charred Routed Nostril,Carved volume,Fit study,,2.92,0.24,1.8388,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-144,3,Right Charred Routed Nostril,Carved volume,Fit study,,2.92,0.24,1.8388,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-145,3,Carved lower jaw,Carved volume,Fit study,,15.696,14.902,4.8,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-146,3,Left Drooped & Forward-Cupped Timber Ear,Carved volume,Fit study,,16.6,7.486,12.0,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-147,3,Right Drooped & Forward-Cupped Timber Ear,Carved volume,Fit study,,16.6,7.486,12.0,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-148,4,"2""x2"" Steel Spine — Skull Crossbar (26"")",Steel-2x2,Fit study,,26.0,2.0,2.0,Verify all interfaces and fasteners before detailing
+P-149,4,"Left 2""x2"" Steel Spine — Inner Belly (Bend 1)",Steel-2x2,Fit study,,17.237,4.347,3.374,Verify all interfaces and fasteners before detailing
+P-150,4,"Left 1.75"" Steel Spine — Mid Sweep (Bend 2)",Steel-1.75,Fit study,,17.458,4.479,6.996,1.75 square outer envelope. Wall and joints unresolved
+P-151,4,"Left 1.25"" Steel Spine — Outer Rise (Bend 3, 72%)",Steel-1.25,Fit study,,10.372,1.864,8.796,Verify all interfaces and fasteners before detailing
+P-152,4,"Right 2""x2"" Steel Spine — Inner Belly (Bend 1)",Steel-2x2,Fit study,,17.237,4.347,3.374,Verify all interfaces and fasteners before detailing
+P-153,4,"Right 1.75"" Steel Spine — Mid Sweep (Bend 2)",Steel-1.75,Fit study,,17.458,4.479,6.996,1.75 square outer envelope. Wall and joints unresolved
+P-154,4,"Right 1.25"" Steel Spine — Outer Rise (Bend 3, 72%)",Steel-1.25,Fit study,,10.372,1.864,8.796,Verify all interfaces and fasteners before detailing
+P-155,4,Left Faceted Horn — Warm Oiled Base & Belly,2x8 laminations,Pattern,,46.146,13.612,15.523,Single continuous horn per side. See layers. Finish zones share stock
+P-156,4,Left Faceted Horn — Toasted Char Fade Zone,2x8 laminations,Pattern,,9.393,4.834,10.34,Single continuous horn per side. See layers. Finish zones share stock
+P-157,4,Left Faceted Horn — Torch-Charred Tip,2x8 laminations,Pattern,,4.716,3.304,8.262,Single continuous horn per side. See layers. Finish zones share stock
+P-158,4,Right Faceted Horn — Warm Oiled Base & Belly,2x8 laminations,Pattern,,46.146,13.612,15.523,Single continuous horn per side. See layers. Finish zones share stock
+P-159,4,Right Faceted Horn — Toasted Char Fade Zone,2x8 laminations,Pattern,,9.393,4.834,10.34,Single continuous horn per side. See layers. Finish zones share stock
+P-160,4,Right Faceted Horn — Torch-Charred Tip,2x8 laminations,Pattern,,4.716,3.304,8.262,Single continuous horn per side. See layers. Finish zones share stock
+P-161,2,Seat / front,2x6,Blank,54,54.0,5.5,1.5,1.50 x 5.50 actual. Square ends. 0.25 gap / 0.22 top and 0.10 bottom edge chamfers
+P-162,2,Upper tapered back,2x6,Blank,41,41.0,2.0147,5.6174,1.50 x 5.50 actual. Inset each top end 1.50 from bottom ends. 0.25 gap
+P-163,3,Left bronze eye inset,Bronze detail,Fit study,,1.68,0.9296,0.7608,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-164,3,Left neck / shoulder mantle,Carved volume,Fit study,,10.0,22.0,13.6,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-165,3,Left neck / smoked taper,Carved volume,Fit study,,7.3,18.0,11.4,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-166,3,Right bronze eye inset,Bronze detail,Fit study,,1.68,0.9296,0.7608,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-167,3,Right neck / shoulder mantle,Carved volume,Fit study,,10.0,22.0,13.6,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-168,3,Right neck / smoked taper,Carved volume,Fit study,,7.3,18.0,11.4,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-169,1,Limestone shadow course / visual reference,Stone,Fit study,,38.0638,38.0638,2.0,Skirt envelope only. Resolve drainage and bearing separately
+P-170,3,Charred lip line,Carved volume,Fit study,,11.4,2.02,0.6,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-171,3,Left inner ear / smoked fold,Carved volume,Fit study,,12.4,4.08,7.44,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-172,3,Left pupil / darkened bronze,Bronze detail,Fit study,,0.94,0.6512,0.262,Surface patina on bronze eye
+P-173,2,Left horn brand / recessed finish,Plaque finish,Fit study,,2.35,0.045,1.205,"Horn mark on cartouche, no separate stock"
+P-174,3,Right inner ear / smoked fold,Carved volume,Fit study,,12.4,4.08,7.44,"Surface reference. Resolve backing, reliefs and attachment separately"
+P-175,3,Right pupil / darkened bronze,Bronze detail,Fit study,,0.94,0.6512,0.262,Surface patina on bronze eye
+P-176,2,Right horn brand / recessed finish,Plaque finish,Fit study,,2.35,0.045,1.205,"Horn mark on cartouche, no separate stock"

@@ -1,0 +1,884 @@
+{
+  "bigbend-24x32-hacienda": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 816,
+        "vertices": 1920,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "816 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 10.973,
+        "height_y_m": 4.393,
+        "depth_z_m": 9.453,
+        "detail": "10.97m \u00d7 4.39m \u00d7 9.45m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": -0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = -0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -0.6096,
+      -0.0,
+      -4.7267
+    ],
+    "bounds_max": [
+      10.3632,
+      4.3933,
+      4.7267
+    ],
+    "sha256": "b881a3de218e360b136db0aac7ab7e17af9ae66650eb1ee021767c0e07dfa8fc"
+  },
+  "bigbend-24x32-pueblo-hacienda": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 6296,
+        "vertices": 17080,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "6,296 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 9.804,
+        "height_y_m": 5.362,
+        "depth_z_m": 11.201,
+        "detail": "9.80m \u00d7 5.36m \u00d7 11.20m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -4.9022,
+      0.0,
+      -4.191
+    ],
+    "bounds_max": [
+      4.9022,
+      5.3619,
+      7.0104
+    ],
+    "sha256": "7a2d7fa58950b748bb529cf2d5fef8adafe403e08040e01b15fa98b9117f1160"
+  },
+  "chihuahuan-12x24-outpost": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 1176,
+        "vertices": 2640,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "1,176 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 7.952,
+        "height_y_m": 4.412,
+        "depth_z_m": 6.188,
+        "detail": "7.95m \u00d7 4.41m \u00d7 6.19m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": -0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = -0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -0.2438,
+      -0.0,
+      -4.0141
+    ],
+    "bounds_max": [
+      7.7077,
+      4.4118,
+      2.1736
+    ],
+    "sha256": "41824b42167f3f1df7b4042841c6862e486a72f646d5e3637491555c50fbc691"
+  },
+  "cielo-vista-16x32-cabin": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 2328,
+        "vertices": 4656,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "2,328 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 5.568,
+        "height_y_m": 4.123,
+        "depth_z_m": 10.363,
+        "detail": "5.57m \u00d7 4.12m \u00d7 10.36m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -2.7842,
+      0.0,
+      -5.1816
+    ],
+    "bounds_max": [
+      2.7842,
+      4.1233,
+      5.1816
+    ],
+    "sha256": "6f9033fad256cb05e0b274b8466d852737324e28da05379fa5e8790bf1f67ee1"
+  },
+  "desert-micro-shelter": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 672,
+        "vertices": 1344,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "672 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 3.141,
+        "height_y_m": 4.011,
+        "depth_z_m": 3.048,
+        "detail": "3.14m \u00d7 4.01m \u00d7 3.05m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -1.5706,
+      0.0,
+      -1.524
+    ],
+    "bounds_max": [
+      1.5706,
+      4.0105,
+      1.524
+    ],
+    "sha256": "0e313b7dde8846a07fedb0af1c2421a65a30e6ae0ad596fd13c8b4f391cb9d90"
+  },
+  "desert-solar-ramada-carport": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 216,
+        "vertices": 432,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "216 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 5.522,
+        "height_y_m": 4.611,
+        "depth_z_m": 7.315,
+        "detail": "5.52m \u00d7 4.61m \u00d7 7.32m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -2.7609,
+      0.0,
+      -3.6576
+    ],
+    "bounds_max": [
+      2.7609,
+      4.6109,
+      3.6576
+    ],
+    "sha256": "887148c55db653139a376aa9be1ea50218cccaf6f933e99235d9bd982a1e16cd"
+  },
+  "fibonacci-spiral-dome": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 4888,
+        "vertices": 11472,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "4,888 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 8.231,
+        "height_y_m": 6.792,
+        "depth_z_m": 8.231,
+        "detail": "8.23m \u00d7 6.79m \u00d7 8.23m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": -0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = -0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -4.1153,
+      -0.0,
+      -4.1153
+    ],
+    "bounds_max": [
+      4.1153,
+      6.7925,
+      4.1153
+    ],
+    "sha256": "1b35e0c987f94f48c0a0682509902f465579be66a62857c0ba132688afed3a49"
+  },
+  "mccoys-hack-12x16-dry-cabin": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 1320,
+        "vertices": 2640,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "1,320 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 4.36,
+        "height_y_m": 4.174,
+        "depth_z_m": 5.486,
+        "detail": "4.36m \u00d7 4.17m \u00d7 5.49m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -2.1802,
+      0.0,
+      -2.7432
+    ],
+    "bounds_max": [
+      2.1802,
+      4.1736,
+      2.7432
+    ],
+    "sha256": "a6727336cd1847c8706caf3a8344efaed4b762b018dd68848b427643499cd81d"
+  },
+  "ocotillo-24-hyperboloid": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 3072,
+        "vertices": 7104,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "3,072 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 7.163,
+        "height_y_m": 5.362,
+        "depth_z_m": 7.151,
+        "detail": "7.16m \u00d7 5.36m \u00d7 7.15m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -3.5814,
+      0.0,
+      -3.5757
+    ],
+    "bounds_max": [
+      3.5814,
+      5.3623,
+      3.5757
+    ],
+    "sha256": "f3a4dba3f919e6800d622a17c43c523d0633418b9bba27fe41d2bdf8210b37b8"
+  },
+  "rimshot-cantilever-observatory": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 5584,
+        "vertices": 18288,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "5,584 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 16.215,
+        "height_y_m": 6.992,
+        "depth_z_m": 4.435,
+        "detail": "16.22m \u00d7 6.99m \u00d7 4.43m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -2.8042,
+      0.0,
+      -2.225
+    ],
+    "bounds_max": [
+      13.4112,
+      6.9921,
+      2.2098
+    ],
+    "sha256": "9d1d0dabd12162456345714516f55409d9fcc29dadc595b108eb956062fc9c1f"
+  },
+  "terlingua-12x16-basecamp": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 7740,
+        "vertices": 22672,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "7,740 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 5.606,
+        "height_y_m": 4.818,
+        "depth_z_m": 4.69,
+        "detail": "5.61m \u00d7 4.82m \u00d7 4.69m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -2.8029,
+      0.0,
+      -2.0409
+    ],
+    "bounds_max": [
+      2.8029,
+      4.818,
+      2.6492
+    ],
+    "sha256": "9f0f3f82c8e070157b7a33bad577b3a6b757ddb3a5ac0ed5bfe76e089c96ac4c"
+  },
+  "terlingua-20ft-glass-dormer-tipi": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 960,
+        "vertices": 1920,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "960 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 8.618,
+        "height_y_m": 5.34,
+        "depth_z_m": 8.618,
+        "detail": "8.62m \u00d7 5.34m \u00d7 8.62m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -4.3088,
+      0.0,
+      -4.3088
+    ],
+    "bounds_max": [
+      4.3088,
+      5.3397,
+      4.3088
+    ],
+    "sha256": "d5d21ba272e643a29227e90fa5c711dacebba560a2560597d671796c2003f161"
+  },
+  "terlingua-courtyard-tower": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 384,
+        "vertices": 1344,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "384 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 8.992,
+        "height_y_m": 7.152,
+        "depth_z_m": 8.975,
+        "detail": "8.99m \u00d7 7.15m \u00d7 8.98m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -0.1524,
+      0.0,
+      -4.4196
+    ],
+    "bounds_max": [
+      8.8392,
+      7.1522,
+      4.5555
+    ],
+    "sha256": "baa2a32931c92a1af221f0d1b246c0759a22883f3bff11b8af256f4e38ae3bbe"
+  },
+  "two-story-micro-cabin-12x16": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 2388,
+        "vertices": 4776,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "2,388 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 4.351,
+        "height_y_m": 6.929,
+        "depth_z_m": 5.486,
+        "detail": "4.35m \u00d7 6.93m \u00d7 5.49m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -2.1757,
+      0.0,
+      -2.7432
+    ],
+    "bounds_max": [
+      2.1757,
+      6.9295,
+      2.7432
+    ],
+    "sha256": "b8db0526640f59fcbeb71d18fdb0f9b9eec096951a336016cb27e0d1417d231d"
+  },
+  "two-tier-central-cube-tipi": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 1116,
+        "vertices": 2232,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "1,116 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 8.618,
+        "height_y_m": 6.473,
+        "depth_z_m": 8.618,
+        "detail": "8.62m \u00d7 6.47m \u00d7 8.62m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -4.3088,
+      0.0,
+      -4.3088
+    ],
+    "bounds_max": [
+      4.3088,
+      6.4727,
+      4.3088
+    ],
+    "sha256": "7c675fb51c02299df5c9e032d6c45d1c55093afd47835ccf0eac87c9252263ea"
+  },
+  "rainwater-cistern-pad-2500gal": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 1056,
+        "vertices": 1176,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "1,056 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 3.267,
+        "height_y_m": 3.146,
+        "depth_z_m": 3.877,
+        "detail": "3.27m \u00d7 3.15m \u00d7 3.88m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -1.6337,
+      0.0,
+      -1.9385
+    ],
+    "bounds_max": [
+      1.6337,
+      3.1455,
+      1.9385
+    ],
+    "sha256": "59fc6d1ef4f271002904e2d43b8c99fa47278e8c265b6d113f70ec315541f142"
+  },
+  "solar-battery-shed-4x8": {
+    "overall_pass": true,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 428,
+        "vertices": 644,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "428 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": true,
+        "width_x_m": 1.538,
+        "height_y_m": 2.747,
+        "depth_z_m": 2.743,
+        "detail": "1.54m \u00d7 2.75m \u00d7 2.74m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -0.761,
+      0.0,
+      -1.3716
+    ],
+    "bounds_max": [
+      0.7772,
+      2.7474,
+      1.3716
+    ],
+    "sha256": "0906fc0b20269f9f3438d2d2ae656b4d635cf6d5b72a50db34cc237922ec9a09"
+  },
+  "wet-vent-plumbing-wall-5x7": {
+    "overall_pass": false,
+    "checks": {
+      "watertight_manifold": {
+        "pass": true,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "detail": "0 open/non-manifold edges"
+      },
+      "non_overlapping_geometry": {
+        "pass": true,
+        "degenerate_triangles": 0,
+        "coincident_zfight_faces": 0,
+        "detail": "0 degenerate or z-fighting faces"
+      },
+      "triangle_budget": {
+        "pass": true,
+        "triangles": 916,
+        "vertices": 1090,
+        "min_allowed": 200,
+        "max_allowed": 150000,
+        "detail": "916 tris (budget 200..150,000)"
+      },
+      "real_world_meter_scale": {
+        "pass": false,
+        "width_x_m": 2.316,
+        "height_y_m": 3.139,
+        "depth_z_m": 1.021,
+        "detail": "2.32m \u00d7 3.14m \u00d7 1.02m"
+      },
+      "floor_y0_alignment": {
+        "pass": true,
+        "min_y_m": 0.0,
+        "tolerance_m": 0.005,
+        "detail": "min_y = +0.0000m (tol \u00b10.005m)"
+      }
+    },
+    "bounds_min": [
+      -1.0973,
+      0.0,
+      -0.1676
+    ],
+    "bounds_max": [
+      1.2192,
+      3.1394,
+      0.8534
+    ],
+    "sha256": "52e29d03d5f085f876198b3ae8271b012dc1ecc57a5559cd66e65551fd0fc4bf"
+  }
+}

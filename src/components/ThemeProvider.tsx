@@ -19,7 +19,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     // Deliberately default to Warm Architectural Drafting-Paper Light Mode
     // so every axonometric CAD render blends seamlessly into the page.
     // Users can still opt into Studio Dark mode via the header toggle.
-    const stored = window.localStorage.getItem("fieldcraft-theme-v2");
+    let stored: string | null = null;
+    try {stored = window.localStorage.getItem("fieldcraft-theme-v2");}catch {}
     const initial = stored === "dark";
     setIsDark(initial);
     document.documentElement.classList.toggle("dark", initial);
@@ -29,7 +30,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setIsDark((prev) => {
       const next = !prev;
       document.documentElement.classList.toggle("dark", next);
-      window.localStorage.setItem("fieldcraft-theme-v2", next ? "dark" : "light");
+      try {window.localStorage.setItem("fieldcraft-theme-v2", next ? "dark" : "light");}catch {}
       return next;
     });
   };

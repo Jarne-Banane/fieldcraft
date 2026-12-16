@@ -34,7 +34,7 @@
       "name": "Solar & Battery Utility Shed (4x8)",
       "category": "electrical",
       "path": "pods/solar-battery-shed-4x8/pod.json",
-      "glb": "pods/solar-battery-shed-4x8/solar-battery-shed-4x8.glb",
+      "glb": "pods/solar-battery-shed-4x8/model.glb",
       "bom": "pods/solar-battery-shed-4x8/bom_mccoys_west_tx.csv",
       "bom_total_usd": 8869.43,
       "solo_builder_hours": 32.0
@@ -44,7 +44,7 @@
       "name": "IPC Horizontal Wet-Vent Plumbing Wall (5x7)",
       "category": "plumbing",
       "path": "pods/wet-vent-plumbing-wall-5x7/pod.json",
-      "glb": "pods/wet-vent-plumbing-wall-5x7/wet-vent-plumbing-wall-5x7.glb",
+      "glb": "pods/wet-vent-plumbing-wall-5x7/model.glb",
       "bom": "pods/wet-vent-plumbing-wall-5x7/bom_mccoys_west_tx.csv",
       "bom_total_usd": 1552.61,
       "solo_builder_hours": 24.0
@@ -54,7 +54,7 @@
       "name": "Rainwater Cistern Pad & Freeze-Protected Skid (2,500 Gal)",
       "category": "water",
       "path": "pods/rainwater-cistern-pad-2500gal/pod.json",
-      "glb": "pods/rainwater-cistern-pad-2500gal/rainwater-cistern-pad-2500gal.glb",
+      "glb": "pods/rainwater-cistern-pad-2500gal/model.glb",
       "bom": "pods/rainwater-cistern-pad-2500gal/bom_mccoys_west_tx.csv",
       "bom_total_usd": 4710.0,
       "solo_builder_hours": 23.0

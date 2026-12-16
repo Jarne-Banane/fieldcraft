@@ -827,7 +827,7 @@ export function ProjectViewer3D({
                   <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 sm:grid-cols-3">
                     <div>
                       <div className="text-[10px] uppercase tracking-wider text-zinc-500">
-                        SKU / Size
+                        Related row · base price
                       </div>
                       <div className="truncate font-mono font-medium text-zinc-900 dark:text-zinc-100">
                         {selectedPart.bomItem.sku || selectedPart.bomItem.nominal_size || "—"}

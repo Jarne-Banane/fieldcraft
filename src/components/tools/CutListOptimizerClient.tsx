@@ -18,7 +18,7 @@ export function CutListOptimizerClient() {
   const [kerfIn, setKerfIn] = useState(0.125);
 
   const evaluations = STOCK_OPTIONS.map((opt) => {
-    const feasible = cutIn <= opt.lenIn && cutIn > 0;
+    const feasible = Number.isInteger(qty) && qty>0 && kerfIn>=0 && kerfIn<=0.5 && cutIn <= opt.lenIn && cutIn > 0;
     const perBoard = feasible
       ? Math.max(1, Math.floor((opt.lenIn + kerfIn) / (cutIn + kerfIn)))
       : 0;
@@ -95,10 +95,11 @@ export function CutListOptimizerClient() {
           </label>
         </div>
 
+        {!best && <p role="alert">Enter a positive length that fits the stock, a whole quantity above zero and a kerf from 0 to 0.5 inches.</p>}
         {best && (
           <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 font-mono text-[#141413] dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-100">
             <div className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
-              Lowest-Cost Stock Recommendation
+              Lowest single-length cost at sample prices
             </div>
             <div className="mt-1 text-base font-bold">
               Buy {best.boards}&times; {best.lenIn / 12}-ft boards ({best.perBoard} cuts/board) · Est.

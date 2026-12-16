@@ -1,53 +1,55 @@
-"""Fieldcraft 6-Axis Benchmark Scorer & Leaderboard Generator."""
+"""Read-only score report using the same rules as the catalog publisher."""
+import argparse
 import json
 import sys
 from pathlib import Path
 
-V3 = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.upgrade_catalog_and_leaderboard import (
+    score_building, classify_building, compute_shell_and_turnkey, validate_report
+)
 
 
 def score_project(pdir: Path) -> dict:
-    proj = json.loads((pdir / "project.json").read_text())
+    project = json.loads((pdir / "project.json").read_text())
     proof = json.loads((pdir / "proof.json").read_text())
-    m = proj["metrics"]
-    dcrs = [c["dcr"] for c in proof["checks"] if c["dcr"] is not None]
-    max_dcr = max(dcrs) if dcrs else 0.0
-    passed = proof["summary"]["failed"] == 0 and max_dcr <= 0.90
-    # Composite Fieldcraft Efficiency Score (higher is better, 0-100)
-    cost_score = max(0.0, min(40.0, (45.0 - m["cost_per_sqft_usd"]) * 1.1))
-    margin_score = max(0.0, min(25.0, (1.0 - max_dcr) * 50.0))
-    waste_score = max(0.0, min(20.0, (25.0 - m["lumber_waste_pct"]) * 0.9))
-    solo_bonus = 15.0 if proj.get("realism", {}).get("solo_feasible") else 8.0
-    total_score = round(cost_score + margin_score + waste_score + solo_bonus, 1) if passed else 0.0
-    return {
-        "slug": proj["slug"], "name": proj["name"], "footprint_sqft": proj["dimensions"]["footprint_sqft"],
-        "cost_usd": m["total_material_cost_usd"], "cost_per_sqft": m["cost_per_sqft_usd"],
-        "max_dcr": round(max_dcr, 3), "waste_pct": m["lumber_waste_pct"],
-        "trailer_trips": m["trailer_trips_7k_gvwr"], "passed_all_gates": passed, "score_100": total_score,
-    }
+    status = validate_report(proof)
+    metrics = project["metrics"]
+    peak = max((c["dcr"] for c in proof["checks"] if c.get("dcr") is not None), default=None)
+    peak = round(peak, 3) if peak is not None else None
+    cost, listed = compute_shell_and_turnkey(pdir, project)
+    area = project["dimensions"]["footprint_sqft"]
+    unit = round(cost / area, 2)
+    group, _ = classify_building(project["slug"], project)
+    waste = metrics.get("lumber_waste_pct", 5.0)
+    score = score_building(unit, peak, waste, status, proof["summary"]["failed"], group,
+                           bool(project.get("realism", {}).get("solo_feasible")))
+    return dict(slug=project["slug"], name=project["name"], footprint_sqft=area,
+                cost_usd=cost, cost_per_sqft=unit, max_dcr=peak, waste_pct=waste,
+                trailer_trips=metrics.get("trailer_trips_7k_gvwr"), proof_status=status,
+                passed_all_gates=status == "PASS", score_100=score)
 
 
 def main():
-    if "--all" in sys.argv:
-        rows = [score_project(d) for d in sorted((V3 / "public/projects").iterdir()) if d.is_dir()]
-        rows.sort(key=lambda r: -r["score_100"])
-        if "--markdown" in sys.argv:
-            print("### Fieldcraft Lean-for-Buildings CI Proof Scorecard\n")
-            print("| Project | Area | $/sq ft | Max DCR | Waste | Gates | Score |")
-            print("| :--- | :---: | :---: | :---: | :---: | :---: | :---: |")
-            for r in rows:
-                print(f"| `{r['slug']}` | {r['footprint_sqft']} sf | ${r['cost_per_sqft']:.2f} | {r['max_dcr']} | {r['waste_pct']}% | {'PASS' if r['passed_all_gates'] else 'FAIL'} | **{r['score_100']}** |")
-        else:
-            bounties = [
-                {"id": "bounty-12x16-sub14", "title": "Sub-$14/sf 12×16 Desert Dry Cabin (115 mph, DCR ≤ 0.85)", "current_best": "$14.71/sf (Pareto shell)", "status": "OPEN"},
-                {"id": "bounty-tipi-solo", "title": "1-Person Raisable 20-ft Insulated Tipi (Zero Crane/Gin Pole)", "current_best": "2-Person Gin Pole", "status": "OPEN"},
-                {"id": "bounty-disaster-1500", "title": "Sub-$1,500 Rapid-Deploy 8×8 Flat-Pack Relief Shelter (1-Day Build)", "current_best": "$1,740 (Pareto shell)", "status": "OPEN"},
-            ]
-            lb = {"generated_by": "Fieldcraft v3.0 Scorer", "entries": rows, "open_bounties": bounties}
-            (V3 / "public/leaderboard.json").write_text(json.dumps(lb, indent=2), encoding="utf-8")
-            print(f"Generated public/leaderboard.json with {len(rows)} ranked builds & {len(bounties)} open bounties.")
-    elif len(sys.argv) >= 2:
-        print(json.dumps(score_project(Path(sys.argv[1])), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--all", action="store_true")
+    group.add_argument("directory", type=Path, nargs="?")
+    parser.add_argument("--markdown", action="store_true")
+    args = parser.parse_args()
+    dirs = sorted(f.parent for f in (ROOT / "public/projects").glob("*/project.json")) if args.all else [args.directory]
+    rows = [score_project(d) for d in dirs]
+    rows.sort(key=lambda r: (not r["passed_all_gates"], -r["score_100"], r["cost_per_sqft"]))
+    if not args.markdown:
+        print(json.dumps(rows if args.all else rows[0], indent=2))
+        return
+    print("### Fieldcraft saved calculation reports\n")
+    print("| Design | Shell per square foot | Peak demand/capacity | Checks | Score |")
+    print("| --- | ---: | ---: | --- | ---: |")
+    for r in rows:
+        score = r["score_100"] if r["passed_all_gates"] else "Unranked"
+        print(f"| `{r['slug']}` | ${r['cost_per_sqft']:.2f} | {r['max_dcr']} | {r['proof_status']} | {score} |")
 
 
 if __name__ == "__main__":

@@ -18,6 +18,7 @@ export function ProofStatusBadge({
   warnReason?: string | null;
   compact?: boolean;
 }) {
+  if (!total) return <span>No saved checks</span>;
   if (failed && failed > 0 || status === "FAIL") {
     return (
       <span className="inline-flex items-center gap-1 rounded-full border border-red-500/40 bg-red-950/85 px-2 py-0.5 font-mono text-[10px] font-semibold text-red-200 backdrop-blur">
@@ -35,11 +36,11 @@ export function ProofStatusBadge({
         : `${warnCount} Warn`;
     return (
       <span
-        title={`Structural checks PASS (${passed}/${total}); ${warnCount} prescriptive warning (${warnReason || "see Proof tab"})`}
+        title={`Saved checks (${passed}/${total}); ${warnCount} prescriptive warning (${warnReason || "see Proof tab"})`}
         className="inline-flex items-center gap-1 rounded-full border border-amber-500/50 bg-zinc-950/85 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-300 backdrop-blur"
       >
         <AlertTriangle className="h-3 w-3 text-amber-400" />
-        {compact ? `${passed}/${total} · ${shortReason}` : `Struct PASS · ${passed}/${total} (${shortReason})`}
+        {compact ? `${passed}/${total} · ${shortReason}` : `Review · ${passed}/${total} (${shortReason})`}
       </span>
     );
   }

@@ -44,7 +44,7 @@ export function MemberProofInspector({
           <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
-              Live Lean-for-Buildings Proof Certificate
+              Saved design checks
             </h3>
             <p className="font-mono text-[10px] text-zinc-500">
               Engine v{proof.engine_version} · {proof.summary.passed} PASS · {proof.summary.warned} WARN · {proof.summary.failed} FAIL
