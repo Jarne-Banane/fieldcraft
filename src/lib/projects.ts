@@ -646,7 +646,7 @@ export function loadProjectCardSummaries(): ProjectCardSummary[] {
     const hasFieldPhoto = fs.existsSync(
       path.join(projectDir, "photos", "desert-envelope-complete.jpg")
     );
-    const thumbnailUrl = hasFieldPhoto
+    const thumbnailUrl = fs.existsSync(path.join(process.cwd(),"public","atelier","renders",slug+".webp")) ? "/atelier/renders/"+slug+".webp" : hasFieldPhoto
       ? `/projects/${slug}/photos/desert-envelope-complete.jpg`
       : fs.existsSync(path.join(projectDir, "preview.png"))
         ? `/projects/${slug}/preview.png?v=cad5`

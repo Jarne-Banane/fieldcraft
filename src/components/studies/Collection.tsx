@@ -1,5 +1,7 @@
 "use client";
 
+import {Brief} from "../studio/Brief";
+import {Save} from "../studio/Save";
 import {useState} from "react";
 import Link from "next/link";
 import {ArrowRight, ArrowUpRight, Box, Download, Expand, ChevronLeft, ChevronRight} from "lucide-react";
@@ -62,7 +64,7 @@ function Wind(){
       <p className={styles.kicker}>Engineering notebook &nbsp; / &nbsp; S103</p>
       <h2>How does the wall handle wind?</h2>
       <p>At about <strong>{Math.round(Math.sqrt(28/k))} mph</strong> this example reaches the proposed lower wall’s allowable shear. This is one calculation, not a failure speed or a safe wind rating. The roof, glass or anchors could govern sooner.</p>
-      <a className={styles.textLink} href="/studies/mesa-house-v2/wind.pdf">Read the wind study <ArrowUpRight size={16}/></a>
+      <a className={styles.textLink} href="/studies/mesa-house-v2/wind.pdf">Read the wind study</a>
     </div>
     <div>
       <label htmlFor="gust">Three-second gust <strong>{mph} mph</strong></label>
@@ -84,7 +86,7 @@ export function HomeStudy({home:h}:{home: Home}){
   const base=media(h), [view,caption]=h.images[i];
   const other=homes.find(v=>v.slug!==h.slug)!;
   return <article className={styles.study}>
-    <div className={styles.breadcrumb}><Link href="/">← Catalog</Link><span>Alpine, Texas &nbsp; / &nbsp; Concept &nbsp; 02</span></div>
+    <div className={styles.breadcrumb}><Link href="/#library">Design library</Link><Save show name={h.title} slug={h.slug}/></div>
     <div className={styles.heading}><h1>{h.title}</h1>
       <div className={styles.controls}><a href="#plans" className={styles.textLink}>Plans &amp; costs</a>
       <a className={styles.cta} href="#tour" onClick={()=>setTour(true)}><Box size={17}/> Tour in 3D</a></div>
@@ -104,6 +106,7 @@ export function HomeStudy({home:h}:{home: Home}){
       <div><p className={styles.kicker}>Owner-build estimate</p><h2>{h.cost}</h2>
         <p>Includes $73,000 for land, grid service and a 15% reserve on nonland costs. Assumes unpaid owner labor. {h.phase}</p></div>
     </section>
+    <Brief slug={h.slug} name={h.title} story={h.story} price={h.cost+" including land and unpaid owner labor"} size={h.stats[0].join(" ")} question={h.note}/>
     <section className={styles.tour} id="tour">
       <div className={styles.heading}><h2>Explore the model</h2><a href={base+"viewer.html"} className={styles.textLink}>Full screen <Expand size={16}/></a></div>
       {tour?<iframe allowFullScreen title={h.title+" interactive model"} src={base+"viewer.html"}/>:
@@ -117,6 +120,6 @@ export function HomeStudy({home:h}:{home: Home}){
       <div className={styles.files}>{h.files.map(([file,label])=><a key={file} href={base+file} download><span>{label}</span><small>{file.split(".")[1].toUpperCase()}</small><Download size={17}/></a>)}
       <a href={base+"viewer.html"} download={h.slug+".html"}><span>Offline model</span><small>HTML</small><Download size={17}/></a></div>
     </section>
-    <Link className={styles.next} href={url(other)}><img src={media(other)+other.images[0][0]+".webp"} alt=""/><div><p className={styles.kicker}>Also in Alpine</p><h2>{other.title}</h2></div><ArrowRight/></Link>
+    <Link className={styles.next} href={url(other)}><img src={media(other)+other.images[0][0]+".webp"} alt=""/><div><p className={styles.kicker}>Also in Alpine</p><h2>{other.title}</h2></div></Link>
   </article>
 }

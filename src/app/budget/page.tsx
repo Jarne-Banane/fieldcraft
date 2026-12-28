@@ -7,7 +7,7 @@ import { BudgetPlanner } from "@/components/budget/BudgetPlanner";
 export const metadata: Metadata = {
   title: "Budget-to-Shelter Planner",
   description:
-    "Enter your all-new material budget to see every code-checked Fieldcraft off-grid shelter you can build.",
+    "Enter your all-new material budget to see Fieldcraft shell estimates for off-grid designs.",
 };
 
 export default function BudgetPage() {

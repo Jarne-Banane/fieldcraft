@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import "./studio.css";
 import { SITE_CONFIG } from "@/config/site";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
+  icons:{icon:"/atelier/mark.svg"},
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
     default: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
@@ -21,9 +23,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: SITE_CONFIG.ogImage,
-        width: 1560,
-        height: 975,
-        alt: "Ocotillo Court II with the cedar lookout in evening light",
+        width: 1920,
+        height: 818,
+        alt: "The Outpost, a West Texas cabin concept at sunset",
       },
     ],
   },

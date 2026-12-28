@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   subtitle:
     "Tour West Texas homes in 3D, compare cost studies and explore the drawings behind the designs.",
   url: "https://fieldcraft-shelters.netlify.app",
-  ogImage: "/studies/ocotillo-court-v2/gate.webp",
+  ogImage: "/atelier/outpost.webp",
   builderName: "Jarne",
   builderHandle: "@jarneoffgrid",
   builderXUrl: "https://x.com/jarneoffgrid",

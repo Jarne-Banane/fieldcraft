@@ -1,6 +1,6 @@
 .feature,.study,.card{
   --line: #d8d1c5; --accent:#98421e; --secondary:#595548; --paper:#fcfaf4;
-  --serif: Georgia,"Liberation Serif",serif;
+  --serif: News,Georgia,"Liberation Serif",serif;
 }
 :global(.dark) :is(.feature,.study,.card){
   --line:#3f413b;--accent:#f2b281;--secondary:#c8c4b8;--paper:#1a1c19;

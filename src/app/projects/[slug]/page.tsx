@@ -1,3 +1,5 @@
+import {Study} from "@/components/studio/Study";
+import {rows,render} from "@/components/studio/designs";
 import { homes, media, url } from "@/components/studies/homes";
 import { HomeStudy } from "@/components/studies/Collection";
 import React from "react";
@@ -34,20 +36,21 @@ export async function generateMetadata({
   const project = loadProject(slug);
   if (!project) return { title: "Project Not Found" };
 
-  const imageUrl = (project.meta.thumbnail || "/projects/desert-micro-shelter/photos/desert-envelope-complete.jpg").split("?")[0];
+  const imageUrl=render(slug);
+  const design=rows.find(v=>v.slug===slug)!;
 
   return {
-    title: `${project.meta.title} (${project.meta.version})`,
-    description: project.meta.tagline,
+    title: design.name,
+    description: design.story,
     openGraph: {
-      title: `${project.meta.title} — Fieldcraft`,
-      description: project.meta.tagline,
-      images: [{ url: imageUrl, width: 800, height: 500, alt: project.meta.title }],
+      title: `${design.name} — Fieldcraft`,
+      description: design.story,
+      images: [{ url: imageUrl, width: 1024, height: 737, alt: design.name }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.meta.title} — Fieldcraft`,
-      description: project.meta.tagline,
+      title: `${design.name} — Fieldcraft`,
+      description: design.story,
       images: [imageUrl],
     },
   };
@@ -73,12 +76,12 @@ export default async function ProjectDetailPage({
   const cieloVistaCsvRows = loadCieloVistaVarianceCsv();
 
   return (
-    <ProjectWorkspace
+    <Study project={project}><ProjectWorkspace
       project={project}
       regionsData={regionsData}
       details={details}
       compatiblePods={allPods}
       cieloVistaCsvRows={cieloVistaCsvRows}
-    />
+    /></Study>
   );
 }

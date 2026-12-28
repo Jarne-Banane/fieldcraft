@@ -1,7 +1,7 @@
 "use client";
 
-import React, { Suspense, useState } from "react";
-import dynamic from "next/dynamic";
+import React, { Suspense, useState,useEffect } from "react";
+import {Viewer} from "../studio/Viewer";
 import Link from "next/link";
 import {
   Box,
@@ -19,18 +19,6 @@ import { useTheme } from "@/components/ThemeProvider";
 import { VarianceLedgerCard } from "@/components/platform/VarianceLedgerCard";
 import { EngineeringDisclaimer } from "@/components/platform/EngineeringDisclaimer";
 
-const PodCanvas3D = dynamic(
-  () => import("./PodCanvas3D").then((m) => m.PodCanvas3D),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex h-[380px] w-full items-center justify-center rounded-xl border border-zinc-200 bg-[#eef0ec] font-mono text-xs text-zinc-500 dark:border-zinc-800 dark:bg-[#0d1117]">
-        Loading Utility Pod 3D assembly…
-      </div>
-    ),
-  }
-);
-
 export function PodsExplorer({
   pods,
   varianceRows,
@@ -41,6 +29,17 @@ export function PodsExplorer({
   const [selectedPodId, setSelectedPodId] = useState<string>(pods[0]?.pod_id || "");
   const { isDark } = useTheme();
 
+  useEffect(()=>{
+    function init(){
+      const id=location.hash.slice(1)
+      if(pods.some(p=>p.pod_id===id)){
+        setSelectedPodId(id)
+        requestAnimationFrame(()=>document.getElementById('utility-view')?.scrollIntoView())
+      }
+    }
+    init();window.addEventListener('hashchange',init)
+    return ()=>window.removeEventListener('hashchange',init)
+  },[pods])
   const activePod = pods.find((p) => p.pod_id === selectedPodId) || pods[0];
   if (!activePod) return null;
 
@@ -61,13 +60,11 @@ export function PodsExplorer({
               Modular Off-Grid Utility Pods (v1.0.0)
             </div>
             <h1 className="mt-3 text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl">
-              Drop-In Off-Grid Utility Pods &amp; Snap-Port Coordinates
+              Off-grid utilities
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Standardized electrical, IPC horizontal wet-vent plumbing, and 2,500-gallon rainwater
-              cistern modules that snap cleanly to any Fieldcraft shelter using deterministic
-              coordinate anchors and UL 1741 / West Texas supply-chain BOMs.
-            </p>
+              Explore the battery shed, wet wall and water tank in 3D. Connection coordinates and costs below refer to the original modules. Confirm compatibility and service clearances for your build.
+          </p>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -95,13 +92,14 @@ export function PodsExplorer({
             <button
               key={pod.pod_id}
               type="button"
-              onClick={() => setSelectedPodId(pod.pod_id)}
+              onClick={() => {setSelectedPodId(pod.pod_id);history.replaceState(null,"","#"+pod.pod_id);document.getElementById("utility-view")?.scrollIntoView()}}
               className={`min-w-0 rounded-2xl border p-4 text-left transition-all ${
                 active
                   ? "border-amber-600 bg-amber-50/70 ring-1 ring-amber-600/30 dark:border-amber-500 dark:bg-amber-950/25"
                   : "border-zinc-200 bg-white hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950"
               }`}
             >
+              <img className="mb-4 aspect-[1.6] w-full rounded-lg object-cover" src={"/atelier/renders/"+pod.pod_id+".webp"} alt=""/>
               <div className="flex items-center justify-between">
                 <span className="rounded bg-zinc-900 px-2 py-0.5 font-mono text-xs font-semibold uppercase text-white dark:bg-zinc-100 dark:text-zinc-950">
                   {pod.category}
@@ -126,11 +124,12 @@ export function PodsExplorer({
       </div>
 
       {/* Active Pod Inspector */}
-      <div className="mt-6 grid gap-6 lg:grid-cols-12">
+      <div id="utility-view" className="mt-6 grid gap-6 lg:grid-cols-12">
         {/* 3D GLB Pod Viewer */}
         <div className="min-w-0 space-y-4 lg:col-span-7">
+          <h2 className="text-2xl font-semibold">{activePod.name}</h2>
           <Suspense fallback={null}>
-            <PodCanvas3D glbUrl={activePod.glbUrl} isDark={isDark} podName={activePod.name} />
+            <Viewer key={activePod.pod_id} slug={activePod.pod_id} name={activePod.name} compact/>
           </Suspense>
 
           {/* Snap-Port Coordinates Table */}

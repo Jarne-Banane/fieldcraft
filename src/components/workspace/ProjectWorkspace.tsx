@@ -106,7 +106,7 @@ export function ProjectWorkspace({
     [meta.layers]
   );
 
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>("model");
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>("numbers");
   const [pricingTier, setPricingTier] = useState<PricingTier>("mccoys_special_order");
   const [buildStep, setBuildStep] = useState<number>(sortedLayers.length);
   const [visibleLayers, setVisibleLayers] = useState<Record<string, boolean>>(() => {
@@ -215,11 +215,11 @@ export function ProjectWorkspace({
       <div className="no-print space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link
-            href="/"
+            href="/#library"
             className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-[#57534E] transition-colors hover:text-[#141413] dark:text-zinc-400 dark:hover:text-zinc-100"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Catalog</span>
+            <span>Back to design library</span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
@@ -282,9 +282,9 @@ export function ProjectWorkspace({
               )}
             </div>
 
-            <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-[#141413] dark:text-[#F5F2EB] sm:text-3xl">
+            <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-[#141413] dark:text-[#F5F2EB] sm:text-3xl">
               {meta.title}
-            </h1>
+            </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-[#57534E] dark:text-zinc-400">
               {meta.summary || meta.tagline}
             </p>
@@ -374,7 +374,7 @@ export function ProjectWorkspace({
             [
               {
                 id: "model",
-                label: "3D Model & Pods",
+                label: "Source assembly & utilities",
                 badge: `${snappedPods.length > 0 ? `+${snappedPods.length} pods` : `${meta.layers.length} layers`}`,
                 icon: Box,
               },

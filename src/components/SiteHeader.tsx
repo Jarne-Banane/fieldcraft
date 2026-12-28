@@ -1,166 +1,26 @@
 "use client";
-
-import React, { useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Github, Menu, Moon, Sun, X } from "lucide-react";
-import { SITE_CONFIG } from "@/config/site";
-import { useTheme } from "./ThemeProvider";
-
-const NAV_ITEMS = [
-  { href: "/", label: "Catalog" },
-  { href: "/budget/", label: "Budget" },
-  { href: "/pods/", label: "Pods" },
-  { href: "/leaderboard/", label: "Leaderboard" },
-  { href: "/tools/", label: "Tools" },
-  { href: "/agents/", label: "Agents" },
-];
-
-export function SiteHeader() {
-  const pathname = usePathname();
-  const { isDark, toggleTheme } = useTheme();
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  const normalizedPath = (pathname || "/").replace(/\/+$/, "") || "/";
-
-  const isActiveHref = (href: string) => {
-    const normHref = href.replace(/\/+$/, "") || "/";
-    if (normHref === "/") {
-      return normalizedPath === "/" || normalizedPath.startsWith("/projects");
-    }
-    return normalizedPath === normHref || normalizedPath.startsWith(`${normHref}/`);
-  };
-
-  return (
-    <header className="no-print sticky top-0 z-40 border-b border-[#E2DDD2] bg-[#F5F2EB]/95 backdrop-blur-md dark:border-zinc-800/90 dark:bg-[#111110]/95">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          onClick={() => setMobileOpen(false)}
-          className="group inline-flex shrink-0 items-center gap-2.5 text-[#141413] dark:text-[#F5F2EB]"
-        >
-          <span className="flex h-8 w-8 items-center justify-center rounded bg-[#141413] font-mono text-xs font-bold tracking-tight text-[#FAF8F4] transition-colors group-hover:bg-[#C2410C] dark:bg-[#F5F2EB] dark:text-[#141413] dark:group-hover:bg-[#EA580C] dark:group-hover:text-white">
-            {SITE_CONFIG.shortMark}
-          </span>
-          <span className="text-sm font-semibold tracking-tight">
-            {SITE_CONFIG.name}
-          </span>
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 md:flex">
-          {NAV_ITEMS.map(({ href, label }) => {
-            const active = isActiveHref(href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                className={`shrink-0 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                  active
-                    ? "bg-[#141413] text-[#FAF8F4] dark:bg-[#F5F2EB] dark:text-[#141413]"
-                    : "text-[#57534E] hover:bg-[#EAE5DA] hover:text-[#141413] dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-[#F5F2EB]"
-                }`}
-              >
-                {label}
-              </Link>
-            );
-          })}
-
-          <span className="mx-1.5 h-4 w-px bg-[#D9D3C7] dark:bg-zinc-800" />
-
-          <a
-            href={SITE_CONFIG.githubRepoUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Fieldcraft on GitHub"
-            title="Fork Fieldcraft on GitHub"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#D9D3C7] bg-[#FAF8F4] text-[#141413] transition-colors hover:border-[#141413] hover:bg-[#141413] hover:text-[#FAF8F4] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-200 dark:hover:bg-zinc-100 dark:hover:text-zinc-950"
-          >
-            <Github className="h-4 w-4" />
-          </a>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={isDark ? "Switch to drafting-paper light mode" : "Switch to studio dark mode"}
-            title={isDark ? "Switch to drafting-paper light mode" : "Switch to studio dark mode"}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#D9D3C7] bg-[#FAF8F4] text-[#57534E] transition-colors hover:border-[#141413] hover:text-[#141413] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-100"
-          >
-            {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-          </button>
-        </nav>
-
-        {/* Mobile Controls + Hamburger */}
-        <div className="flex items-center gap-2 md:hidden">
-          <a
-            href={SITE_CONFIG.githubRepoUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Fieldcraft on GitHub"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#D9D3C7] bg-[#FAF8F4] text-[#141413] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-          >
-            <Github className="h-4 w-4" />
-          </a>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={isDark ? "Switch to drafting-paper light mode" : "Switch to studio dark mode"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#D9D3C7] bg-[#FAF8F4] text-[#57534E] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-          >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileOpen((o) => !o)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#141413] bg-[#141413] text-[#FAF8F4] dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="border-t border-[#E2DDD2] bg-[#FAF8F4] px-4 py-3 dark:border-zinc-800 dark:bg-[#161614] md:hidden">
-          <div className="grid grid-cols-2 gap-2">
-            {NAV_ITEMS.map(({ href, label }) => {
-              const active = isActiveHref(href);
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`flex min-h-[44px] items-center justify-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                    active
-                      ? "bg-[#141413] text-[#FAF8F4] dark:bg-[#F5F2EB] dark:text-[#141413]"
-                      : "border border-[#E2DDD2] bg-white text-[#141413] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-                  }`}
-                >
-                  {label}
-                </Link>
-              );
-            })}
-          </div>
-          <div className="mt-2.5 flex items-center justify-between border-t border-[#E2DDD2] pt-2.5 text-xs text-[#57534E] dark:border-zinc-800 dark:text-zinc-400">
-            <Link href="/details/" onClick={() => setMobileOpen(false)} className="py-1 font-mono underline">
-              Connection Details
-            </Link>
-            <Link href="/spec/" onClick={() => setMobileOpen(false)} className="py-1 font-mono underline">
-              JSON Spec
-            </Link>
-            <a
-              href={SITE_CONFIG.builderXUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="py-1 font-mono font-semibold text-[#C2410C] dark:text-amber-400"
-            >
-              {SITE_CONFIG.builderHandle}
-            </a>
-          </div>
-        </div>
-      )}
-    </header>
-  );
+import {useState,useEffect,useRef} from 'react'
+import {usePathname} from 'next/navigation'
+import {Bookmark,Menu,Sun,Moon,ChevronDown,X} from 'lucide-react'
+import {useTheme} from './ThemeProvider'
+import {useSaved} from './studio/Save'
+export function Mark(){return <svg viewBox="0 0 58 42" width="50" fill="none" aria-hidden="true">
+ <circle cx="36.5" cy="9.4" r="6.5" fill="#ef9860"/><path d="M2 35 19 5l17 30M12 35l12-21m-3 21L31 18l10 17m-8-11 8-9 15 20M2 35h54" stroke="currentColor" strokeLinejoin="round" strokeLinecap="round" strokeWidth="2.65"/>
+ </svg>}
+const tools=[['/tools/','Build calculators'],['/details/','Connection details'],['/pods/','Off-grid utilities'],['/leaderboard/','Design scores'],['/spec/','Project files'],['/agents/','Contribute a design']]
+export function SiteHeader(){
+ const path=usePathname(),home=path==='/',{isDark,toggleTheme}=useTheme(),saved=useSaved()
+ const [menu,set]=useState(false),nav=useRef<HTMLElement>(null)
+ useEffect(()=>{function esc(e:KeyboardEvent){if(e.key==='Escape')set(false)}function out(e:PointerEvent){if(!nav.current?.contains(e.target as Node))set(false)}
+ document.addEventListener('keydown',esc);document.addEventListener('pointerdown',out);return()=>{document.removeEventListener('keydown',esc);document.removeEventListener('pointerdown',out)}},[])
+ return <header ref={nav} className={'fc-nav no-print'+(home?' fc-over':'')}>
+ <div className="fc-width"><a className="fc-brand" href="/"><Mark/>Fieldcraft</a>
+ <nav><a href="/#library">Design library</a><a href="/budget/">Budget planner</a>
+ <button aria-expanded={menu} onClick={()=>set(!menu)}>Build tools <ChevronDown size={15}/></button></nav>
+ <div className="fc-end"><a href="/#saved" onClick={()=>set(false)}><Bookmark size={19}/><span>Saved{saved.length?' ('+saved.length+')':''}</span></a><button className="fc-toggle" aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} onClick={()=>set(!menu)}>{menu?<X/>:<Menu/>}</button></div>
+ {menu&&<div className="fc-menu" onClick={()=>set(false)}>
+ <a className="fc-smallnav" href="/#library">Design library</a><a className="fc-smallnav" href="/budget/">Budget planner</a>
+ {tools.map(([url,title])=><a href={url} key={url}>{title}</a>)}
+ <button onClick={toggleTheme}>{isDark?<Sun size={17}/>:<Moon size={17}/>}{isDark?'Light theme':'Dark theme'}</button>
+ </div>}</div></header>
 }

@@ -79,8 +79,8 @@ export function BudgetPlanner({
           What can you build for your budget?
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E] dark:text-zinc-400">
-          Enter your material budget (buying everything new at West Texas yard prices) to see
-          every code-checked shelter design you can build — and compare up to 3 builds side-by-side.
+          Enter a budget to compare the estimated cost of shell materials for up to three designs.
+          The estimates cover the original shells. Custom finishes, furnishings, labor and site work may cost extra.
         </p>
       </section>
 
