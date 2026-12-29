@@ -26,6 +26,8 @@ struct Garden {
   float f(float a,float b){return a+(b-a)*r();}
   float a(){return tau*r();}
   bool open(V p,float radius) const {
+    if(idx==8&&p.y<0&&p.y>-42-radius&&fabsf(p.x)<20+radius)return false;
+    if(idx==8&&p.y>3&&p.y<18+radius&&p.x>15&&p.x<29+radius)return false;
     if(fabsf(p.x)<X+radius+.16f&&fabsf(p.y)<Y+radius+.16f)return false;
     if(p.y<-Y&&p.y>-Y-22-radius&&fabsf(p.x)<radius+2.1f)return false;
     return true;
@@ -276,6 +278,7 @@ struct Garden {
     float bearing=a();
     for(int i=0;i<(detail==2?11:detail?6:3);i++){
       V place=p+dir(bearing+f(-1.21f,1.21f))*f(.67f*radius,radius+2.96f);
+      if(idx==8&&!open(place,.65f))continue;
       if(fabsf(place.x)<X+.48f&&fabsf(place.y)<Y+.48f)continue;
       if(fabsf(place.x)<2.5f&&place.y<-Y&&place.y>-Y-22)continue;
       if(i%3==0)stone(place,f(.12f,.49f),detail>0);

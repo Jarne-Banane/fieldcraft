@@ -23,10 +23,10 @@ export const metadata: Metadata = {
     url: SITE_CONFIG.url,
     images: [
       {
-        url: SITE_CONFIG.ogImage,
-        width: 1942,
-        height: 809,
-        alt: "Ocotillo Pavilion, a West Texas observatory concept at dusk",
+        url: "/land/two-teepees.webp",
+        width: 1921,
+        height: 819,
+        alt: "A timber hangout and a quilt-lined sleeping teepee in West Texas",
       },
     ],
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.subtitle,
     creator: SITE_CONFIG.builderHandle,
     site: SITE_CONFIG.builderHandle,
-    images: [SITE_CONFIG.ogImage],
+    images: ["/land/two-teepees.webp"],
   },
 };
 

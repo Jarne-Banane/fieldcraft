@@ -1,5 +1,6 @@
 "use client";
 
+import {pair} from '../studio/teepees'
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Box, Check, ExternalLink, Scale, X } from "lucide-react";
@@ -70,6 +71,7 @@ export function BudgetPlanner({
 
   return (
     <div className="mx-auto max-w-7xl overflow-x-hidden px-4 py-8 sm:px-6 lg:px-8">
+      <a href="/teepees/#costs" className="fc-tent-budget"><img src="/teepees/sleep.webp" alt=""/><span><b>Two teepees on a small budget</b>Price a ${Math.round(pair[0].price)} shade upgrade or a ${Math.round(pair[1].price)} sleep kit with materials you already own.</span><u>See kit costs</u></a>
       {/* Header */}
       <section className="rounded-xl border border-[#E2DDD2] bg-[#FAF8F4] p-6 dark:border-zinc-800 dark:bg-[#161614] sm:p-8">
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#C2410C] dark:text-amber-400">
@@ -79,7 +81,7 @@ export function BudgetPlanner({
           What can you build for your budget?
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E] dark:text-zinc-400">
-          Enter a budget to compare the estimated cost of shell materials for up to three designs.
+          Enter a budget to compare the estimated cost of shell materials for up to three designs. Cielo Vista pricing covers the archived gable version.
           The estimates cover the original shells. Custom finishes, furnishings, labor and site work may cost extra.
         </p>
       </section>

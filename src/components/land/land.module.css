@@ -21,7 +21,7 @@
 .bar,.caption,.rotate{padding:10px 14px}
 .bar>div{gap:4px}
 .bar button,.rotate button,.lens button,.modal>div button{border-radius:6px;padding:6px 10px}
-.bar button:hover,.rotate button:hover,.actions button:hover,.presets button:hover,.modal button:hover,.download:hover{background:var(--linen)}
+.bar button:not([aria-pressed=true]):hover,.rotate button:hover,.actions button:hover,.presets button:not([aria-pressed=true]):hover,.modal button:not([aria-pressed=true]):hover,.download:hover{background:var(--linen)}
 .bar>div:first-child button{padding:7px 17px}
 .view{height:clamp(413px,39vw,675px);position:relative;overflow:hidden;isolation:isolate;background:var(--soil);color:#282b23}
 .scene,.map,.scene canvas{position:absolute;inset:0;width:100%;height:100%}

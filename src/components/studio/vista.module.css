@@ -1,0 +1,21 @@
+.cover{position:relative;align-self:center;aspect-ratio:1.5;min-width:0;width:100%}
+.photo{display:block;width:100%;height:100%;border-radius:var(--corner);overflow:hidden;position:absolute;inset:0;cursor:zoom-in;background:#dbc9b3}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:49% 55%}
+.photo svg{position:absolute;top:17px;right:17px;background:#201e19a9;border-radius:6px;width:38px;height:38px;padding:10px;color:white}
+.play{display:inline-flex;align-items:center;gap:10px;position:absolute;bottom:20px;left:20px;color:#fffbf4;background:#211f19ed;padding:13px 17px;border-radius:7px;font-size:.96rem;font-weight:550}
+.play small{margin-left:5px;padding-left:14px;border-left:1px solid #ffffff63;color:#f5dfc1;font-variant-numeric:tabular-nums}
+.play:hover{background:var(--rust)}
+.model{scroll-margin-top:26px}
+.model h2{font:430 clamp(2.3rem,3.3vw,3.9rem)/1.05 var(--book);letter-spacing:-.04em;margin:18px 0 15px}
+.lightbox button:is(.prev,.next){top:40%;background:#191816c9}
+.lightbox button.prev{left:12px;right:auto}
+.lightbox button.next{right:12px}
+.lightbox button:hover{background:var(--rust)}
+.lightbox p{margin-inline:auto;max-width:70ch}
+@media(max-width:990px){.play{bottom:14px;left:14px;padding:11px 13px}.photo svg{top:13px;right:13px}}
+@media(max-width:620px){.lightbox button:is(.prev,.next){top:calc(100% + 6px)}.lightbox p{font-size:.85rem}}
+@media(max-width:640px){
+  .intro.intro dl{margin:14px 0;padding:14px 0}
+  .intro.intro h1{margin:15px 0 7px}
+  .intro.intro>div:last-child{margin-top:16px}
+}

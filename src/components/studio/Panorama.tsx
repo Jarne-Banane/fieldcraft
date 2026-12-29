@@ -7,14 +7,58 @@ import s from "./Panorama.module.css"
 const { PI, sin, cos, atan2, sqrt, min, max, floor } = Math
 const TAU = 2 * PI
 const limits = (n: number, a: number, b: number) => max(a, min(b, n))
-const views = [
+const outpostViews = [
   { name: "Kitchen", yaw: -.57, pitch: -.17 },
   { name: "Bed", yaw: .88, pitch: -.22 },
   { name: "Porch", yaw: -2.51, pitch: -.11 },
   { name: "Table", yaw: -1.59, pitch: -.17 }
 ]
 type Camera = { yaw: number, pitch: number, scale: number }
-const home: Camera = { yaw: .23, pitch: -.15, scale: 1 }
+const outpost = {
+  name: "The Outpost", panorama: "inside", still: "outpost",
+  home: { yaw: .23, pitch: -.15, scale: 1 }, views: outpostViews,
+}
+const rooms = [
+  {
+    name: "Living", panorama: "vista-main-360", still: "vista-living",
+    home: { yaw: 1.1, pitch: -.08, scale: 1 },
+    views: [
+      { name: "Kitchen", yaw: .86, pitch: -.09 },
+      { name: "Nook", yaw: 1.76, pitch: -.10 },
+      { name: "Porch", yaw: 3.09, pitch: -.07 },
+      { name: "Lounge", yaw: -.32, pitch: -.20 },
+    ],
+  },
+  {
+    name: "Bedroom", panorama: "vista-bed-360", still: "vista-bedroom",
+    home: { yaw: .69, pitch: -.13, scale: 1 },
+    views: [
+      { name: "Bed", yaw: .76, pitch: -.24 },
+      { name: "Mural", yaw: 1.14, pitch: .10 },
+      { name: "Window", yaw: 2.45, pitch: -.02 },
+      { name: "Doorway", yaw: 0, pitch: -.08 },
+    ],
+  },
+  {
+    name: "Bath", panorama: "vista-bath-360", still: "vista-bath",
+    home: { yaw: .39, pitch: -.18, scale: 1 },
+    views: [
+      { name: "Mirror", yaw: -.07, pitch: .05 },
+      { name: "Vanity", yaw: .05, pitch: -.42 },
+      { name: "Shower", yaw: 1.24, pitch: -.04 },
+    ],
+  },
+  {
+    name: "Deck", panorama: "vista-deck-360", still: "vista-deck",
+    home: { yaw: -2.85, pitch: -.08, scale: 1 },
+    views: [
+      { name: "Court", yaw: 3.04, pitch: -.28 },
+      { name: "Tipi", yaw: -2.60, pitch: .02 },
+      { name: "Seating", yaw: -1.40, pitch: -.35 },
+      { name: "Entry", yaw: -.12, pitch: -.09 },
+    ],
+  },
+]
 const commands = ["reset", "in", "out"] as const
 type Command = (typeof commands)[number] | number
 
@@ -64,7 +108,10 @@ function project(src: ImageData, dest: ImageData, camera: Camera, moving: boolea
   }
 }
 
-export function Panorama() {
+export function Panorama({ cielo = false }: { cielo?: boolean }) {
+  const [room, setRoom] = useState(0)
+  const { name, panorama, still, home, views } = cielo ? rooms[room] : outpost
+  const title = cielo ? "Cielo Vista" : "The Outpost"
   const ref = useRef<HTMLCanvasElement>(null)
   const box = useRef<HTMLDivElement>(null)
   const command = useRef<((key: Command) => void) | null>(null)
@@ -195,7 +242,7 @@ export function Panorama() {
       } catch { setState("error") }
     }
     image.onerror = () => { if (!disposed) setState("error") }
-    image.src = "/land/inside.webp"
+    image.src = `/land/${panorama}.webp`
     return () => {
       disposed = true; stop()
       cancelAnimationFrame(tick)
@@ -209,7 +256,7 @@ export function Panorama() {
       canvas.removeEventListener("keydown", keydown)
       command.current = null; src = undefined; dest = undefined
     }
-  }, [])
+  }, [panorama, home, views])
   useEffect(() => {
     if (!wide) return
     const prev = document.body.style.overflow
@@ -219,7 +266,7 @@ export function Panorama() {
     function escape(e: KeyboardEvent) {
       if (e.key === "Escape") expand(false)
       if (e.key !== "Tab" || !box.current) return
-      const items = box.current.querySelectorAll<HTMLElement>("button, canvas")
+      const items = box.current.querySelectorAll<HTMLElement>("button, canvas:not([hidden])")
       const first = items[0], last = items[items.length-1]
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
       if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
@@ -232,25 +279,35 @@ export function Panorama() {
     }
   }, [wide])
   const live = state === "ready"
-  return <section className={s.panorama} aria-label="Inside The Outpost">
+  return <section className={s.panorama} aria-label={`Inside ${title}`}>
     <header>
-      <h2>Inside The Outpost</h2>
+      <h2>Inside {title}</h2>
       {live && <span><Rotate3D size={19}/> Drag to look around</span>}
     </header>
     <div className={s.slot}>
       <div className={s.stage} ref={box} data-wide={wide} role={wide ? "dialog" : "group"} aria-modal={wide || undefined} aria-label="Cabin panorama">
-        <canvas ref={ref} tabIndex={live ? 0 : -1} hidden={!live} aria-label="The Outpost panorama. Drag or use arrow keys to look around. Plus and minus zoom. Home resets."/>
-        {!live && <img src="/land/outpost.webp" alt="Sleeping bay and kitchen inside The Outpost"/>}
+        <canvas ref={ref} tabIndex={live ? 0 : -1} hidden={!live} aria-label={`${name} panorama. Drag or use arrow keys to look around. Plus and minus zoom. Home resets.`}/>
+        {!live && <img src={`/land/${still}.webp`} alt={cielo ? `${name} at Cielo Vista` : "Sleeping bay and kitchen inside The Outpost"}/>}
         {state === "loading" && <span className={s.loading} role="status">Loading panorama…</span>}
+        {cielo && <div className={s.rooms} role="group" aria-label="Choose a room">
+          {rooms.map((item, index) => <button key={item.name} aria-pressed={room === index} onClick={() => {
+            if (room === index) return
+            setState("loading")
+            select(-1)
+            setRoom(index)
+          }}>{item.name}</button>)}
+        </div>}
+        {state === "error" && <span className={s.loading} role="status">Showing a still view</span>}
+        {wide && !live && <div className={s.tools}><button onClick={() => expand(false)} aria-label="Exit full screen"><Minimize/></button></div>}
         {live && <>
-          <div className={s.badge}>360° view</div>
+          {!cielo && <div className={s.badge}>360° view</div>}
           <div className={s.tools}>
             <button onClick={() => expand(!wide)} aria-label={wide ? "Exit full screen" : "Full screen"} title={wide ? "Exit full screen" : "Full screen"}>{wide ? <Minimize/> : <Maximize/>}</button>
             <button onClick={() => command.current?.("in")} aria-label="Zoom in" title="Zoom in"><Plus/></button>
             <button onClick={() => command.current?.("out")} aria-label="Zoom out" title="Zoom out"><Minus/></button>
             <button onClick={() => command.current?.("reset")} aria-label="Reset view" title="Reset view"><RotateCcw/></button>
           </div>
-          <div className={s.spots} aria-label="Look toward">
+          <div className={s.spots} role="group" aria-label="Look toward">
             {views.map(({name}, index) => <button key={name} aria-pressed={chosen === index} onClick={() => command.current?.(index)}>{name}</button>)}
           </div>
         </>}

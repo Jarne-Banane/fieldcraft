@@ -1,11 +1,12 @@
 import {rows,link} from '@/components/studio/designs'
 import {homes,url} from '@/components/studies/homes'
 import {loadUtilityPods} from '@/lib/platformData'
-import {filmPoster,reel} from '@/components/studio/films'
+import {filmPoster,reel,vistaSlug} from '@/components/studio/films'
+import {pair} from '@/components/studio/teepees'
 import {Cinema} from './Cinema'
 
 const title='Terlingua · Fieldcraft Cinema'
-const description='Watch the West Texas collection with its original score, or explore twenty individual films and open the designs behind them.'
+const description='Watch the West Texas collection with its original score, or explore the individual films and open the designs behind them.'
 export const metadata={
  title:'Terlingua · Architecture films',description,
  openGraph:{title,description,type:'website',url:'/cinema/',images:[{url:filmPoster(reel),alt:'Ocotillo Pavilion in the West Texas desert'}]},
@@ -38,7 +39,7 @@ const shots=[
 ]
 export default function Films(){
  const records=[
-  ...rows.map(({slug,name})=>({slug,name,design:link(slug),details:link(slug)+'#plans',detailsLabel:'Plans & costs'})),
+  ...rows.map(({slug,name})=>({slug,name,design:link(slug),details:link(slug)+(slug===vistaSlug?'#inside':'#plans'),detailsLabel:slug===vistaSlug?'360° tour':'Plans & costs'})),
   ...homes.map(h=>({slug:h.slug,name:h.title,design:url(h),details:url(h)+'#plans',detailsLabel:'Plans & costs'})),
   ...loadUtilityPods().map(p=>({
    slug:p.pod_id,name:p.pod_id.startsWith('rain')?'Rainwater Cistern':p.pod_id.startsWith('solar')?'Battery Shed':'Plumbing Wall',
@@ -50,5 +51,6 @@ export default function Films(){
   if(!record)throw new Error('Unknown film '+prefix)
   return {...record,caption}
  })
- return <Cinema films={films}/>
+ const extras=pair.map(({slug,name,story})=>({slug,name,caption:story,design:link(slug),details:'/teepees/#costs',detailsLabel:'Kit costs'}))
+ return <Cinema films={[...films,...extras]} collectionSize={films.length}/>
 }

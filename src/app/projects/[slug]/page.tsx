@@ -1,3 +1,4 @@
+import {vistaSlug,vistaPoster} from "@/components/studio/films";
 import {Study} from "@/components/studio/Study";
 import {rows,render} from "@/components/studio/designs";
 import { homes, media, url } from "@/components/studies/homes";
@@ -36,7 +37,8 @@ export async function generateMetadata({
   const project = loadProject(slug);
   if (!project) return { title: "Project Not Found" };
 
-  const imageUrl=render(slug);
+  const vista=slug===vistaSlug;
+  const imageUrl=vista?vistaPoster:render(slug);
   const design=rows.find(v=>v.slug===slug)!;
 
   return {
@@ -45,7 +47,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${design.name} — Fieldcraft`,
       description: design.story,
-      images: [{ url: imageUrl, width: 1024, height: 737, alt: design.name }],
+      images: [{ url: imageUrl, width: vista?1536:1024, height: vista?1024:737, alt: design.name }],
     },
     twitter: {
       card: "summary_large_image",

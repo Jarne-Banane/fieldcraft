@@ -4,17 +4,22 @@ export type Plan={width:number;depth:number;items:Item[]}
 export type Part=Item&Design
 export const maxCount=6
 export const camp:Plan={width:92,depth:72,items:[
- {slug:'chihuahuan-12x24-outpost',x:24,y:48,angle:0},
+ {slug:'chihuahuan-12x24-outpost',x:24,y:54,angle:0},
  {slug:'ocotillo-24-hyperboloid',x:66,y:47,angle:-15},
  {slug:'desert-micro-shelter',x:61,y:18,angle:-90}
 ]}
 export const camps=[
  {name:'Stargazer camp',plan:camp},
- {name:'Cielo Vista',plan:{width:92,depth:76,items:[
-  {slug:'cielo-vista-16x32-cabin',x:38,y:54,angle:0},
+ // The cabin model opens toward local -Y. A quarter turn faces the porch east.
+ {name:'Cielo Vista',plan:{width:92,depth:80,items:[
+  {slug:'cielo-vista-16x32-cabin',x:38,y:54,angle:90},
   {slug:'desert-solar-ramada-carport',x:50,y:20,angle:0},
-  {slug:'rainwater-cistern-pad-2500gal',x:73,y:53,angle:0},
+  {slug:'rainwater-cistern-pad-2500gal',x:73,y:66,angle:0},
   {slug:'solar-battery-shed-4x8',x:74,y:31,angle:90}
+ ]}},
+ {name:'Two teepees',plan:{width:64,depth:48,items:[
+  {slug:'teepee-hangout',x:19,y:23,angle:15},
+  {slug:'teepee-sleeper',x:47,y:32,angle:-35}
  ]}},
  {name:'Tipi village',plan:{width:108,depth:84,items:[
   {slug:'terlingua-20ft-glass-dormer-tipi',x:24,y:58,angle:30},

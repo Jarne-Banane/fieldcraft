@@ -1,11 +1,8 @@
+import {stains as stain,silver} from './vista-finishes.mjs'
 // Orthographic architectural viewer. Clip individual components in world
 // space, then rasterize visible surfaces and glass into separate depth buffers.
 const {ceil,round,min,max,sin,cos,sqrt,abs,PI}=Math,rad=PI/180
 const noHit=-1e7, photo=1152, draft=440
-const stain={
-  Dark:{oak:'#634532',cedar:'#603926',pine:'#906a4c'},
-  Blond:{oak:'#e7c491',cedar:'#d6ad79',pine:'#edcf9b'}
-}
 function section(poly,h,cap){
   const out=[]
   let a=poly[poly.length-1],inside=a[2]<=h
@@ -20,6 +17,33 @@ function section(poly,h,cap){
     a=b;inside=next
   }
   return out
+}
+// A single wall mesh can turn corners and contain several doors and windows.
+// Pair crossings of the section outline into convex strips for the rasterizer.
+function sliceOutline(cap,h,add){
+  const edges=[],ys=[]
+  for(let i=0;i+1<cap.length;i+=2){
+    let a=cap[i],b=cap[i+1]
+    if(a[1]>b[1])[a,b]=[b,a]
+    if(b[1]-a[1]<1e-7)continue
+    edges.push([a,b,(b[0]-a[0])/(b[1]-a[1])])
+    ys.push(a[1],b[1])
+  }
+  ys.sort((a,b)=>a-b)
+  for(let i=1;i<ys.length;i++){
+    const lower=ys[i-1],upper=ys[i]
+    if(upper-lower<1e-7)continue
+    const mid=(lower+upper)/2,hits=[]
+    for(const [a,b,slope] of edges){
+      if(mid<a[1]||mid>b[1])continue
+      hits.push([a[0]+(lower-a[1])*slope,a[0]+(upper-a[1])*slope])
+    }
+    hits.sort((a,b)=>a[0]+a[1]-b[0]-b[1])
+    for(let j=0;j+1<hits.length;j+=2){
+      const [x0,x1]=hits[j],[x2,x3]=hits[j+1]
+      add([[x0,lower,h],[x2,lower,h],[x3,upper,h],[x1,upper,h]],'#b56039',1)
+    }
+  }
 }
 // Keep project coordinates immutable. A view can lift the envelope away
 // from the furnished floor without changing the downloadable model.
@@ -86,6 +110,10 @@ function compile(data,mode,cut,hidden){
       add(sliced?section(poly,h,cap):poly,m,grain,axis)
     }
     if(cap.length>=3&&f.length>1){
+      if(f.length>12&&l==='shell'){
+        sliceOutline(cap,h,add)
+        continue
+      }
       let x=0,y=0
       for(const v of cap){x+=v[0];y+=v[1]}
       x/=cap.length;y/=cap.length
@@ -221,14 +249,22 @@ function shadows(pool,size,sky=false){
   const mask=sky?penumbra(depth,size,2):size===photo?penumbra(depth,size,4):null
   return {depth,x0,y0,factor,size,mask}
 }
-function colors(pool,data,finish,night,eye){
-  const lighting=new Float32Array((pool.swatches.length+1)*8)
-  pool.swatches.forEach(([mat,x,y,z,grain,axis],i)=>{
+function colors(pool,data,finish,night,eye,ids){
+  // The furnished cabin contains many detailed faces behind walls. Only
+  // evaluate lighting for the faces actually visible in this depth pass.
+  const count=pool.swatches.length+1
+  const lighting=pool.lighting??=new Float32Array(count*8)
+  const seen=pool.seen??=new Uint8Array(count)
+  seen.fill(0)
+  for(let j=0;j<ids.length;j++)seen[ids[j]]=1
+  for(let i=0;i<pool.swatches.length;i++){
+    if(!seen[i+1])continue
+    let [mat,x,y,z,grain,axis]=pool.swatches[i]
     const n=(i+1)*8
     const tint=stain[finish]?.[mat]||data.palette[mat]||mat
     const rgb=parseInt(tint.slice(1),16)
     const timber=mat in stain.Dark||mat==='walnut'||mat==='char'
-    const metal=mat==='zinc'||mat==='steel'||mat==='roof'||mat==='solar'
+    const metal=silver.has(mat)||mat==='zinc'||mat==='steel'||mat==='roof'||mat==='solar'
     const facing=eye[0]*x+eye[1]*y+eye[2]*z
     if(facing<0){x=-x;y=-y;z=-z}
     const incidence=max(0,(-.86*x-.47*y+z)*.714)
@@ -242,7 +278,7 @@ function colors(pool,data,finish,night,eye){
     lighting[n+5]=mat==='light'?2:timber?1:metal?3:0
     lighting[n+6]=max(.74,min(4,.66/max(incidence,.1)))
     lighting[n+7]=axis===2?(abs(x)>.6?4:5):abs(z)>.6?axis:2+axis
-  })
+  }
   return lighting
 }
 function contact(v,b,d,limit){
@@ -330,7 +366,7 @@ export function cpu(canvas,data){
     depth.fill(noHit);glass.fill(noHit);ids.fill(0)
     raster(pool,pool.solids,w,h,depth,ids,work)
     raster(pool,pool.glazing,w,h,glass,null,work)
-    const c=colors(pool,data,finish,night,[fx,fy,fz])
+    const c=colors(pool,data,finish,night,[fx,fy,fz],ids)
     const {depth:map,factor,size,x0:sx,y0:sy}=shadow
     const dst=img.data, limit=12/fit,step=max(2,round(3*ratio))
     const plane=max(.028,se)

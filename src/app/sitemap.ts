@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/budget/",
     "/cinema/",
+    "/teepees/",
     "/site-plan/",
     "/pods/",
     "/leaderboard/",

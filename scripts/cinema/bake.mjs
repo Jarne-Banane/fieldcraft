@@ -2,7 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 const dir=process.argv[2]||'models'
-const names=['ocotillo-24','chihuahuan','terlingua-20','bigbend-24x32-pueblo','two-story','desert-micro','mccoys','terlingua-12','cielo-vista','desert-solar','solar-battery','wet-vent','rainwater','bigbend-24x32-hacienda','terlingua-courtyard','mesa-house-v2','ocotillo-court-v2','two-tier','fibonacci','rimshot']
+const names=['ocotillo-24','chihuahuan','terlingua-20','bigbend-24x32-pueblo','two-story','desert-micro','mccoys','terlingua-12','cielo-vista','desert-solar','solar-battery','wet-vent','rainwater','bigbend-24x32-hacienda','terlingua-courtyard','mesa-house-v2','ocotillo-court-v2','two-tier','fibonacci','rimshot','teepee-hangout','teepee-sleeper']
 let manifest=[]
 for(const [ix,start] of names.entries()){
  const filename=fs.readdirSync(dir).find(n=>n.startsWith(start)&&n.endsWith('.json'))

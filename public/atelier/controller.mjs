@@ -15,6 +15,7 @@ function assemblies(data){
   ['upper',/^(fibonacci|terlingua-20)/.test(data.slug)?'Ribs':'Upper'],
   ['roof',tank?'Cover':array?'Panels':data.slug.startsWith('ocotillo')?'Deck':'Roof']
  ]
+ if(data.slug.startsWith("teepee-")){const names={base:"Ground",inside:"Furniture",upper:"Timber",frame:"Mast",shell:"Quilts",roof:data.slug.endsWith("hangout")?"Shade sails":"Tent fly"};for(const l of labels)l[1]=names[l[0]]||l[1]}
  return labels.map(([id,label])=>({
    id,label,tier:assemblyTier(id),
    parts:(id==='inside'?['inside','detail']:[id]).filter(v=>layers.has(v))
