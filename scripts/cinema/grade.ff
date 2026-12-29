@@ -1,0 +1,6 @@
+[0:v]select=concatdec_select,settb=1/24,setpts=N,
+eq=brightness='-0.160*clip((1.65-t)*3.5,0,1)':eval=frame,
+drawtext=fontfile=webfonts/dm-sans.woff2:text='F I E L D C R A F T     /     W E S T   T E X A S':fontsize=18:fontcolor=0xffeee1:x=(w-tw)/2:y=h*.398:shadowcolor=black@0.4:shadowx=1:shadowy=2:alpha='clip((1.58-t)*3.75,0,1)':enable='lt(t,1.61)',
+drawtext=fontfile=webfonts/newsreader.woff2:text='Terlingua':fontsize=119:fontcolor=0xfff9ea:x=(w-tw)/2:y=h*.46:shadowcolor=black@0.35:shadowx=1:shadowy=3:alpha='clip((1.65-t)*3.3,0,1)':enable='lt(t,1.70)',
+fade=in:st=0:d=0.34,fade=out:st=78.25:d=1.52,
+drawtext=fontfile=webfonts/dm-sans.woff2:text='Fieldcraft':fontsize=65:fontcolor=0xfff9ea:x=(w-tw)/2:y=(h-th)/2:alpha='clip((t-78.36)*2.4,0,1)*clip((80-t)*3.5,0,1)':enable='gt(t,78.34)'[v]

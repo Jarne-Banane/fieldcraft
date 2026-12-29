@@ -1,7 +1,8 @@
 "use client"
 import {useState,useRef,useEffect} from 'react'
-import {Box,MapPin,Map,Expand,X,ScanEye,Layers3,Grid2X2} from 'lucide-react'
+import {Box,MapPin,Map,Play,Expand,X,ScanEye,Layers3,Grid2X2} from 'lucide-react'
 import {link,money,rows} from './designs'
+import {filmLink} from './films'
 import type {ProjectCardSummary} from '@/types/project'
 
 export const features=[
@@ -31,7 +32,7 @@ export function Feature({projects}:{projects:ProjectCardSummary[]}){
     <h1><a href={url}>{design.name}</a></h1>
     <p>{f.intro}</p>
     <div className="fc-numbers"><span>{project.footprintSqFt} ft²</span><i/>{money(project.shellCostUsd)} shell estimate</div>
-    <div className="fc-duo"><a className="fc-button" href={url+'#model'}><Box/>Explore in 3D</a>{f.image==='outpost'?<a href={url+'#inside'}><ScanEye/>360° interior</a>:<a href={'/site-plan/?start='+f.slug}><Map/>Place on site</a>}</div>
+    <div className="fc-duo"><a className="fc-button" href={url+'#model'}><Box/>Explore in 3D</a><a href={filmLink(f.slug)}><Play fill="currentColor" strokeWidth={1}/>Play film</a></div>
    </div>
    <div className="fc-film">
      <div className="fc-film-tabs" role="group" aria-label="Choose a featured design">
@@ -44,7 +45,8 @@ export function Feature({projects}:{projects:ProjectCardSummary[]}){
   <div className="fc-hot">
    <button className="fc-spot" aria-label={'Discover '+f.detail} title={f.detail} onClick={()=>toggle(!hot)} aria-expanded={hot}><span/></button>
    {hot&&<div className="fc-reveal"><button aria-label="Close detail" onClick={()=>toggle(false)}><X size={18}/></button>
-    <h2>{f.detail}</h2><p>{f.note}</p><a href={url+'#'+f.view}>{f.view==='explode'?<Layers3/>:<Grid2X2/>}{f.label}</a></div>}
+    <h2>{f.detail}</h2><p>{f.note}</p><a href={url+'#'+f.view}>{f.view==='explode'?<Layers3/>:<Grid2X2/>}{f.label}</a>
+    {f.image==='outpost'?<a href={url+'#inside'}><ScanEye/>360° interior</a>:<a href={'/site-plan/?start='+f.slug}><Map/>Place on site</a>}</div>}
   </div>
   <dialog ref={dialog} className="fc-preview" onClick={()=>dialog.current?.close()}><button aria-label="Close rendering"><X/></button><img src={sky(f.image)} alt={design.name+' concept'}/><p>{design.name} · Concept rendering</p></dialog>
  </section>

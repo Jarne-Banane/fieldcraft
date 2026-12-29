@@ -14,3 +14,7 @@ inbox/
 
 # OS Metadata
 .DS_Store
+
+# Reassembled automatically before development or build
+/public/cinema-media/terlingua.mp4
+/public/cinema-media/terlingua.mp4.*.tmp

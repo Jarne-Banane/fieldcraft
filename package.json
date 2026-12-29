@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/cinema/restore.mjs",
+    "prebuild": "node scripts/cinema/restore.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

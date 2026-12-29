@@ -1,6 +1,7 @@
 "use client";
 
 import React, { Suspense, useState,useEffect } from "react";
+import {filmLink} from "../studio/films";
 import {Viewer} from "../studio/Viewer";
 import Link from "next/link";
 import {
@@ -9,6 +10,7 @@ import {
   Clock,
   DollarSign,
   Download,
+  Play,
   Plug,
   Scale,
   Wrench,
@@ -127,7 +129,10 @@ export function PodsExplorer({
       <div id="utility-view" className="mt-6 grid gap-6 lg:grid-cols-12">
         {/* 3D GLB Pod Viewer */}
         <div className="min-w-0 space-y-4 lg:col-span-7">
-          <h2 className="text-2xl font-semibold">{activePod.name}</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-2xl font-semibold">{activePod.name}</h2>
+            <a className="fc-watch-pod" href={filmLink(activePod.pod_id)}><Play size={16} fill="currentColor"/>Watch film</a>
+          </div>
           <Suspense fallback={null}>
             <Viewer key={activePod.pod_id} slug={activePod.pod_id} name={activePod.name} compact/>
           </Suspense>

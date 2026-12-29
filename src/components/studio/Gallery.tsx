@@ -1,9 +1,10 @@
 "use client"
-import {Expand,X,Layers3,Grid2X2,ScanEye,Map} from 'lucide-react'
+import {Play,Expand,X,Layers3,Grid2X2,ScanEye,Map} from 'lucide-react'
 import {useRef,useState} from 'react'
 import {Panorama} from './Panorama'
 import {features,sky} from './Feature'
 import {link} from './designs'
+import {filmLink} from './films'
 const plates:Record<string,string[][]>={
  'chihuahuan-12x24-outpost':[['porch','The cedar screen throws a striped shadow across the porch.'],['outpost','A kitchenette and sleeping corner share one room.']],
  'ocotillo-24-hyperboloid':[['ocotillo','Two directions of straight timber give the pavilion its waist.'],['stair','The stair curls around a central post and opens onto the sky.']],
@@ -18,6 +19,7 @@ export function Gallery({slug,name}:{slug:string;name:string}){
  const [item,choose]=useState(0)
  return <>
  <div className="fc-direct">
+   <a href={filmLink(slug)}><Play fill="currentColor" strokeWidth={1}/>Watch film</a>
    {slug.startsWith('chih')&&<a href="#inside"><ScanEye/>360° interior</a>}
    <a href="#explode"><Layers3/>Explode model</a><a href="#plan"><Grid2X2/>Measure plan</a><a href={'/site-plan/?start='+slug}><Map/>Place on site</a>
  </div>

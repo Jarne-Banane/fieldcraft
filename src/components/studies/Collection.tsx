@@ -1,10 +1,11 @@
 "use client";
 
+import {filmLink} from "../studio/films";
 import {Brief} from "../studio/Brief";
 import {Save} from "../studio/Save";
 import {useState} from "react";
 import Link from "next/link";
-import {ArrowRight, ArrowUpRight, Box, Download, Expand, ChevronLeft, ChevronRight} from "lucide-react";
+import {ArrowRight, ArrowUpRight, Play, Box, Download, Expand, ChevronLeft, ChevronRight} from "lucide-react";
 import {Home, homes, media, url} from "./homes";
 import styles from "./collection.module.css";
 
@@ -88,7 +89,7 @@ export function HomeStudy({home:h}:{home: Home}){
   return <article className={styles.study}>
     <div className={styles.breadcrumb}><Link href="/#library">Design library</Link><Save show name={h.title} slug={h.slug}/></div>
     <div className={styles.heading}><h1>{h.title}</h1>
-      <div className={styles.controls}><a href="#plans" className={styles.textLink}>Plans &amp; costs</a>
+      <div className={styles.controls}><a href={filmLink(h.slug)} className={styles.textLink}><Play size={16} fill="currentColor"/>Watch film</a><a href="#plans" className={styles.textLink}>Plans &amp; costs</a>
       <a className={styles.cta} href="#tour" onClick={()=>setTour(true)}><Box size={17}/> Tour in 3D</a></div>
     </div>
     <div className={styles.story}><p className={styles.intro}>{h.story}</p><Facts home={h}/></div>

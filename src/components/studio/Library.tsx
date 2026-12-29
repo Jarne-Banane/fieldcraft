@@ -1,17 +1,19 @@
 "use client";
 import {useEffect,useState} from "react"
-import {Box,Grid2X2,Map,ChevronDown,Search,SlidersHorizontal,X,Bookmark} from "lucide-react"
+import {Box,Grid2X2,Map,Play,Clapperboard,ChevronDown,Search,SlidersHorizontal,X,Bookmark} from "lucide-react"
 import type {ProjectCardSummary} from "@/types/project"
 import {rows,link,money,render} from "./designs"
 import {Fragment} from 'react'
 import {InsideLink} from './Gallery'
 import {Feature} from './Feature'
+import {filmLink,filmPoster} from './films'
 import {Save,useSaved} from "./Save"
 import {homes} from "../studies/homes"
 export function Library({projects,pods}:{projects:ProjectCardSummary[],pods:{slug:string,price:number,area:number,term:string}[]}){
  const [type,setType]=useState('All'),[sort,setSort]=useState('Featured'),[query,setQuery]=useState(''),[filters,toggle]=useState(false),[only,show]=useState(false),[limit,setLimit]=useState(''),[solo,setSolo]=useState(false),[field,setField]=useState(false),[sky,setSky]=useState(false),[permit,setPermit]=useState(false),[status,setStatus]=useState('')
  const saved=useSaved()
- const [plans,flip]=useState(false)
+ const [preview,flip]=useState('Films')
+ const plans=preview==='Floor plans',films=preview==='Films'
  function clear(){setType('All');setQuery('');setStatus('');setLimit('');setSolo(false);setField(false);setSky(false);setPermit(false)}
  useEffect(()=>{
   function sync(){
@@ -38,7 +40,7 @@ export function Library({projects,pods}:{projects:ProjectCardSummary[],pods:{slu
  <section className="fc-width fc-library" id="library">
  <div className="fc-libhead"><h2>{only?'Saved designs':'Design library'} <sup aria-live="polite">{results.length}</sup></h2>
  <div className="fc-right">
- <div className="fc-views" role="group" aria-label="Preview style"><button title="Models" aria-label="Models" aria-pressed={!plans} onClick={()=>flip(false)}><Box size={17}/>Models</button><button title="Floor plans" aria-label="Floor plans" aria-pressed={plans} onClick={()=>flip(true)}><Grid2X2 size={17}/>Floor plans</button></div>
+ <div className="fc-views" role="group" aria-label="Preview style">{['Films','Models','Floor plans'].map((label,k)=><button key={label} title={label} aria-label={label} aria-pressed={preview===label} onClick={()=>flip(label)}>{[<Clapperboard key="film" size={17}/>,<Box key="model" size={17}/>,<Grid2X2 key="plan" size={17}/>][k]}{label}</button>)}</div>
  <label className="fc-search"><Search size={18}/><input type="search" placeholder="Search designs" aria-label="Search designs" value={query} onChange={e=>setQuery(e.target.value)}/></label>
  <button className="fc-filter" aria-expanded={filters} onClick={()=>toggle(!filters)}><SlidersHorizontal size={17}/>Filters{features>0?' ('+features+')':''}</button>
  </div></div>
@@ -58,8 +60,10 @@ export function Library({projects,pods}:{projects:ProjectCardSummary[],pods:{slu
  <small>Filters use the source records. Confirm local permits and current costs separately. House studies marked “incl. land” cover a wider scope than shell estimates.</small></div>}
  <div className="fc-grid">
  {results.map(({name,slug,image,area,type,price,caption},i)=><Fragment key={slug}><article className="fc-item" key={slug}>
- <a href={caption==="materials"?"/pods/#"+slug:link(slug)}><div className="fc-frame"><img key={String(plans)} src={plans?(slug.endsWith('-v2')?'/studies/'+slug+'/'+(slug.startsWith('mesa')?'main':'plan')+'.webp':'/land/plans/'+slug+'.webp'):image} loading={i<3?'eager':'lazy'} alt={name+(plans?' overhead study':' architectural study')}/></div>
- <div className="fc-title"><h3>{name}</h3></div>
+ <div className={'fc-frame'+(films?' fc-still':'')}>
+ <a href={films?filmLink(slug):caption==="materials"?"/pods/#"+slug:link(slug)} aria-label={(films?'Play film for ':'View design for ')+name}><img key={preview} src={films?filmPoster(slug):plans?(slug.endsWith('-v2')?'/studies/'+slug+'/'+(slug.startsWith('mesa')?'main':'plan')+'.webp':'/land/plans/'+slug+'.webp'):image} loading={i<3?'eager':'lazy'} alt={name+(films?' at sunset':plans?' overhead study':' architectural study')}/>
+ {films&&<span className="fc-watch"><Play size={15} fill="currentColor" strokeWidth={1}/>Play film</span>}</a></div>
+ <a className="fc-card-title" href={caption==="materials"?"/pods/#"+slug:link(slug)}><div className="fc-title"><h3>{name}</h3></div>
  <div className="fc-meta"><span>{type==='Utility'?'Utility':type.slice(0,-1)}<b>·</b>{area.toLocaleString('en-US')} ft²</span><span>{money(price)} <i>{caption}</i></span></div>
  </a>{!slug.endsWith('-v2')&&<div className="fc-card-actions">
  {caption==='shell'&&<a href={link(slug)+(plans?'#plan':'#explode')} aria-label={(plans?'Measure ':'Explode ')+name}>{plans?'Measure':'Explode'}</a>}
