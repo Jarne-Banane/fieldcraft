@@ -1,13 +1,17 @@
 "use client";
 import {useEffect,useState} from "react"
-import {Box,Scan,MapPin,ChevronDown,Search,SlidersHorizontal,X,Maximize,Bookmark} from "lucide-react"
+import {Box,Grid2X2,Map,ChevronDown,Search,SlidersHorizontal,X,Bookmark} from "lucide-react"
 import type {ProjectCardSummary} from "@/types/project"
 import {rows,link,money,render} from "./designs"
+import {Fragment} from 'react'
+import {InsideLink} from './Gallery'
+import {Feature} from './Feature'
 import {Save,useSaved} from "./Save"
 import {homes} from "../studies/homes"
 export function Library({projects,pods}:{projects:ProjectCardSummary[],pods:{slug:string,price:number,area:number,term:string}[]}){
  const [type,setType]=useState('All'),[sort,setSort]=useState('Featured'),[query,setQuery]=useState(''),[filters,toggle]=useState(false),[only,show]=useState(false),[limit,setLimit]=useState(''),[solo,setSolo]=useState(false),[field,setField]=useState(false),[sky,setSky]=useState(false),[permit,setPermit]=useState(false),[status,setStatus]=useState('')
  const saved=useSaved()
+ const [plans,flip]=useState(false)
  function clear(){setType('All');setQuery('');setStatus('');setLimit('');setSolo(false);setField(false);setSky(false);setPermit(false)}
  useEffect(()=>{
   function sync(){
@@ -29,24 +33,12 @@ export function Library({projects,pods}:{projects:ProjectCardSummary[],pods:{slu
  if(sort==='Lowest cost')results.sort((a,b)=>a.price-b.price)
  if(sort==='Smallest first')results.sort((a,b)=>a.area-b.area)
  if(sort==='Largest first')results.sort((a,b)=>b.area-a.area)
- let hero=designs[0],url=link(hero.slug)
  return <>
- <section className="fc-hero">
-  <img className="fc-back" src="/atelier/outpost.webp" alt="Concept for The Outpost at sunset, with a daybed and two chairs on the cedar porch." fetchPriority="high"/>
-  <div className="fc-width fc-feature">
-   <div className="fc-copy">
-    <div className="fc-label fc-featured"><i/> Featured design</div>
-    <h1>The Outpost</h1>
-    <p>A high desert cabin with a deep cedar porch and a front-row seat to the mountains.</p>
-    <div className="fc-facts"><span><Scan size={18}/>288 ft²</span><span>12 × 24 ft</span><span>{money(hero.price)} shell</span></div>
-    <div className="fc-actions"><a className="fc-button" href={url+'#model'}><Box size={19}/>Explore in 3D</a><a className="fc-textlink" href={url}>View design</a></div>
-   </div>
-   <div className="fc-place"><span><MapPin size={16}/>Big Bend, Texas</span><a href="/atelier/outpost.webp" aria-label="Enlarge concept rendering">Concept rendering <Maximize size={16}/></a></div>
-  </div>
- </section>
+ <Feature projects={projects}/>
  <section className="fc-width fc-library" id="library">
  <div className="fc-libhead"><h2>{only?'Saved designs':'Design library'} <sup aria-live="polite">{results.length}</sup></h2>
  <div className="fc-right">
+ <div className="fc-views" role="group" aria-label="Preview style"><button title="Models" aria-label="Models" aria-pressed={!plans} onClick={()=>flip(false)}><Box size={17}/>Models</button><button title="Floor plans" aria-label="Floor plans" aria-pressed={plans} onClick={()=>flip(true)}><Grid2X2 size={17}/>Floor plans</button></div>
  <label className="fc-search"><Search size={18}/><input type="search" placeholder="Search designs" aria-label="Search designs" value={query} onChange={e=>setQuery(e.target.value)}/></label>
  <button className="fc-filter" aria-expanded={filters} onClick={()=>toggle(!filters)}><SlidersHorizontal size={17}/>Filters{features>0?' ('+features+')':''}</button>
  </div></div>
@@ -65,13 +57,16 @@ export function Library({projects,pods}:{projects:ProjectCardSummary[],pods:{slu
  <button className="fc-textlink" onClick={clear}>Clear filters</button>
  <small>Filters use the source records. Confirm local permits and current costs separately. House studies marked “incl. land” cover a wider scope than shell estimates.</small></div>}
  <div className="fc-grid">
- {results.map(({name,slug,image,area,type,price,caption},i)=><article className="fc-item" key={slug}>
- <a href={caption==="materials"?"/pods/#"+slug:link(slug)}><div className="fc-frame"><img src={image} loading={i<3?'eager':'lazy'} alt={name+' architectural study'}/><span><Box size={15}/>3D</span></div>
+ {results.map(({name,slug,image,area,type,price,caption},i)=><Fragment key={slug}><article className="fc-item" key={slug}>
+ <a href={caption==="materials"?"/pods/#"+slug:link(slug)}><div className="fc-frame"><img key={String(plans)} src={plans?(slug.endsWith('-v2')?'/studies/'+slug+'/'+(slug.startsWith('mesa')?'main':'plan')+'.webp':'/land/plans/'+slug+'.webp'):image} loading={i<3?'eager':'lazy'} alt={name+(plans?' overhead study':' architectural study')}/></div>
  <div className="fc-title"><h3>{name}</h3></div>
  <div className="fc-meta"><span>{type==='Utility'?'Utility':type.slice(0,-1)}<b>·</b>{area.toLocaleString('en-US')} ft²</span><span>{money(price)} <i>{caption}</i></span></div>
- </a><Save slug={slug} name={name}/></article>)}
+ </a>{!slug.endsWith('-v2')&&<div className="fc-card-actions">
+ {caption==='shell'&&<a href={link(slug)+(plans?'#plan':'#explode')} aria-label={(plans?'Measure ':'Explode ')+name}>{plans?'Measure':'Explode'}</a>}
+ <a href={'/site-plan/?start='+slug} aria-label={'Place '+name+' on site'}><Map size={16}/>Place on site</a></div>}<Save slug={slug} name={name}/></article>{i===5&&type==="All"&&!query&&!only&&!features&&sort==="Featured"&&<InsideLink/>}</Fragment>)}
  </div>
  {!results.length&&<div className="fc-blank">{only&&!saved.length?<><h3>Keep your favorites together.</h3><p>Use the bookmark on a design to save it on this device.</p><a className="fc-button" href="/#library">Browse designs</a></>:<><h3>No matches</h3><button className="fc-button" onClick={clear}>Reset filters</button></>}</div>}
+ <section className="fc-planning"><img src="/land/camp.webp" loading="lazy" alt="Scale model of three buildings and footpaths on a desert site"/><div><p className="fc-label">Site planner</p><h2>Make a camp of it.</h2><p>Turn a porch toward the mountains. Move the guest cabin across the path. Try up to six buildings together and take the model and material list with you.</p><a className="fc-button" href="/site-plan/"><Map size={18}/>Plan your site</a></div></section>
  <div className="fc-tail"><div><p className="fc-label">Planning a build</p><h2>What fits your budget?</h2>
  <p>Compare the original material lists for up to three shells. Furniture, site work and changes to the design need separate pricing.</p></div><a className="fc-button" href="/budget/">Open budget planner</a></div>
  </section></>

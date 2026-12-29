@@ -3,6 +3,7 @@ import {useState,useEffect,useRef} from 'react'
 import {Download,ChevronDown,Link2,Check} from 'lucide-react'
 import type {LoadedProject} from '@/types/project'
 import {rows,link,render,money} from './designs'
+import {Gallery} from './Gallery'
 import {Viewer} from './Viewer'
 import {Save} from './Save'
 import {Brief} from './Brief'
@@ -29,6 +30,7 @@ export function Study({project,children}:{project:LoadedProject;children:React.R
  <p className="fc-note">{look}</p>
  <div className="fc-buttons"><Brief {...{name,slug,story,question,finish}} price={price+' for the original shell materials'} size={measure+' · '+area}/><a className="fc-textlink" href="#plans">Plans &amp; costs</a></div>
  </section></div>
+ <Gallery slug={slug} name={name}/>
  <section id="plans" className="fc-dossier">
  <div><p className="fc-label">Original project files</p><h2>Plans &amp; costs</h2>
  <p>The {price} estimate covers the original shell materials. The furnished model is a design variation. Openings, finishes and outdoor features can differ from these files. Price your changes, labor, services and site work separately.</p>

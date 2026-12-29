@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import "./studio.css";
+import "./desert.css";
 import { SITE_CONFIG } from "@/config/site";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -23,9 +24,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: SITE_CONFIG.ogImage,
-        width: 1920,
-        height: 818,
-        alt: "The Outpost, a West Texas cabin concept at sunset",
+        width: 1942,
+        height: 809,
+        alt: "Ocotillo Pavilion, a West Texas observatory concept at dusk",
       },
     ],
   },

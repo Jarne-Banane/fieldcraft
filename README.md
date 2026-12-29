@@ -6,6 +6,23 @@ Live catalog & interactive 3D inspector: [fieldcraft-shelters.netlify.app](https
 
 ---
 
+## Explore the design studies
+
+[Arrange a camp](https://fieldcraft-shelters.netlify.app/site-plan/) · [Separate the pavilion layers](https://fieldcraft-shelters.netlify.app/projects/ocotillo-24-hyperboloid/#explode) · [Look around the Outpost](https://fieldcraft-shelters.netlify.app/projects/chihuahuan-12x24-outpost/#inside)
+
+The interactive studies use 18 furnished or utility models. Two Alpine house studies appear separately in the library. Featured landscapes are concept renderings. The interior panorama, close views, plan thumbnails and interactive assemblies all use the browser model geometry. See [the rendering guide](scripts/stills/README.md) to reproduce the camera views.
+
+The site planner stores layouts on the device when saved. Its share link encodes lot dimensions, design identifiers, positions and angles. It checks for overlapping outer rectangles and adds the original shell or utility materials once per placement. The build checks the sum for each design against its catalog entry. Estimates omit labor, land, connections and changes to the source designs. Dimensions and layouts are illustrative and need site-specific engineering and permit review before construction.
+
+Run the model and layout checks with Node.js 24 after installing dependencies.
+
+```sh
+node scripts/check-atelier.mjs
+node scripts/check-land.mjs
+node scripts/check-planner.mjs
+npm run build
+```
+
 ## Why This Exists
 
 Generative models can produce a compelling cabin rendering in ten seconds. Almost none of those buildings survive contact with a structural engineer, a lumberyard counter, or a 115 mph desert wind gust. They specify 19-foot rafters that no regional yard stocks, omit shear paths around wide glazing, ignore uplift on shallow piers, and hallucinate material costs off outdated national averages.

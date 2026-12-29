@@ -1,0 +1,7 @@
+# Generated during still rendering
+/*.json
+/*.log
+/denoise
+/lib/
+/raw/
+/final/

@@ -21,12 +21,25 @@ function section(poly,h,cap){
   }
   return out
 }
-function compile(data,mode,cut){
+// Keep project coordinates immutable. A view can lift the envelope away
+// from the furnished floor without changing the downloadable model.
+const deck={base:0,inside:0,detail:0,frame:1,shell:1,upper:2,roof:3}
+export function assemblyTier(layer){return deck[layer]??1}
+function compile(data,mode,cut,hidden){
   const h=mode==='Section'?data.min[2]+cut*(data.max[2]-data.min[2]):Infinity
   const solids=[],glazing=[],points=[],indices=new Map(),swatches=[],lights=[]
+  const explode=mode==='Explode',levels=[],lampLevels=[]
+  // Adjacent layers sometimes share point objects along a seam. During
+  // separation each such point must be copied once per moving assembly.
+  const maps=explode?[indices,new Map(),new Map(),new Map()]:[indices]
+  let level=0
   const vertex=p=>{
-    let id=indices.get(p)
-    if(id===undefined){id=points.length;indices.set(p,id);points.push(p)}
+    const index=maps[level]
+    let id=index.get(p)
+    if(id===undefined){
+      id=points.length;index.set(p,id);points.push(p)
+      if(explode)levels.push(level)
+    }
     return id
   }
   function add(poly,material,grain,axis=0){
@@ -49,6 +62,10 @@ function compile(data,mode,cut){
   for(const [m,l,p,f] of data.surfaces){
     const grain=1+(((++serial*47)%101)-50)*.001
     if(l==='roof'&&(mode==='Plan'||mode==='Open roof')||l==='upper'&&mode==='Plan')continue
+    if(explode){
+      if(hidden.includes(l))continue
+      level=assemblyTier(l)
+    }
     if(p.every(v=>v[2]>h))continue
     const sliced=p.some(v=>v[2]>h),cap=[]
     let axis=0
@@ -58,7 +75,10 @@ function compile(data,mode,cut){
         x=min(x,v[0]);y=min(y,v[1]);z=min(z,v[2])
         X=max(X,v[0]);Y=max(Y,v[1]);Z=max(Z,v[2])
       }
-      if(m==='light'&&lights.length<12)lights.push([(X+x)*.5,(Y+y)*.5,(Z+z)*.5])
+      if(m==='light'&&lights.length<12){
+        lights.push([(X+x)*.5,(Y+y)*.5,(Z+z)*.5])
+        if(explode)lampLevels.push(level)
+      }
       axis=Z-z>max(X-x,Y-y)?2:X-x>Y-y?0:1
     }
     for(const ord of f){
@@ -75,7 +95,49 @@ function compile(data,mode,cut){
     }
   }
   const total=points.length
-  return {points,solids,glazing,swatches,lights,X:new Float32Array(total),Y:new Float32Array(total),Z:new Float32Array(total)}
+  const pool={points,solids,glazing,swatches,lights,X:new Float32Array(total),Y:new Float32Array(total),Z:new Float32Array(total)}
+  if(explode){
+    const tiers=Array.from(new Set(levels)).sort()
+    const source=points.slice(),lamps=lights.slice()
+    // Fit the projection to the available canvas. On a phone favour a
+    // vertical lift. On a wide screen let the assemblies fan out sideways.
+    const [x,y,z]=data.max.map((v,i)=>v-data.min[i])
+    const span=max(x,y),az=(data.camera.az??30)*rad
+    const upper=levels.indexOf(2)!==-1
+    const rank=[0,1,2,3].map(t=>tiers.indexOf(t))
+    const delta=(a,b)=>a===0?(upper ? .81 : .88):b===3&&upper?1.25:upper?1.1:.9
+    const steps=[0]
+    for(let i=1;i<tiers.length;i++)steps.push(steps[i-1]+delta(tiers[i-1],tiers[i]))
+    // Two light witness lines join each pair of tiers. Anchor the lines
+    // at actual vertices near the corresponding left and right edges.
+    pool.guides=[]
+    const corners=tiers.map(()=>[null,null])
+    const middle=(data.min[0]+data.max[0])/2
+    for(let i=0;i<total;i++){
+      const pair=corners[rank[levels[i]]],p=source[i]
+      const score=Math.abs(p[0]-middle)-Math.abs(p[1])*.55
+      const side=p[0]<middle?0:1
+      if(!pair[side]||pair[side].score<score)pair[side]={score,i}
+      levels[i]=steps[rank[levels[i]]];points[i]=[0,0,0]
+    }
+    for(let j=1;j<corners.length;j++)for(let s=0;s<2;s++){
+      const a=corners[j-1][s],b=corners[j][s]
+      if(a&&b)pool.guides.push([a.i,b.i])
+    }
+    for(let i=0;i<lamps.length;i++){lampLevels[i]=steps[rank[lampLevels[i]]];lights[i]=[0,0,0]}
+    pool.spread=(amount,aspect)=>{
+      const wide=min(1,max(0,(aspect-.53)/1.42))
+      const run=amount*span*(.12+1.15*wide)
+      const rise=amount*(.46*span*(1-.68*wide)+z*(upper ? .40 : .67))
+      const dx=cos(az)*run,dy=sin(az)*run
+      function place(v,s,t){
+        v[0]=s[0]+dx*t;v[1]=s[1]+dy*t;v[2]=s[2]+rise*t
+      }
+      for(let i=0;i<total;i++)place(points[i],source[i],levels[i])
+      for(let i=0;i<lamps.length;i++)place(lights[i],lamps[i],lampLevels[i])
+    }
+  }
+  return pool
 }
 // Horizontal spans with linear depth interpolation. No triangulation, sorting
 // or painter's-order approximations. Edges use half-open pixel intervals.
@@ -217,24 +279,30 @@ function timber(axis,x,y,z){
 }
 export function cpu(canvas,data){
   const ctx=canvas.getContext('2d',{alpha:false})
-  let pooled,signature='',shadow,ambient,buf,destroyed=false,last=''
-  function render({az=30,el=22,zoom=1,panX=0,panY=0,mode='Exterior',cut=.5,finish='Natural',night=false,drag=false}={}){
+  let pooled,signature='',shadow,ambient,buf,destroyed=false,last='',offset='',plan=null
+  function render({az=30,el=22,zoom=1,panX=0,panY=0,mode='Exterior',cut=.5,finish='Natural',night=false,alphaLand=false,drag=false,spread=.85,hidden=[]}={}){
     const cw=canvas.clientWidth,ch=canvas.clientHeight
     if(destroyed||!cw||!ch)return
     const ratio=min(drag?1:max(1.88,globalThis.devicePixelRatio||1),sqrt((drag?146000:1560000)/(cw*ch)),(drag?640:1900)/max(cw,ch))
     const w=max(1,round(cw*ratio)),h=max(1,round(ch*ratio)),pixels=w*h
     // The resize observer also fires on mount. Keep the completed frame.
-    const key=[cw,ch,w,h,az,el,zoom,panX,panY,mode,cut,finish,night,drag].join('|')
+    const key=[cw,ch,w,h,az,el,zoom,panX,panY,mode,cut,finish,night,drag,spread,hidden].join('|')
     if(last===key&&w===canvas.width&&h===canvas.height)return
     if(!buf||w!==canvas.width||h!==canvas.height){
       canvas.width=w;canvas.height=h
       buf={img:ctx.createImageData(w,h),depth:new Float32Array(pixels),glass:new Float32Array(pixels),ids:new Uint32Array(pixels),work:workRows(h)}
     }
-    const next=mode+(mode==='Section'?cut:'')
+    const next=mode+(mode==='Section'?cut:mode==='Explode'?hidden.join(','):'')
     if(signature!==next||!pooled){
-      signature=next;pooled=compile(data,mode,cut);shadow=ambient=null
+      signature=next;pooled=compile(data,mode,cut,hidden);shadow=ambient=null;offset=''
     }
     const pool=pooled
+    if(pool.spread){
+      const nextOffset=spread+'@'+cw+'/'+ch
+      if(nextOffset!==offset){
+        pool.spread(spread,cw/ch);shadow=ambient=null;offset=nextOffset
+      }
+    }
     if(!shadow||!drag&&shadow.size<photo)shadow=shadows(pool,drag?draft:photo)
     if(!drag&&!ambient)ambient=shadows(pool,320,true)
     const {X,Y,Z,points}=pool
@@ -254,8 +322,10 @@ export function cpu(canvas,data){
         x0=min(x0,x);y0=min(y0,y);x1=max(x1,x);y1=max(y1,y)
       }
     }
-    const fit=zoom*min(w*.87/max(1,x1-x0),h*.81/max(1,y1-y0))
-    const cx=w*.5-(x0+x1)*.5*fit+panX*ratio,cy=h*.483-(y0+y1)*.5*fit+panY*ratio
+    const explode=mode==='Explode'
+    const fit=zoom*min(w*(explode ? .91 : .87)/max(1,x1-x0),h*(explode ? .91 : .81)/max(1,y1-y0))
+    const cx=w*.5-(x0+x1)*.5*fit+panX*ratio,cy=h*(explode ? .5 : .483)-(y0+y1)*.5*fit+panY*ratio
+    plan=mode==='Plan'?{cx,cy,fit,w,h,cw,ch}:null
     for(let i=0;i<points.length;i++){X[i]=cx+X[i]*fit;Y[i]=cy+Y[i]*fit}
     depth.fill(noHit);glass.fill(noHit);ids.fill(0)
     raster(pool,pool.solids,w,h,depth,ids,work)
@@ -294,7 +364,7 @@ export function cpu(canvas,data){
         if(!drag){
           const ax=(wx-ambient.x0)*ambient.factor,ay=(wy-ambient.y0)*ambient.factor
           if(ax>1&&ay>1&&ax<319&&ay<319){
-            if(!id)ao-=.236*soft(ambient.mask,ax,ay)
+            if(!id)ao-=(explode ? .044 : .236)*soft(ambient.mask,ax,ay)
             else{
               const ix=ax|0,iy=ay|0,fx=ax-ix,fy=ay-iy,j=iy*320+ix
               const z=ambient.depth,test=wz+.19
@@ -306,7 +376,7 @@ export function cpu(canvas,data){
         }
         if(!id){
           const grade=yy*10-16*((x/w-.5)**2)+noise
-          const contactShade=night?10:45
+          const contactShade=explode?7:night?10:45
           const lit=grade-contactShade*(1-sun)
           r=((night?27:235)+lit)*ao;g=((night?34:230)+lit)*ao;blue=((night?46:218)+lit*.91)*ao
         }else{
@@ -339,7 +409,21 @@ export function cpu(canvas,data){
           g=g*(1-reflection)+(night?159:131+glint)*reflection
           blue=blue*(1-reflection)+(night?66:145+glint)*reflection
         }
-        dst[i*4]=r;dst[i*4+1]=g;dst[i*4+2]=blue;dst[i*4+3]=255
+        dst[i*4]=r;dst[i*4+1]=g;dst[i*4+2]=blue;dst[i*4+3]=alphaLand&&!id&&glass[i]===noHit?0:255
+      }
+    }
+    if(!drag&&explode&&spread>.15){
+      for(const [a,b] of pool.guides){
+        const dx=X[b]-X[a],dy=Y[b]-Y[a],len=Math.hypot(dx,dy)
+        for(let t=0;t<len;t++){
+          if(t/ratio%7>3.7)continue
+          const x=round(X[a]+dx*t/len),y=round(Y[a]+dy*t/len)
+          if(x<0||y<0||x>=w||y>=h)continue
+          const j=y*w+x
+          if(ids[j]||glass[j]>noHit)continue
+          const c=night?229:96
+          for(let q=j*4;q<j*4+3;q++)dst[q]=.4*dst[q]+.6*c
+        }
       }
     }
     if(!drag){
@@ -350,5 +434,59 @@ export function cpu(canvas,data){
     last=key
   }
   function dispose(){destroyed=true;pooled=buf=shadow=ambient=data=null}
-  return {render,dispose}
+  // In plan view, the camera is fixed at azimuth 0 and elevation 90.
+  // Invert the exact raster projection, including subpixel rounding, so
+  // the two picked locations stay put while the user pans and zooms.
+  function locate(x,y){
+    if(!plan)return null
+    const {cx,cy,fit,w,h,cw,ch}=plan
+    return [(x*w/cw-cx)/fit,(cy-y*h/ch)/fit]
+  }
+  function annotate(points,keyboard){
+    if(!plan||!buf||!ctx.setTransform)return
+    const {cx,cy,fit,w,h,cw,ch}=plan
+    const sx=cw/w,sy=ch/h
+    const marks=points.map(([x,y])=>[(cx+fit*x)*sx,(cy-fit*y)*sy])
+    ctx.putImageData(buf.img,0,0)
+    ctx.save()
+    ctx.setTransform(1/sx,0,0,1/sy,0,0)
+    ctx.lineCap='round'
+    const line=(a,b,width,color)=>{
+      ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width
+      ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()
+    }
+    const paper='#fffbf2',clay='#a73d16'
+    const scale=fit*sx
+    const feet=[20,10,5,2,1,.5,.25,.125].find(v=>scale*v<min(cw*.3,105))
+    if(feet&&ch>175){
+      const y=ch-15,x=16,end=x+feet*scale
+      for(const [width,color] of [[4,paper],[1.65,'#30342c']]){
+        line([x,y],[end,y],width,color)
+        line([x,y],[x,y-6],width,color)
+        line([end,y],[end,y-6],width,color)
+      }
+      const label=feet>=1?feet+'′':feet*12+'″'
+      ctx.font='600 13px DM, sans-serif'
+      ctx.textBaseline='bottom';ctx.lineWidth=3
+      ctx.strokeStyle=paper;ctx.strokeText(label,end+8,y+4)
+      ctx.fillStyle='#30342c';ctx.fillText(label,end+8,y+4)
+    }
+    if(marks.length===2){
+      line(marks[0],marks[1],5,paper)
+      line(marks[0],marks[1],2.4,clay)
+    }
+    for(const [x,y] of marks){
+      ctx.beginPath();ctx.arc(x,y,5,0,PI*2)
+      ctx.fillStyle=clay;ctx.fill();ctx.lineWidth=2.4;ctx.strokeStyle=paper;ctx.stroke()
+    }
+    if(keyboard){
+      const x=cw*.5,y=ch*.5
+      for(const [width,color] of [[4,paper],[1.6,clay]]){
+        line([x-8,y],[x+8,y],width,color)
+        line([x,y-8],[x,y+8],width,color)
+      }
+    }
+    ctx.restore()
+  }
+  return {render,locate,annotate,dispose}
 }

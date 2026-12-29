@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   subtitle:
     "Tour West Texas homes in 3D, compare cost studies and explore the drawings behind the designs.",
   url: "https://fieldcraft-shelters.netlify.app",
-  ogImage: "/atelier/outpost.webp",
+  ogImage: "/land/ocotillo-sky.webp",
   builderName: "Jarne",
   builderHandle: "@jarneoffgrid",
   builderXUrl: "https://x.com/jarneoffgrid",
@@ -18,5 +18,5 @@ export const SITE_CONFIG = {
   specVersion: "4.1",
   projectsDir: "public/projects",
   footerNote:
-    "Open-source architectural engineering aid (MIT code / CERN-OHL-S v2 hardware plans). Not a PE stamp; verify site loads and local AHJ rules before construction.",
+    "Design studies and preliminary estimates. Have a local professional review site conditions, engineering and permits before building.",
 } as const;

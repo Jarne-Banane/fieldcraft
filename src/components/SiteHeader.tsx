@@ -15,11 +15,11 @@ export function SiteHeader(){
  document.addEventListener('keydown',esc);document.addEventListener('pointerdown',out);return()=>{document.removeEventListener('keydown',esc);document.removeEventListener('pointerdown',out)}},[])
  return <header ref={nav} className={'fc-nav no-print'+(home?' fc-over':'')}>
  <div className="fc-width"><a className="fc-brand" href="/"><Mark/>Fieldcraft</a>
- <nav><a href="/#library">Design library</a><a href="/budget/">Budget planner</a>
+ <nav><a href="/#library">Design library</a><a href="/site-plan/">Site planner</a><a href="/budget/">Budget</a>
  <button aria-expanded={menu} onClick={()=>set(!menu)}>Build tools <ChevronDown size={15}/></button></nav>
  <div className="fc-end"><a href="/#saved" onClick={()=>set(false)}><Bookmark size={19}/><span>Saved{saved.length?' ('+saved.length+')':''}</span></a><button className="fc-toggle" aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} onClick={()=>set(!menu)}>{menu?<X/>:<Menu/>}</button></div>
  {menu&&<div className="fc-menu" onClick={()=>set(false)}>
- <a className="fc-smallnav" href="/#library">Design library</a><a className="fc-smallnav" href="/budget/">Budget planner</a>
+ <a className="fc-smallnav" href="/#library">Design library</a><a className="fc-smallnav" href="/site-plan/">Site planner</a><a className="fc-smallnav" href="/budget/">Budget planner</a>
  {tools.map(([url,title])=><a href={url} key={url}>{title}</a>)}
  <button onClick={toggleTheme}>{isDark?<Sun size={17}/>:<Moon size={17}/>}{isDark?'Light theme':'Dark theme'}</button>
  </div>}</div></header>

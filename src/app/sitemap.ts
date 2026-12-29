@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/budget/",
+    "/site-plan/",
     "/pods/",
     "/leaderboard/",
     "/tools/",
