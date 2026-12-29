@@ -1,16 +1,21 @@
+import {build as teepee} from "./teepees.mjs"
+import {stains,silver} from './vista-finishes.mjs'
+import {vistaModel} from './vista.mjs'
 import {draw} from './geometry.mjs'
 import {build as home} from './houses.mjs'
 import {build as cabin} from './cabins.mjs'
 import {build as sculptural} from './sculptural.mjs'
 import {build as services} from './services.mjs'
 export function model(slug){
+ if(slug.startsWith('teepee-'))return draw(teepee,slug)
+ if(slug.startsWith('cielo-'))return vistaModel()
  const build=/^(rainwater|solar-|wet-)/.test(slug)?services:/^(bigbend|terlingua-court|rimshot)/.test(slug)?home:/^(fibonacci|ocotillo|terlingua-20|two-tier)/.test(slug)?sculptural:cabin
  return draw(build,slug)
 }
 // Write a Y-up, metric glTF scene grouped by layer, merging like materials.
 // The complete design stays available even when viewing a cut plane.
 export function binaryModel(data,finish='Natural'){
- const alt=finish==='Dark'?{oak:'#634532',cedar:'#603926',pine:'#906a4c'}:finish==='Blond'?{oak:'#e7c491',cedar:'#d6ad79',pine:'#edcf9b'}:{}
+ const alt=stains[finish]||{}
  const gl={asset:{version:'2.0',generator:'Fieldcraft / design study'},scene:0,scenes:[{nodes:[]}],nodes:[],meshes:[],materials:[],buffers:[],bufferViews:[],accessors:[]}
  const groups={},mats={},chunks=[]
  let len=0
@@ -32,7 +37,7 @@ export function binaryModel(data,finish='Natural'){
     const hex=alt[m]||data.palette[m]||m
     const transparent=m==='glass'||m==='water'
     const rgb=[1,3,5].map(i=>(parseInt(hex.slice(i,i+2),16)/255)**2.2)
-    const metal=['steel','brass','zinc','roof','solar','copper'].includes(m)
+    const metal=silver.has(m)||['steel','brass','zinc','roof','solar','copper'].includes(m)
     mats[m]=gl.materials.push({name:m,doubleSided:true,alphaMode:transparent?'BLEND':'OPAQUE',pbrMetallicRoughness:{baseColorFactor:[...rgb,transparent?.40:1],roughnessFactor:transparent?.15:metal?.42:.8,metallicFactor:metal?.43:0}})-1
    }
    const coords=new Float32Array(p.pos),lo=[1e5,1e5,1e5],hi=[-1e5,-1e5,-1e5]

@@ -27,7 +27,7 @@ export function bounds(slug){
 // Every route is indicative landscaping, never a clearance or access check.
 const entryX={
   'bigbend-24x32-hacienda':-1.7,'chihuahuan-12x24-outpost':-.97,
-  'cielo-vista-16x32-cabin':-4.88,'desert-micro-shelter':-1.64,
+  'cielo-vista-16x32-cabin':-2.915,'desert-micro-shelter':-1.64,
   'mccoys-hack-12x16-dry-cabin':3.8,'terlingua-12x16-basecamp':-3.095,
   'two-story-micro-cabin-12x16':2.57,'terlingua-courtyard-tower':5.38,
   'desert-solar-ramada-carport':5.88,'rimshot-cantilever-observatory':9.9

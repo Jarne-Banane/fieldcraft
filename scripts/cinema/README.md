@@ -32,3 +32,26 @@ bash "$S/short.sh"
 ```
 
 The wide edit uses 96 frames from each 144-frame orbit at 24 frames per second. The vertical edit renders seven separate takes. Shot numbers follow order.txt. For a new release, copy approved posters and individual clips into public/cinema-media, replace the existing part set using `split -b 4000000 -d` with prefix part-, update the digest in restore.mjs, and move the old assembled copy aside before running the build.
+
+## The two teepees and Cielo Vista
+
+The separate short films live alongside the original 20-shot master. Its
+time codes and score are unchanged. The standalone, silent Cielo Vista tour
+has seven four-second chapters. The build assembles its three parts in
+cabin-parts and verifies the checksum. The cabin page distinguishes the
+shed-roof finish study from the older gable material list.
+
+To regenerate the two seven-second films, use the same cinema binary and
+maps described above, recompiled with the additional camera moves. From
+the repository root run these commands.
+
+```bash
+node scripts/teepee-plates.mjs
+node scripts/cinema/teepees.mjs
+cd ../film
+node ../fieldcraft/scripts/cinema/bake.mjs
+bash ../fieldcraft/scripts/cinema/shoot-teepees.sh
+```
+
+The models describe concept dimensions and furniture placement only.
+The reference products may differ from the illustrated fabrics and details.

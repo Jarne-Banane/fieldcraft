@@ -8,17 +8,21 @@
 .stage img,.stage canvas { width:100%; height:100%; object-fit:cover }
 .stage canvas { touch-action:none; cursor:grab; user-select:none; outline-offset:-4px }
 .stage canvas:active { cursor:grabbing }
-.badge,.tools,.spots,.loading { position:absolute; display:flex; align-items:center; background:rgba(26,23,20,.76); border:1px solid #ffffff3b; backdrop-filter:blur(10px); color:white; border-radius:32px; font-size:.92rem; font-weight:550 }
+.rooms,.badge,.tools,.spots,.loading { position:absolute; display:flex; align-items:center; background:rgba(26,23,20,.76); border:1px solid #ffffff3b; backdrop-filter:blur(10px); color:white; border-radius:32px; font-size:.92rem; font-weight:550 }
 .badge { top:var(--pad); left:var(--pad); padding:.5rem .95rem; pointer-events:none }
 .tools { top:var(--pad); right:var(--pad); flex-direction:column; padding:2px }
-.tools button,.spots button { display:flex; align-items:center; justify-content:center; border:0; background:transparent; color:inherit; border-radius:24px; min-width:42px; min-height:42px; padding:0; font:inherit; transition:background .2s, color .2s }
+.rooms button,.tools button,.spots button { display:flex; align-items:center; justify-content:center; border:0; background:transparent; color:inherit; border-radius:24px; min-width:42px; min-height:42px; padding:0; font:inherit; transition:background .2s, color .2s }
 .tools svg { width:18px; height:18px }
-.tools button:hover,.spots button:hover { background:#ffffff2a }
-.spots button[aria-pressed="true"] { background:#fffef7; color:#252622 }
+.rooms button:hover,.tools button:hover,.spots button:hover { background:#ffffff2a }
+.rooms button[aria-pressed="true"],.spots button[aria-pressed="true"] { background:#fffef7; color:#252622 }
 .spots,.loading { bottom:var(--pad); left:50%; transform:translateX(-50%); padding:4px; max-width:calc(100% - 16px) }
 .spots button { padding:0 clamp(9px,1.45vw,25px) }
 .loading { padding:10px 16px }
+.rooms { top:var(--pad); left:var(--pad); padding:3px; max-width:calc(100% - var(--pad) * 2 - 58px) }
+.rooms button { padding:0 clamp(9px,1.22vw,24px); cursor:pointer }
 @media (max-width: 460px) {
+  .rooms { width:100%; font-size:clamp(.72rem,3.4vw,.875rem) }
+  .rooms button { flex:1 0 auto; min-width:0; padding:0 3px }
   .spots { width:max-content; font-size:.875rem }
   .spots button { padding:0 10px }
   .panorama header span { font-size:.875rem }

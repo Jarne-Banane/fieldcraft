@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react'
 import {Box,ClipboardCheck,Copy,Download,Grid2X2,Link2,Map,Move,Plus,RotateCw,RotateCcw,Trash2,Undo2,Redo2,X,ChevronDown,TriangleAlert,Check,Maximize2,Minimize2,Printer} from 'lucide-react'
 import {link,money,render} from '../studio/designs'
 import {camp,camps,clamp,angle,encode,decode,overlaps,edge,suggest,maxCount,type Plan,type Part,type Design,type Item} from './plot'
+import {vistaSlug} from '../studio/films'
 import {Scene} from './Scene'
 import css from './land.module.css'
 
@@ -11,7 +12,10 @@ const key='fieldcraft-site-v1'
 const nameAt=(i:number)=>'ABCDEF'[i]
 function download(parts:Part[]){
  const out=[['Building','Source design','Scope','Layer','Item code','Description','Quantity','Unit','Unit price ($)','Amount ($)']]
- for(const [i,p] of parts.entries())for(const row of p.lines)out.push([nameAt(i),p.name,p.pod?'Utility materials':'Original shell',...row])
+ for(const [i,p] of parts.entries()){
+   if(p.slug===vistaSlug)out.push([nameAt(i),p.name,'Finish study','','','New materials estimate required','','','',''])
+   else for(const row of p.lines)out.push([nameAt(i),p.name,p.slug==='teepee-hangout'?'Shade only on existing frame':p.slug==='teepee-sleeper'?'Sleep kit':p.pod?'Utility materials':'Original shell',...row])
+ }
  const text=out.map(row=>row.map(t=>'"'+t.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/csv;charset=utf-8;'}))
@@ -31,15 +35,16 @@ export function Planner({catalog}:{catalog:Design[]}){
  const parts=items.map(p=>({...bySlug(p.slug),...p}))
  const index=clamp(selected,0,items.length-1)
  const current=parts[index]
- const total=parts.reduce((s,p)=>s+Math.round(p.price*100),0)/100
- const lineCount=parts.reduce((s,p)=>s+p.lines.length,0)
+ const priced=parts.filter(p=>p.slug!==vistaSlug),partial=priced.length<parts.length
+ const total=priced.reduce((s,p)=>s+Math.round(p.price*100),0)/100
+ const lineCount=priced.reduce((s,p)=>s+p.lines.length,0)
  const conflicts=parts.map((p,i)=>{
   if(edge(p,plan)<-.001)return nameAt(i)+' extends beyond the lot.'
   const other=parts.findIndex((o,j)=>i!==j&&overlaps(p,o))
   return other<0?'':'Allow more space between '+[nameAt(i),nameAt(other)].sort().join(' and ')+'.'
  })
  const problems=Array.from(new Set(conflicts.filter(Boolean)))
- const materialText=currency(total)
+ const materialText=partial&&!priced.length?'Unpriced':currency(total)
  const encoded=encode(plan)
  useEffect(()=>{
   const query=new URLSearchParams(location.search)
@@ -51,7 +56,7 @@ export function Planner({catalog}:{catalog:Design[]}){
    p=decode(location.hash.slice(5),catalog)
    if(!p)report('This link is incomplete. Showing the sample camp.')
   }else if(single){
-   p={width:80,depth:64,items:[{slug:single.slug,x:40,y:36,angle:0}]}
+   p={width:80,depth:64,items:[{slug:single.slug,x:40,y:36,angle:single.slug===vistaSlug?90:0}]}
   }else if(preset)p=preset.plan
   else{try{p=decode(localStorage.getItem(key)||'',catalog)}catch{}}
   if(p){set(p);editing(p.items.length===0)}
@@ -160,25 +165,26 @@ export function Planner({catalog}:{catalog:Design[]}){
   {note&&<p role="status" className={css.notice}>{note}</p>}
  </div>
  <aside className={css.bill}>
- <div className={css.total}><small>Material estimate</small><strong>{materialText}</strong>
- <span>{parts.length} of {maxCount} placements · {lineCount} line items</span></div>
+ <div className={css.total}><small>{partial&&priced.length?'Subtotal without Cielo Vista':'Material estimate'}</small><strong>{materialText}</strong>
+ <span>{parts.length} of {maxCount} placements · {lineCount} line items</span>{partial&&<span>Cielo Vista needs a new estimate. The archived gable design is excluded.</span>}</div>
+ {parts.some(p=>p.slug.startsWith('teepee-'))&&<p>Teepee totals assume an existing hangout frame and seating, plus your own bedding. Allow extra room for guy lines. <a style={{textDecoration:'underline'}} href="/teepees/#costs">Price a new frame</a></p>}
  <div className={css.list}>
  {parts.map((p,i)=><div key={i}>
-  <button aria-pressed={i===index&&edit} onClick={()=>{select(i);editing(true);focusPanel()}}><b>{nameAt(i)}</b><img src={render(p.slug)} alt=""/><span>{p.name}<small>{p.pod?'Utility':'Shell'} · {currency(p.price)}</small></span><Move/></button>
+  <button aria-pressed={i===index&&edit} onClick={()=>{select(i);editing(true);focusPanel()}}><b>{nameAt(i)}</b><img src={render(p.slug)} alt=""/><span>{p.name}<small>{p.slug===vistaSlug?'Finish study · Unpriced':(p.slug==='teepee-hangout'?'Shade only':p.slug==='teepee-sleeper'?'Sleep kit':p.pod?'Utility':'Shell')+' · '+currency(p.price)}</small></span><Move/></button>
   <a href={projectUrl(p)}>View design</a>
  </div>)}
  </div>
  <button className={css.add} disabled={parts.length>=maxCount} onClick={openPicker}><Plus/>{parts.length<maxCount?'Add a design':'All six spaces used'}</button>
  <button className={css.download} disabled={!parts.length} onClick={()=>download(parts)}><Download/>Download material list</button>
- <p>Includes each original shell or utility list once per placement. Land, labor, site work, new finishes and shared connections need separate pricing.</p>
+ <p>{partial?'The download flags Cielo Vista for separate pricing.':'Each estimate counts once per placement.'} Land, labor, site work, new finishes and shared connections need separate pricing.</p>
  </aside>
  </div>
  <section className={css.notes}><h2>Reading the plan</h2><p>Positions measure from the southwest corner to the middle of each model’s outer rectangle. Drag in one-foot steps or use the arrow keys. The grid marks five feet. Overlap warnings include stairs and roof edges, so some curved buildings may have more room than shown.</p><p>Land, paths and planting are illustrative. A clear layout still needs a site survey, access and setback checks, utility design and local review. The two Alpine house studies use a separate model format.</p></section>
- <table className={css.printOnly}><thead><tr><th>Placement</th><th>East</th><th>North</th><th>Rotation</th><th>Original materials</th></tr></thead><tbody>{parts.map((p,i)=><tr key={i}><td>{nameAt(i)} · {p.name}</td><td>{p.x} ft</td><td>{p.y} ft</td><td>{p.angle}°</td><td>${p.price.toFixed(2)}</td></tr>)}</tbody></table>
+ <table className={css.printOnly}><thead><tr><th>Placement</th><th>East</th><th>North</th><th>Rotation</th><th>Original materials</th></tr></thead><tbody>{parts.map((p,i)=><tr key={i}><td>{nameAt(i)} · {p.name}</td><td>{p.x} ft</td><td>{p.y} ft</td><td>{p.angle}°</td><td>{p.slug===vistaSlug?'Unpriced':currency(p.price)}</td></tr>)}</tbody></table>
  <dialog className={css.modal} ref={dialog} aria-label="Add a design">
  <div><h2>Add a design</h2><button aria-label="Close" onClick={()=>dialog.current?.close()}><X/></button></div>
- <nav>{['All','Cabins','Houses','Pavilions','Tipis','Utility'].map(t=><button key={t} aria-pressed={filter===t} onClick={()=>pick(t)}>{t}</button>)}</nav>
- <section>{catalog.filter(c=>filter==='All'||filter===c.type).map(c=><button key={c.slug} onClick={()=>add(c)}><img alt="" src={render(c.slug)}/><span>{c.name}<small>{number(c.w)} × {number(c.d)} ft overall · {money(c.price)}</small></span><Plus/></button>)}</section>
+ <nav>{['All','Cabins','Houses','Pavilions','Tipis','Utility'].map(t=><button key={t} aria-pressed={filter===t} onClick={()=>pick(t)}>{t==='Tipis'?'Teepees':t}</button>)}</nav>
+ <section>{catalog.filter(c=>filter==='All'||filter===c.type).map(c=><button key={c.slug} onClick={()=>add(c)}><img alt="" src={render(c.slug)}/><span>{c.name}<small>{number(c.w)} × {number(c.d)} ft overall · {c.slug===vistaSlug?'Unpriced':money(c.price)}</small></span><Plus/></button>)}</section>
  </dialog>
  <dialog className={css.modal+' '+css.size} ref={size} aria-label="Lot size">
  <div><h2>Lot size</h2><button aria-label="Close" onClick={()=>size.current?.close()}><X/></button></div>

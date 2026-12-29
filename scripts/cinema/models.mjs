@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import {IcosahedronGeometry, CylinderGeometry, ConeGeometry, Object3D, Vector3} from 'three'
+import {vistaModel} from '../../public/atelier/vista.mjs'
 import { model } from '../../public/atelier/model.mjs'
 import { draw, palette } from '../../public/atelier/geometry.mjs'
 const read = p => JSON.parse(fs.readFileSync('public/'+p,'utf8'))
@@ -103,11 +104,15 @@ function stage(data) {
         lantern(19.13,-1.07,.482,1.02)
       }
     } else if(slug.startsWith('cielo-')){
-      pendant(2.007,-5.325,8.92,14.05,1.39)
-      pendant(-10.103,.02,9.73,12.69,1.24)
-      point(12.58,-1.97,6.86,1.35);point(-2.2,4.6,6.7,1.03)
-      for(let x of [-8.3,-1.47])bollard(x,-15.86)
-      strip(-4.96,-12.28,10.14,5.71)
+      B('light',-.85,-8.88,8.83,.16,.16,.034,'scene')
+      for(const p of [[1.7,-4.8,7.84,1.20],[-9.6,1.3,10.1,1.45],[-14.8,7.3,7.1,.46],[-.7,5.9,7.2,.8],[4.25,4.73,8,.59],[10.3,-2.5,10.5,1.4],[10.38,1.92,6.78,.52],[14.88,1.92,6.78,.52],[8.16,7.5,9.29,.7],[14.37,5.5,10.2,.66],[-.65,-8.96,8.72,.53]])point(...p)
+      for(let i=0;i<4;i++)point(-2.915,-20.72-i,(3.42-i)*29/48,.063)
+      for(let i=0;i<12;i++){
+        let a=i*Math.PI/6
+        R('oak',[-42+10.1*Math.cos(a),-79+10.1*Math.sin(a),-1.6],[-42-1.31*Math.cos(a),-79-1.31*Math.sin(a),15.71],.165,'scene',6)
+      }
+      B('walnut',-11,49,4,14,12,9,'scene')
+      B('zinc',-11,49,8.69,14.9,13.4,.18,'scene',0,0,-.05)
     } else if(slug.startsWith('desert-micro')){
       pendant(.29,-.22,8.79,10.62,.96)
       strip(5.28,.52,7.35,.083,4.45,.78)
@@ -179,7 +184,7 @@ function stage(data) {
       point(-1.97,-.86,6.7,.88);point(1.04,-.17,5.06,.63)
     } else throw Error('Unstaged model '+slug)
   },slug)
-  for(const [m,l,p] of surfaces)if(m==='light'&&!alpineHome){
+  for(const [m,l,p] of surfaces)if(m==='light'&&!alpineHome&&!slug.startsWith('cielo-')){
     const [x,y,z]=center(p)
     point(x,y,z,z<1?.21:.57)
   }
@@ -194,7 +199,7 @@ function stage(data) {
   fs.writeFileSync(path.join(out,slug+'.json'),JSON.stringify(data))
   console.log(slug, data.surfaces.length, data.min.map(v=>v.toFixed(1)).join(','),data.max.map(v=>v.toFixed(1)).join(','),lights.length)
 }
-for(const slug of slugs)stage(model(slug))
+for(const slug of slugs)stage(slug.startsWith('cielo-')?vistaModel(true):model(slug))
 
 // The two Alpine studios are packed in single-file viewers. Read only their
 // part tables and palettes as data, without running the bundled viewer code.

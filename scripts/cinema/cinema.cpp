@@ -45,6 +45,7 @@ struct Tex{
 float W,D,H;
 int idx,quick=0,scenery;
 float ground(float x,float y){
+ if(idx==8&&((abs(x)<29&&y>-42&&y<25)||(abs(x+11)<9&&y>47&&y<68)))return -.019f;
  float r=max(abs(x)-.49f*W,abs(y)-.49f*D),a=curve((r-2)*.065f),b=curve((r-5)*.029f);
  return -.038f+(.04f+.27f*a)*(noise(x*.64f,y*.64f)-.5f)+(.16f*a+1.7f*b)*(noise(x*.07f+idx,y*.07f)-.6f)+2.8f*b*(noise(x*.022f+idx,y*.022f)-.57f)-.05f*max(0.f,r-47);
 }
@@ -119,6 +120,7 @@ V irradiance(V p,V n,int mat,int samples,int seed){
  }
  sunv/=((samples+3)/4);skyv=sat(skyv*(1.32f/samples));
  float coef=leaf?.17f+.39f*abs(dot(n,sun)):max(.0f,dot(n,sun));
+ if(idx==8)skyv=mat<7&&p.y>0&&p.y<17&&abs(p.x)<16?.47f+skyv*.34f:.33f+skyv*.57f;
  V c=(V(.065f,.056f,.066f)+(V(.26f,.315f,.47f)*(n.z*.35f+.68f)+V(.127f,.08f,.063f))*skyv)*ambientStrength;
  c=c+V(2.25f,1.19f,.53f)*(sunStrength*sunv*coef);
  if(leaf)c=c+V(.12f,.09f,.06f)*(sunv*sunStrength);
@@ -131,6 +133,7 @@ V irradiance(V p,V n,int mat,int samples,int seed){
    if(power<.001f)continue;
    light+=power*(.048f+.08f*nd+(nd>.0f&&!blocked(origin,ldir,dist-.19f)?(.16f+nd):0.f));
  }
+ if(idx==8){float x=light*lightStrength;return c+V(1,.472f,.172f)*(x/(1+.34f*x));}
  return c+V(1,.385f,.092f)*(light*lightStrength);
 }
 vector<V> samples;
@@ -141,7 +144,7 @@ void bake(){
  for(int i=0;i<plantEnd;i++){
   auto&t=faces[i];t.ofs=total;
   if(i<opaqueEnd&&t.mat!=2){
-   float k=quick?2.0f:(idx==15||idx==16?3.15f:5.35f);
+   float k=quick?2.0f:(idx==15||idx==16?3.15f:idx==8?4.3f:5.35f);
    t.nx=min(128,int(len(t.b-t.a)*k));t.ny=min(128,int(len(t.c-t.a)*k));
   }
   total+=(t.nx+1)*(t.ny+1);
@@ -160,7 +163,7 @@ void bake(){
   for(int j=0;j<=t.ny;j++)for(int k=0;k<=t.nx;k++){
    float u=(k+.15f)/(t.nx+.30f),v=(j+.15f)/(t.ny+.30f),s=max(1.f,u+v+.002f);
    V p=t.a+((t.b-t.a)*u+(t.c-t.a)*v)/s;
-   auto c=irradiance(p,t.n,t.mat,quick?6:14,i+j*451+k*17);
+   auto c=irradiance(p,t.n,t.mat,quick?6:(idx==8&&t.nx*t.ny>8?24:11),i+j*451+k*17);
    samples[t.ofs+j*(t.nx+1)+k]=c*t.albedo;
   }
  }
@@ -178,8 +181,24 @@ float bearing(V d){float x=d.x,y=d.y;
  if(abs(x)<abs(y))return y>0?atanFast(x/y):(x>0?3.141593f:-3.141593f)+atanFast(x/y);
  return (x>=0?1.5707963f:-1.5707963f)-atanFast(y/x);
 }
+int vistaAngle=0;
+void vistaView(float t,V& camera,V& target,float& focal,int width){
+ const V origin(-.20f,8.74f,.30f);
+ auto move=[&](V a,V b,V x,V y,float lens){camera=origin+lerp(a,b,t);target=origin+lerp(x,y,t);focal=width*lens;};
+ switch(vistaAngle){
+  case 2:move({-10,-19.16,6.73},{-4,-19.01,6.72},{1.9,-11.72,5.88},{5,-13.32,5.44},.71);break;
+  case 3:move({-9.3,-6.36,6.89},{-6.33,-5.12,7.04},{-.6,2.38,6.74},{1.68,2.54,6.66},.541);break;
+  case 4:move({-3.95,-6.48,6.5},{-6.63,-6.21,6.48},{-12.07,6.51,5.79},{-11.9,6.37,5.84},.755);break;
+  case 5:move({7.36,-6.67,6.74},{10.53,-6.55,6.95},{12.56,.91,6.31},{12.24,.91,6.19},.572);break;
+  case 6:move({3.01,-9.48,6.62},{.35,-9.83,6.96},{-12.44,-34,5.61},{-11.62,-34,5.48},.738);break;
+  case 7:move({-16,-56,6.52},{-30,-69,10.37},{0,-8,6.82},{.68,-7.83,7.3},.935);break;
+ }
+}
 V horizon(V dir){
- float a=skyPos+flipX*bearing(dir)/skyWidth;
+ float angle=bearing(dir);
+ if(idx==8 && vistaAngle==6 && angle>0)angle-=6.2831853f;
+ float a=skyPos+flipX*angle/skyWidth;
+ if(idx==8)a=fmodf(abs(a),2.f);
  if(a<0)a=-a;
  if(a>1)a=2-a;
  float v=skyRise-atanFast(dir.z*1.04f)*3.f/skyWidth;
@@ -198,6 +217,7 @@ V surface(V p,V d,const Face&t,float u,float v){
   V col=dirt.wrap(px,py)*.62f+dirt.wrap(px*.42f+py*.31f,py*.42f-px*.31f)*.38f;
   col=col*V(.78f,.865f,1.03f)*(.69f+.5f*noise(px*.81f,py*.81f));
   float path=curve((2.55f-abs(p.x+.7f*sinf(p.y*.25f)))*1.45f)*curve(-p.y-D*.31f)*curve((D*.5f+19+p.y)*.12f);
+  if(idx==8){path=0;col=col*V(1.33f,1.35f,1.26f);}
   col=lerp(col,V(.68f,.43f,.26f),path*.36f);
   V base=earth.get(p.x/156+.5f,p.y/156+.5f)*col;
   base=base*(scenery==3?V(.44f,.62f,1.1f):V(.85f,.88f,.95f));
@@ -233,7 +253,7 @@ inline V trace(V cam,V d,float &depth,const RTCRayHit8& packet,int lane){
  if(glass){
   hit.ray={cam.x,cam.y,cam.z,.24f,d.x,d.y,d.z,0,depth,3,0,0};
   auto n=faces[glassOffset+hit.hit.primID].n;float nd=dot(d,n);
-  r=horizon(d-n*(2*nd));fac=.17f+.65f*powf(sat(1-abs(nd)),4);
+  r=horizon(d-n*(2*nd));fac=(idx==8?.29f:.17f)+.65f*powf(sat(1-abs(nd)),4);
   hit.ray.tnear=hit.ray.tfar+.004f;hit.ray.tfar=400;hit.ray.mask=1;hit.hit.geomID=RTC_INVALID_GEOMETRY_ID;
   rtcIntersect1(scene,&hit);
   if(hit.hit.geomID==RTC_INVALID_GEOMETRY_ID)return lerp(horizon(d),r,fac);
@@ -253,9 +273,10 @@ struct Shot{int sky;float left,right,from,to,rad,offset,aim;};
 Shot shots[]={
  {0,-34,30,4.9,10.1,1.14,.40,.48},{1,42,-22,4.5,8,1.08,.395,.47},{3,-32,27,6,3.8,1.12,.595,.47},{2,39,-18,9,4,1.06,.55,.44},
  {0,-26,29,4,15,1.11,.44,.48},{1,38,-27,7,3,1.12,.49,.47},{2,-33,26,6,8,1.09,.48,.52},{0,46,-18,8,3.8,1.10,.427,.51},
- {1,-38,23,6,9,1.08,.49,.47},{2,-20,38,6,23,1.23,.48,.47},{0,36,-23,3,6,1.13,.42,.46},{1,-19,24,4,6,1.1,.37,.49},
+ {0,-32,18,7.2,12.3,1.08,.485,.429},{2,-20,38,6,23,1.23,.48,.47},{0,36,-23,3,6,1.13,.42,.46},{1,-19,24,4,6,1.1,.37,.49},
  {0,49,-28,6,3,1.13,.44,.47},{2,-39,28,9,5,1.04,.46,.42},{0,41,-16,32,7,1.18,.43,.51},{1,-31,33,6,13,1.08,.49,.44},
- {2,-16,43,10,47,1.07,.53,.4},{0,38,-25,6,14,1.12,.39,.47},{1,-33,29,17,5,1.1,.44,.44},{3,47,5,6,11,1.06,.66,.47}};
+ {2,-16,43,10,47,1.07,.53,.4},{0,38,-25,6,14,1.12,.39,.47},{1,-33,29,17,5,1.1,.44,.44},{3,47,5,6,11,1.06,.66,.47},
+ {0,-30,28,4.5,7,1.04,.48,.465},{3,29,-22,3.7,2.5,1.03,.635,.428}};
 Shot shot;
 double secondsNow(){return omp_get_wtime();}
 void frame(float time,int tick){
@@ -282,7 +303,9 @@ void frame(float time,int tick){
    distance=ranges[idx]*(1.085f-.14f*t);
  }
  V camera(sin(a)*distance,-cos(a)*distance,shot.from+(shot.to-shot.from)*t);
- V target(0,0,H*shot.aim+(shot.to-shot.from>4?.5f*t:0)+(vertical?distance*.044f:0)),dir=unit(target-camera),xaxis=unit(cross(dir,V(0,0,1))),yaxis=cross(dir,xaxis);
+ V target(0,0,H*shot.aim+(shot.to-shot.from>4?.5f*t:0)+(vertical?distance*.044f:0)); 
+ if(idx==8){if(!vertical)target.y=-.77f;vistaView(t,camera,target,f,width);}
+ V dir=unit(target-camera),xaxis=unit(cross(dir,V(0,0,1))),yaxis=cross(dir,xaxis);
  static vector<unsigned char> pix(width*height*3);
  int sw=width/8,sh=height/8; static vector<V> glow(sw*sh),pass(sw*sh);
  #pragma omp parallel for schedule(dynamic,4)
@@ -380,10 +403,10 @@ int main(int argc,char**argv){
  if(argc<6){cerr<<"cinema id width count start end [quick]"<<endl;return 1;}
  idx=atoi(argv[1]);width=atoi(argv[2]);height=width/2;int count=atoi(argv[3]);
  float from=atof(argv[4]),to=atof(argv[5]);quick=argc>6?atoi(argv[6]):0;
- if(width<16||width%8||idx<0||idx>=20||count<1)return 2;
+ if(width<16||width%8||idx<0||idx>=22||count<1)return 2;
  vertical=argc>7&&atoi(argv[7])==1;
  if(vertical){
-   if(width%72!=0)return 3;
+   if(idx>=20||width%72!=0)return 3;
    height=width*16/9;
  }
  shot=shots[idx];
@@ -398,6 +421,11 @@ int main(int argc,char**argv){
    if(idx==19){shot.left=50;shot.right=12;shot.offset=.63f;shot.from=5;shot.to=13;}
  }
  scenery=shot.sky;skyPos=shot.offset;
+ if(idx==8){
+  if(getenv("CABIN_VIEW"))vistaAngle=atoi(getenv("CABIN_VIEW"));
+  if(vistaAngle==7)scenery=3;
+  if(vistaAngle==6)skyPos=1.31f;
+ }
  string back[]={"dawn","rain","gold","night"};
  sky.load(back[scenery]);dirt.load("earth");
  sun=unit(V(-.43f,.93f,.154f));
@@ -406,6 +434,11 @@ int main(int argc,char**argv){
  if(scenery==1){sun=unit(V(-1,.24,.13));sunStrength=.71f;ambientStrength=.94f;}
  if(scenery==2){sun=unit(V(flipX,-.44,.22));sunStrength=1.1;ambientStrength=1.06f;skyRise=.74f;sunStrength=.83f;lightStrength=.65f;}
  if(scenery==3){sun=unit(V(.65,.93,.29));sunStrength=.055f;ambientStrength=.54f;skyRise=.783f;ambientStrength=.66f;lightStrength=1.7f;}
+ if(idx==8){
+  if(scenery!=3){ambientStrength*=1.34;lightStrength*=.81;}
+  if(vistaAngle==6)sun=unit(V(-.227,-.974,.088));
+  if(vistaAngle>=3&&vistaAngle<=5){ambientStrength=1.29;sun=unit(V(-.5,-.98,.36));sunStrength=.54;lightStrength=.265;}
+ }
  double z=secondsNow();loadModel();
  glassOffset=plantEnd+320*320*2;
  cerr<<"model loaded "<<secondsNow()-z<<endl;

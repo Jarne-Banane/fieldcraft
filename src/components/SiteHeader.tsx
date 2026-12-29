@@ -7,9 +7,9 @@ import {useSaved} from './studio/Save'
 export function Mark(){return <svg viewBox="0 0 58 42" width="50" fill="none" aria-hidden="true">
  <circle cx="36.5" cy="9.4" r="6.5" fill="#ef9860"/><path d="M2 35 19 5l17 30M12 35l12-21m-3 21L31 18l10 17m-8-11 8-9 15 20M2 35h54" stroke="currentColor" strokeLinejoin="round" strokeLinecap="round" strokeWidth="2.65"/>
  </svg>}
-const tools=[['/tools/','Build calculators'],['/details/','Connection details'],['/pods/','Off-grid utilities'],['/leaderboard/','Design scores'],['/spec/','Project files'],['/agents/','Contribute a design']]
+const tools=[['/teepees/','Two teepees'],['/tools/','Build calculators'],['/details/','Connection details'],['/pods/','Off-grid utilities'],['/leaderboard/','Design scores'],['/spec/','Project files'],['/agents/','Contribute a design']]
 export function SiteHeader(){
- const path=usePathname(),home=path==='/',cinema=path==='/cinema/'||path==='/cinema',{isDark,toggleTheme}=useTheme(),saved=useSaved()
+ const path=usePathname(),home=path==='/'||path==='/teepees/'||path==='/teepees',cinema=path==='/cinema/'||path==='/cinema',{isDark,toggleTheme}=useTheme(),saved=useSaved()
  const [menu,set]=useState(false),nav=useRef<HTMLElement>(null)
  useEffect(()=>{function esc(e:KeyboardEvent){if(e.key==='Escape')set(false)}function out(e:PointerEvent){if(!nav.current?.contains(e.target as Node))set(false)}
  document.addEventListener('keydown',esc);document.addEventListener('pointerdown',out);return()=>{document.removeEventListener('keydown',esc);document.removeEventListener('pointerdown',out)}},[])
